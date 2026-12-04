@@ -37,5 +37,6 @@ for (const p of pages) {
 const urls = pages.filter((p) => p.path !== '404.html').map((p) => `  <url><loc>${ctx.site.url}/${p.path === 'index.html' ? '' : p.path}</loc></url>`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ctx.site.url}/sitemap.xml\n`);
+writeFileSync(join(OUT, '.htaccess'), 'ErrorDocument 404 /404.html\nOptions -Indexes\n');
 if (existsSync('CNAME')) cpSync('CNAME', join(OUT, 'CNAME'));
 console.log(`Built ${pages.length} pages → ${OUT}/`);

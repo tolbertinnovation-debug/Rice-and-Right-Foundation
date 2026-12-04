@@ -13,7 +13,7 @@ npm run build   # builds the site into dist/
 npm run dev     # builds, then previews at http://localhost:8080
 ```
 
-Upload the contents of `dist/` to any static host (Netlify, Cloudflare Pages, GitHub Pages or cPanel).
+Upload the contents of `dist/` to any static host. Netlify reads `netlify.toml` (build settings and security headers). On cPanel, upload `dist/` into `public_html/`; the included `.htaccess` handles the 404 page. Run `npm run og-image` to regenerate the social share image.
 
 ## How to update content (for RRF staff)
 
