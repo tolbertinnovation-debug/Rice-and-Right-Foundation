@@ -1,0 +1,8 @@
+{
+  "note": "Sample entries. Replace with real events. Dates use YYYY-MM-DD.",
+  "items": [
+    { "title": "Community Land Rights Dialogue", "date": "", "place": "Bong County", "text": "Community leaders, women and youth discuss progress on customary land formalisation.", "sample": true },
+    { "title": "Multi-Actor Platform Meeting", "date": "", "place": "Monrovia", "text": "Government, civil society, private sector and community representatives on land and natural resource governance.", "sample": true },
+    { "title": "Women's Land Rights Forum", "date": "", "place": "Nimba County", "text": "Strengthening women's voice and leadership in community land governance bodies.", "sample": true }
+  ]
+}

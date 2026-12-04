@@ -1,0 +1,177 @@
+import { icon } from './icons.mjs';
+
+export const esc = (s = '') =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export const NAV = [
+  {
+    label: 'About', href: 'about.html', children: [
+      { label: 'Our story', href: 'about.html', desc: 'Vision, mission and values' },
+      { label: 'Team & Board', href: 'team.html', desc: 'The people behind RRF' },
+      { label: 'Partners', href: 'partners.html', desc: 'Who we work with' },
+      { label: 'FAQ', href: 'faq.html', desc: 'Common questions' },
+    ],
+  },
+  { label: 'Programmes', href: 'programmes.html' },
+  { label: 'Impact', href: 'impact.html' },
+  {
+    label: 'Media', href: 'news.html', children: [
+      { label: 'News & Stories', href: 'news.html', desc: 'Updates from the field' },
+      { label: 'Events', href: 'events.html', desc: 'Forums, dialogues, meetings' },
+      { label: 'Gallery', href: 'gallery.html', desc: 'Our work in pictures' },
+      { label: 'Resources', href: 'resources.html', desc: 'Reports & publications' },
+    ],
+  },
+  { label: 'Get Involved', href: 'get-involved.html' },
+  { label: 'Contact', href: 'contact.html' },
+];
+
+function isActive(item, path) {
+  if (item.href === path) return true;
+  return (item.children || []).some((c) => c.href === path) || (path.startsWith('news/') && item.label === 'Media');
+}
+
+function header(site, path, base) {
+  const items = NAV.map((item) => {
+    const active = isActive(item, path) ? ' is-active' : '';
+    if (!item.children) {
+      return `<li><a class="nav-link${active}" href="${base}${item.href}"${item.href === path ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
+    }
+    const sub = item.children
+      .map((c) => `<li><a href="${base}${c.href}"${c.href === path ? ' aria-current="page"' : ''}><strong>${c.label}</strong><span>${c.desc}</span></a></li>`)
+      .join('');
+    return `<li class="has-sub">
+        <button class="nav-link${active}" type="button" aria-expanded="false">${item.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <ul class="sub">${sub}</ul>
+      </li>`;
+  }).join('');
+
+  return `<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="topbar-msg">${icon('pin')} Paynesville City, Monrovia, Liberia</span>
+      <span class="topbar-links">
+        <a href="mailto:${site.email}">${icon('mail')} ${site.email}</a>
+        <a href="tel:${site.phoneRaw}">${icon('phone')} ${site.phone}</a>
+      </span>
+    </div>
+  </div>
+  <div class="wrap nav-row">
+    <a class="brand" href="${base}index.html" aria-label="${esc(site.name)}, home">
+      <img src="${base}assets/img/rrf-logo.jpg" alt="Rights &amp; Rice Foundation logo" width="415" height="106">
+    </a>
+    <nav class="nav" aria-label="Main" id="site-nav">
+      <ul class="nav-list">${items}</ul>
+      <div class="nav-mobile-extra">
+        <a class="btn btn-gold btn-block" href="${base}donate.html">${icon('heart')} Donate</a>
+        <a class="btn btn-ghost-dark btn-block" href="https://wa.me/${site.whatsapp}">${icon('whatsapp')} WhatsApp us</a>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-gold btn-sm nav-donate" href="${base}donate.html">${icon('heart')}<span>Donate</span></a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">${icon('menu', 'i-open')}${icon('close', 'i-close')}</button>
+    </div>
+  </div>
+</header>`;
+}
+
+function footer(site, base, year) {
+  const col = (title, links) =>
+    `<div class="f-col"><h3>${title}</h3><ul>${links.map(([l, h]) => `<li><a href="${base}${h}">${l}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="site-footer">
+  <div class="footer-cta">
+    <div class="wrap footer-cta-inner">
+      <div>
+        <p class="eyebrow eyebrow-gold">Stay informed</p>
+        <h2>News from the field, a few times a year.</h2>
+      </div>
+      <form class="newsletter" data-form="newsletter" novalidate>
+        <label class="sr-only" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" name="email" placeholder="Your email address" required autocomplete="email">
+        <button class="btn btn-gold" type="submit">Subscribe ${icon('arrow')}</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div class="wrap footer-main">
+    <div class="f-brand">
+      <div class="f-logo"><img src="${base}assets/img/rrf-logo.jpg" alt="Rights &amp; Rice Foundation" width="415" height="106" loading="lazy"></div>
+      <p>${esc(site.mission)}</p>
+      <div class="social">
+        <a href="${site.facebook}" aria-label="Facebook" rel="noopener">${icon('facebook')}</a>
+        <a href="https://wa.me/${site.whatsapp}" aria-label="WhatsApp" rel="noopener">${icon('whatsapp')}</a>
+        <a href="mailto:${site.email}" aria-label="Email">${icon('mail')}</a>
+      </div>
+    </div>
+    ${col('Organisation', [['Our story', 'about.html'], ['Team & Board', 'team.html'], ['Partners', 'partners.html'], ['FAQ', 'faq.html']])}
+    ${col('Our work', [['Programmes', 'programmes.html'], ['Impact', 'impact.html'], ['News & Stories', 'news.html'], ['Resources', 'resources.html']])}
+    ${col('Take action', [['Donate', 'donate.html'], ['Volunteer', 'get-involved.html#volunteer'], ['Careers', 'get-involved.html#careers'], ['Partner with us', 'get-involved.html#partner']])}
+    <div class="f-col f-contact">
+      <h3>Visit us</h3>
+      <address>${site.address.join('<br>')}</address>
+      <p><a href="tel:${site.phoneRaw}">${site.phone}</a><br><a href="mailto:${site.email}">${site.email}</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© ${year} ${esc(site.legalName)}. Registered non-profit, Liberia. Founded ${site.foundedLabel}.</p>
+    <p class="f-values"><span>Respect</span><span>Equity</span><span>Justice</span></p>
+  </div>
+</footer>
+<a class="wa-float" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Rights & Rice Foundation,')}" aria-label="Chat with us on WhatsApp" rel="noopener">${icon('whatsapp')}<span>Chat with us</span></a>`;
+}
+
+export function layout({ site, path, title, description, body, ogType = 'website' }) {
+  const depth = path.split('/').length - 1;
+  const base = path === '404.html' ? '/' : depth ? '../'.repeat(depth) : '';
+  const year = new Date().getFullYear();
+  const fullTitle = path === 'index.html' ? `${site.name} | Land, rights & livelihoods in Liberia` : `${title} | ${site.name}`;
+  const canonical = `${site.url}/${path === 'index.html' ? '' : path}`;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'NGO',
+    name: site.legalName,
+    alternateName: site.short,
+    url: site.url,
+    logo: `${site.url}/assets/img/rrf-logo.jpg`,
+    foundingDate: '2007-03',
+    email: site.email,
+    telephone: site.phoneRaw,
+    address: { '@type': 'PostalAddress', streetAddress: 'Sieda Estate, S.D. Cooper Road', addressLocality: 'Paynesville City', addressRegion: 'Montserrado', addressCountry: 'LR' },
+    sameAs: [site.facebook],
+  };
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(fullTitle)}</title>
+<meta name="description" content="${esc(description)}">
+<link rel="canonical" href="${canonical}">
+<meta name="theme-color" content="#291866">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(fullTitle)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${site.url}/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${base}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="${base}assets/css/styles.css">
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+${header(site, path, base)}
+<main id="main">
+${body}
+</main>
+${footer(site, base, year)}
+<script src="${base}assets/js/main.js" defer data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"></script>
+</body>
+</html>
+`;
+}

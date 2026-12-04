@@ -1,0 +1,32 @@
+{
+  "name": "Rights & Rice Foundation",
+  "legalName": "Rights and Rice Foundation",
+  "short": "RRF",
+  "founded": 2007,
+  "foundedLabel": "March 2007",
+  "url": "https://rrflib.org",
+  "tagline": "Securing land, rights and livelihoods for Liberia's communities since 2007.",
+  "address": ["Sieda Estate, S.D. Cooper Road", "Paynesville City, Monrovia", "Liberia"],
+  "email": "rightsrice@gmail.com",
+  "phone": "+231 770 414 712",
+  "phoneRaw": "+231770414712",
+  "whatsapp": "231770414712",
+  "facebook": "https://www.facebook.com/rightsandricefoundation",
+  "mapQuery": "S.D. Cooper Road, Paynesville, Liberia",
+  "formEndpoint": "",
+  "director": { "name": "James M. Yarsiah", "role": "Executive Director" },
+  "vision": "An equitable society characterised by the rule of law and equal opportunities for all.",
+  "mission": "To promote social, economic and political rights through empowering people who suffer injustice and lack equal opportunities.",
+  "objective": "To work for the promotion of social justice and community economic empowerment: empowering and educating people about their rights, and working for the transformation of their communities and the country at large.",
+  "values": [
+    { "name": "Respect", "text": "Every person and community, whatever their status, deserves to be heard and to decide on matters that affect their lives." },
+    { "name": "Equity", "text": "We work so that women, youth, people with disabilities and marginalised groups share fairly in land, resources and opportunity." },
+    { "name": "Justice", "text": "We stand with communities to hold power to account, from village land disputes to international investors." }
+  ],
+  "donate": {
+    "orange": { "label": "Orange Money", "number": "To be confirmed", "name": "Rights and Rice Foundation" },
+    "mtn": { "label": "MTN Mobile Money", "number": "To be confirmed", "name": "Rights and Rice Foundation" },
+    "cardLink": "",
+    "bank": "Bank details for institutional donors are available on request."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "note": "Put PDF files in assets/docs/ and set file to e.g. 'assets/docs/annual-report-2025.pdf'. Entries without a file show 'Coming soon'.",
+  "items": [
+    { "title": "Organisation Profile", "type": "Profile", "year": "", "text": "Who we are, our history, mission and programmes.", "file": "" },
+    { "title": "Annual Report", "type": "Annual report", "year": "", "text": "Our work, results and finances for the year.", "file": "" },
+    { "title": "Community Land Formalisation: Lessons from Lofa, Nimba and Bong", "type": "Learning brief", "year": "", "text": "What it takes for communities to secure legal title under the Land Rights Law.", "file": "" },
+    { "title": "Land Governance in Liberia's NDC 3.0", "type": "Policy brief", "year": "", "text": "Why climate commitments must protect customary land rights.", "file": "" },
+    { "title": "New Liberty Gold Mine: Community Experience of the ICM", "type": "Case study", "year": "", "text": "Seeking redress through an Independent Complaint Mechanism.", "file": "" }
+  ]
+}

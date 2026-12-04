@@ -1,0 +1,255 @@
+/* Rights & Rice Foundation: site interactions (no dependencies) */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const script = document.currentScript || $('script[data-endpoint]');
+  const ENDPOINT = script?.dataset.endpoint || '';
+  const EMAIL = script?.dataset.email || '';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Sticky header shadow */
+  const header = $('[data-header]');
+  const onScroll = () => header?.classList.toggle('is-stuck', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Mobile nav */
+  const toggle = $('.nav-toggle');
+  const setNav = (open) => {
+    document.body.classList.toggle('nav-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle?.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      setNav(false);
+      $$('.has-sub.open').forEach((li) => { li.classList.remove('open'); li.querySelector('button').setAttribute('aria-expanded', 'false'); });
+    }
+  });
+  matchMedia('(min-width: 1081px)').addEventListener('change', (e) => e.matches && setNav(false));
+
+  /* Dropdowns (click/tap + keyboard) */
+  $$('.has-sub > button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const li = btn.parentElement;
+      const open = !li.classList.contains('open');
+      $$('.has-sub.open').forEach((o) => { if (o !== li) { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); } });
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.has-sub')) $$('.has-sub.open').forEach((o) => { o.classList.remove('open'); o.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  });
+
+  /* Reveal on scroll */
+  const reveals = $$('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveals.forEach((el) => io.observe(el));
+  } else reveals.forEach((el) => el.classList.add('in'));
+
+  /* Count-up numbers */
+  const counters = $$('[data-count]');
+  const count = (el) => {
+    const end = +el.dataset.count;
+    if (reduced) return;
+    const t0 = performance.now();
+    const dur = 1400;
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const co = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { count(en.target); co.unobserve(en.target); } }), { threshold: 0.6 });
+    counters.forEach((c) => co.observe(c));
+  }
+
+  /* Filters + search (news, resources) */
+  const list = $('[data-filter-list]');
+  const filters = $('[data-filters]');
+  const search = $('[data-search]');
+  const empty = $('[data-empty]');
+  let cat = 'all';
+  const apply = () => {
+    if (!list) return;
+    const q = (search?.value || '').trim().toLowerCase();
+    let shown = 0;
+    [...list.children].forEach((item) => {
+      const ok = (cat === 'all' || item.dataset.cat === cat) && (!q || (item.dataset.text || item.textContent.toLowerCase()).includes(q));
+      item.hidden = !ok;
+      item.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  };
+  filters?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    cat = b.dataset.filter;
+    $$('[data-filter]', filters).forEach((x) => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+    apply();
+  });
+  search?.addEventListener('input', apply);
+
+  /* Programmes sub-nav: highlight the current section */
+  const subnav = $('[data-subnav]');
+  if (subnav && 'IntersectionObserver' in window) {
+    const links = $$('a', subnav);
+    const so = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          links.forEach((l) => {
+            const on = l.getAttribute('href') === '#' + en.target.id;
+            l.classList.toggle('is-active', on);
+            if (on) l.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced ? 'auto' : 'smooth' });
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach((l) => { const t = $(l.getAttribute('href')); if (t) so.observe(t); });
+  }
+
+  /* Gallery lightbox */
+  const lb = $('[data-lightbox]');
+  if (lb && typeof lb.showModal === 'function') {
+    $$('.g-item').forEach((btn) => btn.addEventListener('click', () => {
+      $('[data-lb-stage]', lb).innerHTML = btn.innerHTML;
+      $('[data-lb-cap]', lb).textContent = btn.dataset.caption || '';
+      lb.showModal();
+    }));
+    $('[data-lb-close]', lb).addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  }
+
+  /* Donate: frequency, amounts, tabs, copy */
+  const amounts = $('[data-amounts]');
+  if (amounts) {
+    const impact = {
+      10: 'Helps print rights education materials for a community meeting.',
+      25: 'Helps bring community members together for a land rights dialogue.',
+      50: 'Helps a community mapping team in the field for a day.',
+      100: 'Helps women and youth take part in community land governance training.',
+      250: 'Helps a community take a step towards securing legal title to its land.',
+    };
+    const impactEl = $('[data-impact]');
+    const other = $('[data-other]');
+    const freq = $('[data-freq]');
+    let amount = 25;
+    let monthly = false;
+    const render = () => {
+      const label = `$${amount}${monthly ? '/month' : ''}`;
+      $$('[data-amt-label]').forEach((el) => (el.textContent = label));
+      const key = [250, 100, 50, 25, 10].find((k) => amount >= k);
+      impactEl.textContent = key ? `${label}: ${impact[key]}` : '';
+      const wa = $('[data-wa-donate]');
+      if (wa) wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(`Hello RRF, I have sent a ${monthly ? 'monthly ' : ''}donation of $${amount} by Mobile Money. My name is ... and the transaction ID is ...`);
+    };
+    const pick = (group, btn) => $$('button', group).forEach((b) => { const on = b === btn; b.classList.toggle('is-on', on); b.setAttribute('aria-checked', String(on)); });
+    amounts.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      pick(amounts, b);
+      other.value = '';
+      amount = +b.dataset.v;
+      render();
+    });
+    other.addEventListener('input', () => {
+      const v = Math.max(0, Math.round(+other.value || 0));
+      if (v) { pick(amounts, null); amount = v; render(); }
+    });
+    freq.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      pick(freq, b);
+      monthly = b.dataset.v === 'monthly';
+      render();
+    });
+    render();
+  }
+
+  $$('[data-tabs]').forEach((tabs) => {
+    const btns = $$('[role="tab"]', tabs);
+    const select = (b) => {
+      btns.forEach((x) => {
+        const on = x === b;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        $('#' + x.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => select(b));
+      b.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { const n = btns[(i + d + btns.length) % btns.length]; select(n); n.focus(); }
+      });
+    });
+  });
+
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1800); } catch {}
+  }));
+
+  /* Contact subject from ?subject= */
+  const subj = $('[data-subject]');
+  const qs = new URLSearchParams(location.search).get('subject');
+  if (subj && qs) {
+    const match = [...subj.options].find((o) => qs.toLowerCase().startsWith(o.value.toLowerCase()));
+    if (match) subj.value = match.value;
+    else { const o = new Option(qs, qs, true, true); subj.add(o, 0); }
+  }
+
+  /* Forms: post to ENDPOINT (Formspree/Netlify etc.), else fall back to email */
+  $$('form[data-form]').forEach((form) => {
+    const status = $('.form-status', form);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let valid = true;
+      $$('[required]', form).forEach((f) => {
+        const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+        f.classList.toggle('is-invalid', bad);
+        f.setAttribute('aria-invalid', String(bad));
+        if (bad && valid) { f.focus(); valid = false; }
+      });
+      if (!valid) { status.className = 'form-status err'; status.textContent = 'Please fill in the highlighted fields.'; return; }
+
+      const data = new FormData(form);
+      data.append('_form', form.dataset.form);
+      const btn = $('button[type="submit"]', form);
+      btn.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending…';
+
+      if (ENDPOINT) {
+        try {
+          const res = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error();
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = form.dataset.form === 'newsletter' ? 'Thank you for subscribing!' : 'Thank you, your message has been sent. We will be in touch soon.';
+        } catch {
+          status.className = 'form-status err';
+          status.textContent = `Sorry, something went wrong. Please email us at ${EMAIL}.`;
+        }
+      } else {
+        const lines = [];
+        for (const [k, v] of data.entries()) if (k !== '_form' && v) lines.push(`${k.replace(/^[a-z]-/, '')}: ${v}`);
+        const subject = { newsletter: 'Newsletter sign-up', volunteer: 'Volunteer application', contact: data.get('subject') || 'Website enquiry' }[form.dataset.form];
+        location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject + ' (website)')}&body=${encodeURIComponent(lines.join('\n'))}`;
+        status.className = 'form-status ok';
+        status.textContent = 'Opening your email app to send this message…';
+      }
+      btn.disabled = false;
+    });
+    form.addEventListener('input', (e) => { if (e.target.classList.contains('is-invalid')) { e.target.classList.remove('is-invalid'); e.target.removeAttribute('aria-invalid'); } });
+  });
+})();

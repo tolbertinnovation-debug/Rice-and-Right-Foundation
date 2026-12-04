@@ -1,0 +1,13 @@
+{
+  "note": "Put photos in assets/img/gallery/ and set src. Entries without src show an illustrated placeholder.",
+  "items": [
+    { "src": "", "caption": "Community land mapping, Lofa County", "tone": "gold" },
+    { "src": "", "caption": "Women's land rights meeting, Nimba County", "tone": "red" },
+    { "src": "", "caption": "Multi-actor platform, Monrovia", "tone": "indigo" },
+    { "src": "", "caption": "Boundary harmonisation walk, Bong County", "tone": "green" },
+    { "src": "", "caption": "Farmer-based organisation training", "tone": "gold" },
+    { "src": "", "caption": "Community rights education session", "tone": "indigo" },
+    { "src": "", "caption": "Youth dialogue on natural resources", "tone": "green" },
+    { "src": "", "caption": "Policy validation workshop", "tone": "red" }
+  ]
+}

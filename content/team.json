@@ -1,0 +1,17 @@
+{
+  "note": "Replace placeholder entries (placeholder: true) with the staff and board list from RRF.",
+  "leadership": [
+    { "name": "James M. Yarsiah", "role": "Executive Director", "bio": "Leads RRF's strategy, partnerships and advocacy on land rights, natural resource governance and community empowerment in Liberia." }
+  ],
+  "staff": [
+    { "name": "Programme Manager", "role": "Land Governance", "placeholder": true },
+    { "name": "Programme Officer", "role": "Natural Resources", "placeholder": true },
+    { "name": "Finance & Admin Officer", "role": "Operations", "placeholder": true },
+    { "name": "Gender Focal Person", "role": "Women Empowerment", "placeholder": true }
+  ],
+  "board": [
+    { "name": "Board Chair", "role": "Board of Directors", "placeholder": true },
+    { "name": "Board Member", "role": "Board of Directors", "placeholder": true },
+    { "name": "Board Member", "role": "Board of Directors", "placeholder": true }
+  ]
+}

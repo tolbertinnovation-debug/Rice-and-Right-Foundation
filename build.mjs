@@ -1,0 +1,41 @@
+// Static site build: node build.mjs  → dist/
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { layout } from './src/layout.mjs';
+import home from './src/pages/home.mjs';
+import about from './src/pages/about.mjs';
+import work from './src/pages/work.mjs';
+import media from './src/pages/media.mjs';
+import action from './src/pages/action.mjs';
+
+const read = (f) => JSON.parse(readFileSync(join('content', f), 'utf8'));
+const ctx = {
+  site: read('site.json'),
+  programmes: read('programmes.json'),
+  impact: read('impact.json'),
+  stories: read('stories.json'),
+  partners: read('partners.json'),
+  team: read('team.json'),
+  events: read('events.json'),
+  resources: read('resources.json'),
+  faq: read('faq.json'),
+  gallery: read('gallery.json'),
+};
+
+const OUT = 'dist';
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+cpSync('assets', join(OUT, 'assets'), { recursive: true });
+
+const pages = [home, about, work, media, action].flatMap((fn) => fn(ctx));
+for (const p of pages) {
+  const file = join(OUT, p.path);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, layout({ site: ctx.site, ...p }));
+}
+
+const urls = pages.filter((p) => p.path !== '404.html').map((p) => `  <url><loc>${ctx.site.url}/${p.path === 'index.html' ? '' : p.path}</loc></url>`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ctx.site.url}/sitemap.xml\n`);
+if (existsSync('CNAME')) cpSync('CNAME', join(OUT, 'CNAME'));
+console.log(`Built ${pages.length} pages → ${OUT}/`);
