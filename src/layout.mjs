@@ -4,6 +4,7 @@ export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const NAV = [
+  { label: 'Home', href: 'index.html' },
   {
     label: 'About', href: 'about.html', children: [
       { label: 'Our story', href: 'about.html', desc: 'Vision, mission and values' },

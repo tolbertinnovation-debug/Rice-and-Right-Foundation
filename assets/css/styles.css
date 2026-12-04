@@ -633,6 +633,11 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
 }
 
 /* Responsive ------------------------------------------------------------ */
+@media (min-width: 1081px) and (max-width: 1260px) {
+  .nav-list { gap: 0; }
+  .nav-link { padding: 10px 9px; font-size: .93rem; white-space: nowrap; }
+  .brand img { height: 44px; }
+}
 @media (max-width: 1180px) {
   .footer-main { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
   .f-contact { grid-column: 1 / -1; }
@@ -645,6 +650,8 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   .nav-open .site-header::before { content: ''; position: fixed; inset: 0; background: rgba(20, 11, 56, .55); z-index: -2; }
   .nav-list { flex-direction: column; align-items: stretch; gap: 2px; }
   .nav-link { width: 100%; justify-content: space-between; padding: 14px 16px; font-size: 1.1rem; border-radius: 12px; }
+  .nav-link.is-active { background: var(--indigo-50); }
+  .nav-link.is-active::after { display: none; }
   .sub { position: static; width: auto; transform: none; box-shadow: none; padding: 0 0 8px 8px; display: none; opacity: 1; visibility: visible; }
   .has-sub.open .sub { display: block; transform: none; }
   .sub::before { display: none; }
