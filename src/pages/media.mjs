@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { pageHero, sectionHead, storyCard, photo, fmtDate } from '../components.mjs';
+import { pageHero, sectionHead, storyCard, photo, fmtDate, CATEGORY_ICON } from '../components.mjs';
 
 const filterBar = (cats, label) =>
   `<div class="filters" role="group" aria-label="${label}" data-filters>
@@ -15,7 +15,7 @@ ${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories 
 <section class="section">
   <div class="wrap">
     ${filterBar(cats, 'Filter stories')}
-    <div class="story-grid" data-filter-list>
+    <div class="story-grid ${stories.length % 3 ? 'story-grid-2' : ''}" data-filter-list>
       ${stories.map((s, i) => `<div data-cat="${esc(s.category)}">${storyCard(s, '', i)}</div>`).join('')}
     </div>
   </div>
@@ -34,7 +34,7 @@ ${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories 
       <div class="byline"><span class="by-avatar">RRF</span><span>Rights &amp; Rice Foundation<br><small>Communications team</small></span></div>
     </div>
   </header>
-  <div class="wrap article-media">${photo({ caption: s.category, tone: ['gold', 'green', 'indigo', 'red'][i % 4], ratio: '21/9' })}</div>
+  <div class="wrap article-media">${photo({ src: s.image || '', base: '../', caption: s.category, tone: ['gold', 'green', 'indigo', 'red'][i % 4], ratio: '21/9', icon: CATEGORY_ICON[s.category] || 'land', seed: i, label: s.category })}</div>
   <div class="wrap narrow prose">
     ${s.body.map((p, j) => (j === 0 ? `<p class="dropcap">${esc(p)}</p>` : `<p>${esc(p)}</p>`)).join('')}
     <div class="share">
@@ -54,32 +54,41 @@ ${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories 
     return { path: `news/${s.slug}.html`, title: s.title, description: s.excerpt, body, ogType: 'article' };
   });
 
-  const ev = events.items;
+  const today = new Date().toISOString().slice(0, 10);
+  const upcoming = events.items.filter((e) => e.date && e.date >= today).sort((x, y) => x.date.localeCompare(y.date));
+  const convene = events.items.filter((e) => !e.date);
   const eventsBody = `
 ${pageHero({ eyebrow: 'Events', title: 'Forums, dialogues & meetings', lead: 'Where communities, government, civil society and partners come together.', tone: 'indigo', crumbs: [['Media', 'news.html'], ['Events']] })}
 <section class="section">
   <div class="wrap narrow">
-    <ul class="events">
-      ${ev.map((e, i) => {
-        const d = e.date ? new Date(e.date + 'T00:00:00') : null;
+    ${sectionHead({ eyebrow: 'Calendar', title: 'Upcoming events' })}
+    ${upcoming.length ? `<ul class="events">
+      ${upcoming.map((e, i) => {
+        const d = new Date(e.date + 'T00:00:00');
         return `<li class="event" data-reveal style="--d:${i * 80}ms">
-          <div class="ev-date">${d ? `<span class="ev-d">${d.getDate()}</span><span class="ev-m">${d.toLocaleString('en-GB', { month: 'short' })} ${d.getFullYear()}</span>` : `<span class="ev-d">${icon('calendar')}</span><span class="ev-m">Date TBA</span>`}</div>
+          <div class="ev-date"><span class="ev-d">${d.getDate()}</span><span class="ev-m">${d.toLocaleString('en-GB', { month: 'short' })} ${d.getFullYear()}</span></div>
           <div class="ev-body"><h3>${esc(e.title)}</h3><p class="ev-place">${icon('pin')} ${esc(e.place)}</p><p>${esc(e.text)}</p></div>
           <a class="btn btn-outline btn-sm" href="contact.html?subject=${encodeURIComponent('Event: ' + e.title)}">Enquire</a>
         </li>`;
       }).join('')}
-    </ul>
-    <div class="note" data-reveal>${icon('calendar')}<p>Want to be notified about upcoming events? Subscribe to our newsletter below or follow us on <a href="${site.facebook}" rel="noopener">Facebook</a>.</p></div>
+    </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('calendar')}</span><h3>New dates will be announced soon</h3><p>Subscribe to our newsletter below or follow us on Facebook to hear about upcoming forums and dialogues first.</p><a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Follow on Facebook</a></div>`}
   </div>
-</section>`;
+</section>
+${convene.length ? `<section class="section section-paper">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: 'What we convene', title: 'Spaces where communities are heard', lead: 'RRF regularly brings people together at community, county and national level.' })}
+    <ul class="convene">${convene.map((e, i) => `<li data-reveal style="--d:${i * 80}ms"><span class="cv-icon">${icon(['people', 'building', 'women'][i % 3])}</span><h3>${esc(e.title)}</h3><p class="ev-place">${icon('pin')} ${esc(e.place)}</p><p>${esc(e.text)}</p></li>`).join('')}</ul>
+  </div>
+</section>` : ''}`;
 
+  const photos = gallery.items.filter((g) => g.src);
   const galleryBody = `
 ${pageHero({ eyebrow: 'Gallery', title: 'Our work in pictures', lead: 'Moments from communities, forums and the field.', tone: 'gold', crumbs: [['Media', 'news.html'], ['Gallery']] })}
 <section class="section">
   <div class="wrap">
-    <ul class="gallery" data-gallery>
-      ${gallery.items.map((g, i) => `<li data-reveal style="--d:${(i % 4) * 60}ms"><button type="button" class="g-item" data-caption="${esc(g.caption)}" ${g.src ? `data-src="${g.src}"` : ''} aria-label="View: ${esc(g.caption)}">${photo({ src: g.src, caption: g.caption, tone: g.tone, ratio: i % 3 === 0 ? '4/5' : '4/3' })}</button></li>`).join('')}
-    </ul>
+    ${photos.length ? `<ul class="gallery" data-gallery>
+      ${photos.map((g, i) => `<li data-reveal style="--d:${(i % 4) * 60}ms"><button type="button" class="g-item" data-caption="${esc(g.caption)}" aria-label="View: ${esc(g.caption)}">${photo({ src: g.src, caption: g.caption, ratio: i % 3 === 0 ? '4/5' : '4/3' })}</button></li>`).join('')}
+    </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('image')}</span><h3>Photos from the field are on their way</h3><p>See our latest activities on Facebook.</p><a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Visit our Facebook page</a></div>`}
   </div>
 </section>
 <dialog class="lightbox" data-lightbox aria-label="Image viewer">
@@ -101,7 +110,7 @@ ${pageHero({ eyebrow: 'Resources', title: 'Reports & publications', lead: 'Annua
       ${resources.items.map((r, i) => `<li class="res" data-cat="${esc(r.type)}" data-text="${esc((r.title + ' ' + r.text).toLowerCase())}" data-reveal style="--d:${(i % 3) * 60}ms">
         <span class="res-icon">${icon('file')}<b>PDF</b></span>
         <div class="res-body"><p class="tag">${esc(r.type)}${r.year ? ' · ' + r.year : ''}</p><h3>${esc(r.title)}</h3><p>${esc(r.text)}</p></div>
-        ${r.file ? `<a class="btn btn-primary btn-sm" href="${r.file}" download>${icon('download')} Download</a>` : `<span class="soon">Coming soon</span>`}
+        ${r.file ? `<a class="btn btn-primary btn-sm" href="${r.file}" download>${icon('download')} Download</a>` : `<a class="btn btn-outline btn-sm" href="mailto:${site.email}?subject=${encodeURIComponent('Request: ' + r.title)}">${icon('mail')} Request a copy</a>`}
       </li>`).join('')}
     </ul>
     <p class="empty" data-empty hidden>No publications match your search.</p>

@@ -9,7 +9,9 @@ export default function action({ site }) {
   const d = site.donate;
   const momo = (m, cls) => `<div class="momo ${cls}">
     <div class="momo-head"><span class="momo-logo">${icon('mobile')}</span><strong>${m.label}</strong></div>
-    <dl><div><dt>Number</dt><dd><span data-copy-text>${esc(m.number)}</span>${/\d/.test(m.number) ? ` <button type="button" class="copy" data-copy="${esc(m.number)}">Copy</button>` : ''}</dd></div><div><dt>Name</dt><dd>${esc(m.name)}</dd></div></dl>
+    ${/\d/.test(m.number)
+      ? `<dl><div><dt>Number</dt><dd><span>${esc(m.number)}</span> <button type="button" class="copy" data-copy="${esc(m.number)}">Copy</button></dd></div><div><dt>Name</dt><dd>${esc(m.name)}</dd></div></dl>`
+      : `<p class="momo-ask">Message us on WhatsApp and we'll send you RRF's ${m.label} number right away.</p><a class="momo-btn" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello RRF, please send me your ' + m.label + ' number for a donation.')}">${icon('whatsapp')} Get the number</a>`}
   </div>`;
 
   const donateBody = `
@@ -39,7 +41,7 @@ ${pageHero({ eyebrow: 'Donate', title: 'Your gift secures land, rights and livel
           <div class="momo-grid">${momo(d.orange, 'momo-orange')}${momo(d.mtn, 'momo-mtn')}</div>
           <ol class="steps">
             <li>Open your Orange Money or MTN MoMo menu on your phone.</li>
-            <li>Choose <b>Transfer / Send money</b> and enter the RRF number above.</li>
+            <li>Choose <b>Transfer / Send money</b> and enter RRF's number${/\d/.test(d.orange.number + d.mtn.number) ? ' shown above' : ' (tap <b>Get the number</b> above)'}.</li>
             <li>Enter <b data-amt-label>$25</b> (or the Liberian dollar equivalent) and confirm with your PIN.</li>
             <li>Send us your name and transaction ID on WhatsApp so we can thank you and send a receipt.</li>
           </ol>

@@ -1,23 +1,72 @@
 {
   "stats": [
-    { "value": 2007, "label": "Founded", "suffix": "", "plain": true },
-    { "value": 6, "label": "National policies and laws we helped shape", "suffix": "" },
-    { "value": 3, "label": "Counties with community land formalisation: Lofa, Nimba, Bong", "suffix": "" },
-    { "value": 5, "label": "Mining-affected communities supported to seek redress", "suffix": "" }
+    {
+      "value": "years",
+      "label": "Years standing with Liberia's communities",
+      "suffix": "+"
+    },
+    {
+      "value": 6,
+      "label": "National policies and laws we helped shape",
+      "suffix": ""
+    },
+    {
+      "value": 3,
+      "label": "Counties with community land formalisation: Lofa, Nimba, Bong",
+      "suffix": ""
+    },
+    {
+      "value": 5,
+      "label": "Mining-affected communities supported to seek redress",
+      "suffix": ""
+    }
   ],
   "policies": [
-    { "title": "Land Rights Law of Liberia", "text": "Gave local people the right to own and manage their customary land. RRF supported its development and continues to support implementation." },
-    { "title": "Forest Reform Law review", "text": "RRF supported the review of the forest law, identifying gaps to strengthen community land rights." },
-    { "title": "Carbon Trading & Marketing Policy", "text": "Helped ensure the policy recognises the customary land rights of local communities, in both benefits and decision-making." },
-    { "title": "National Oil Palm Strategy & Action Plan", "text": "Sets standards from production to export, covering protection, human rights, social and environmental obligations." },
-    { "title": "Nationally Determined Contributions (NDC 3.0)", "text": "Worked with the EPA, UNFCCC and ILC to bring land governance into NDC 3.0, so climate solutions do not violate local people's land rights." },
-    { "title": "EU Forest Partnership", "text": "As co-chair of the NGO Coalition of Liberia, worked with other CSOs so the new EU Forest Partnership benefits all stakeholders." }
+    {
+      "title": "Land Rights Law of Liberia",
+      "text": "Gave local people the right to own and manage their customary land. RRF supported its development and continues to support implementation."
+    },
+    {
+      "title": "Forest Reform Law review",
+      "text": "RRF supported the review of the forest law, identifying gaps to strengthen community land rights."
+    },
+    {
+      "title": "Carbon Trading & Marketing Policy",
+      "text": "Helped ensure the policy recognises the customary land rights of local communities, in both benefits and decision-making."
+    },
+    {
+      "title": "National Oil Palm Strategy & Action Plan",
+      "text": "Sets standards from production to export, covering protection, human rights, social and environmental obligations."
+    },
+    {
+      "title": "Nationally Determined Contributions (NDC 3.0)",
+      "text": "Worked with the EPA, UNFCCC and ILC to bring land governance into NDC 3.0, so climate solutions do not violate local people's land rights."
+    },
+    {
+      "title": "EU Forest Partnership",
+      "text": "As co-chair of the NGO Coalition of Liberia, worked with other CSOs so the new EU Forest Partnership benefits all stakeholders."
+    }
   ],
   "areas": [
-    { "name": "Lofa County", "text": "Community land formalisation" },
-    { "name": "Nimba County", "text": "Community land formalisation" },
-    { "name": "Bong County", "text": "Community land formalisation" },
-    { "name": "Grand Cape Mount County", "text": "New Liberty Gold Mine-affected communities (Jawajeh, Jenneh Brown)" },
-    { "name": "National level", "text": "Policy, law reform and multi-actor platforms, Monrovia" }
+    {
+      "name": "Lofa County",
+      "text": "Community land formalisation"
+    },
+    {
+      "name": "Nimba County",
+      "text": "Community land formalisation"
+    },
+    {
+      "name": "Bong County",
+      "text": "Community land formalisation"
+    },
+    {
+      "name": "Grand Cape Mount County",
+      "text": "New Liberty Gold Mine-affected communities (Jawajeh, Jenneh Brown)"
+    },
+    {
+      "name": "National level",
+      "text": "Policy, law reform and multi-actor platforms, Monrovia"
+    }
   ]
 }

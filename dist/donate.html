@@ -15,9 +15,9 @@
 <meta property="og:image" content="https://rrflib.org/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Rights and Rice Foundation","alternateName":"RRF","url":"https://rrflib.org","logo":"https://rrflib.org/assets/img/rrf-logo.jpg","foundingDate":"2007-03","email":"rightsrice@gmail.com","telephone":"+231770414712","address":{"@type":"PostalAddress","streetAddress":"Sieda Estate, S.D. Cooper Road","addressLocality":"Paynesville City","addressRegion":"Montserrado","addressCountry":"LR"},"sameAs":["https://www.facebook.com/rightsandricefoundation"]}</script>
 <script>document.documentElement.classList.add('js')</script>
@@ -44,7 +44,7 @@
         <ul class="sub"><li><a href="about.html"><strong>Our story</strong><span>Vision, mission and values</span></a></li><li><a href="team.html"><strong>Team & Board</strong><span>The people behind RRF</span></a></li><li><a href="partners.html"><strong>Partners</strong><span>Who we work with</span></a></li><li><a href="faq.html"><strong>FAQ</strong><span>Common questions</span></a></li></ul>
       </li><li><a class="nav-link" href="programmes.html">Programmes</a></li><li><a class="nav-link" href="impact.html">Impact</a></li><li class="has-sub">
         <button class="nav-link" type="button" aria-expanded="false">Media<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-        <ul class="sub"><li><a href="news.html"><strong>News & Stories</strong><span>Updates from the field</span></a></li><li><a href="events.html"><strong>Events</strong><span>Forums, dialogues, meetings</span></a></li><li><a href="gallery.html"><strong>Gallery</strong><span>Our work in pictures</span></a></li><li><a href="resources.html"><strong>Resources</strong><span>Reports & publications</span></a></li></ul>
+        <ul class="sub"><li><a href="news.html"><strong>News & Stories</strong><span>Updates from the field</span></a></li><li><a href="events.html"><strong>Events</strong><span>Forums, dialogues, meetings</span></a></li><li><a href="resources.html"><strong>Resources</strong><span>Reports & publications</span></a></li></ul>
       </li><li><a class="nav-link" href="get-involved.html">Get Involved</a></li><li><a class="nav-link" href="contact.html">Contact</a></li></ul>
       <div class="nav-mobile-extra">
         <a class="btn btn-gold btn-block" href="donate.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.5 3.4 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg> Donate</a>
@@ -62,11 +62,11 @@
 <section class="page-hero page-hero-red">
   <div class="page-hero-art"><svg class="fields " viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="g51s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E140F"/><stop offset=".65" stop-color="#A8221A"/><stop offset="1" stop-color="#D7352B"/></linearGradient>
-    <radialGradient id="g51g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE48A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g43s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E140F"/><stop offset=".65" stop-color="#A8221A"/><stop offset="1" stop-color="#D7352B"/></linearGradient>
+    <radialGradient id="g43g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE48A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="600" height="450" fill="url(#g51s)"/>
-  <circle cx="420" cy="170" r="150" fill="url(#g51g)"/><circle cx="420" cy="170" r="62" fill="#F2C230"/>
+  <rect width="600" height="450" fill="url(#g43s)"/>
+  <circle cx="420" cy="170" r="150" fill="url(#g43g)"/><circle cx="420" cy="170" r="62" fill="#F2C230"/>
   <path d="M0 250 C120 205 220 230 320 215 S520 180 600 200 V450 H0Z" fill="#A8221A" opacity=".9"/>
   <path d="M0 285 C140 250 260 285 380 262 S540 240 600 252 V450 H0Z" fill="#3F7322"/>
   <path d="M0 318 C160 292 300 322 420 300 S560 290 600 296 V450 H0Z" fill="#6FA23E"/>
@@ -108,14 +108,14 @@
         <div role="tabpanel" id="p-momo" aria-labelledby="t-momo" class="tab-panel">
           <div class="momo-grid"><div class="momo momo-orange">
     <div class="momo-head"><span class="momo-logo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><strong>Orange Money</strong></div>
-    <dl><div><dt>Number</dt><dd><span data-copy-text>To be confirmed</span></dd></div><div><dt>Name</dt><dd>Rights and Rice Foundation</dd></div></dl>
+    <p class="momo-ask">Message us on WhatsApp and we'll send you RRF's Orange Money number right away.</p><a class="momo-btn" href="https://wa.me/231770414712?text=Hello%20RRF%2C%20please%20send%20me%20your%20Orange%20Money%20number%20for%20a%20donation."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41.04-.31-.02-.43-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> Get the number</a>
   </div><div class="momo momo-mtn">
     <div class="momo-head"><span class="momo-logo"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span><strong>MTN Mobile Money</strong></div>
-    <dl><div><dt>Number</dt><dd><span data-copy-text>To be confirmed</span></dd></div><div><dt>Name</dt><dd>Rights and Rice Foundation</dd></div></dl>
+    <p class="momo-ask">Message us on WhatsApp and we'll send you RRF's MTN Mobile Money number right away.</p><a class="momo-btn" href="https://wa.me/231770414712?text=Hello%20RRF%2C%20please%20send%20me%20your%20MTN%20Mobile%20Money%20number%20for%20a%20donation."><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.26 8.26 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41.04-.31-.02-.43-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg> Get the number</a>
   </div></div>
           <ol class="steps">
             <li>Open your Orange Money or MTN MoMo menu on your phone.</li>
-            <li>Choose <b>Transfer / Send money</b> and enter the RRF number above.</li>
+            <li>Choose <b>Transfer / Send money</b> and enter RRF's number (tap <b>Get the number</b> above).</li>
             <li>Enter <b data-amt-label>$25</b> (or the Liberian dollar equivalent) and confirm with your PIN.</li>
             <li>Send us your name and transaction ID on WhatsApp so we can thank you and send a receipt.</li>
           </ol>
@@ -137,11 +137,11 @@
     <aside class="donate-side">
       <div class="ds-art" data-reveal><svg class="fields " viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="g52s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E140F"/><stop offset=".65" stop-color="#A8221A"/><stop offset="1" stop-color="#D7352B"/></linearGradient>
-    <radialGradient id="g52g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE48A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g44s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E140F"/><stop offset=".65" stop-color="#A8221A"/><stop offset="1" stop-color="#D7352B"/></linearGradient>
+    <radialGradient id="g44g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE48A" stop-opacity=".9"/><stop offset="1" stop-color="#FFE48A" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="600" height="450" fill="url(#g52s)"/>
-  <circle cx="420" cy="170" r="150" fill="url(#g52g)"/><circle cx="420" cy="170" r="62" fill="#F2C230"/>
+  <rect width="600" height="450" fill="url(#g44s)"/>
+  <circle cx="420" cy="170" r="150" fill="url(#g44g)"/><circle cx="420" cy="170" r="62" fill="#F2C230"/>
   <path d="M0 250 C120 205 220 230 320 215 S520 180 600 200 V450 H0Z" fill="#A8221A" opacity=".9"/>
   <path d="M0 285 C140 250 260 285 380 262 S540 240 600 252 V450 H0Z" fill="#3F7322"/>
   <path d="M0 318 C160 292 300 322 420 300 S560 290 600 296 V450 H0Z" fill="#6FA23E"/>

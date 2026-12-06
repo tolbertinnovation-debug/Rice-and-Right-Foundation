@@ -2,7 +2,7 @@ import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
 import { pageHero, sectionHead, partnerWall, ctaBand, photo } from '../components.mjs';
 
-const initials = (n) => n.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
+const initials = (n) => { const w = n.split(/\s+/).filter((x) => /^[A-Z][a-z]/.test(x)); return (w[0]?.[0] || '') + (w.length > 1 ? w[w.length - 1][0] : ''); };
 
 function person(p, i) {
   return `<li class="person${p.placeholder ? ' is-ph' : ''}" data-reveal style="--d:${(i % 4) * 70}ms">
@@ -36,7 +36,7 @@ ${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and
       <p>Our name says what we believe. <strong>Rights</strong>: social, economic and political rights, above all the right of communities to own and manage the land they have lived on for generations. <strong>Rice</strong>: the food, income and dignity that secure rights make possible.</p>
       <p>We work at national level to shape laws and policies, and at county and community level to make those laws real for the people they are meant to protect.</p>
     </div>
-    <div data-reveal style="--d:120ms">${photo({ caption: 'RRF team with community members', tone: 'green', ratio: '4/5' })}</div>
+    <div data-reveal style="--d:120ms">${photo({ caption: 'RRF team with community members', tone: 'green', ratio: '4/5', icon: 'people', seed: 2, label: 'Since ' + site.foundedLabel })}</div>
   </div>
 </section>
 
@@ -95,6 +95,8 @@ ${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and
 
 ${ctaBand({ title: 'Join us in building an equitable Liberia.', text: 'Partner with us, give, or volunteer your skills.' })}`;
 
+  const staff = team.staff.filter((p) => !p.placeholder);
+  const board = team.board.filter((p) => !p.placeholder);
   const teamBody = `
 ${pageHero({ eyebrow: 'Team & Board', title: 'The people behind RRF', lead: 'Lawyers, community organisers, agriculturalists and advocates, working side by side with communities.', crumbs: [['About', 'about.html'], ['Team & Board']] })}
 <section class="section">
@@ -103,16 +105,27 @@ ${pageHero({ eyebrow: 'Team & Board', title: 'The people behind RRF', lead: 'Law
     <ul class="people people-lead">${team.leadership.map(person).join('')}</ul>
   </div>
 </section>
-<section class="section section-paper">
+${staff.length ? `<section class="section section-paper">
   <div class="wrap">
     ${sectionHead({ eyebrow: 'Staff', title: 'Programme & operations team' })}
-    <ul class="people">${team.staff.map(person).join('')}</ul>
+    <ul class="people">${staff.map(person).join('')}</ul>
   </div>
-</section>
+</section>` : `<section class="section section-paper">
+  <div class="wrap">
+    <div class="team-note" data-reveal>
+      <div class="tn-icon">${icon('people')}</div>
+      <div>
+        <p class="eyebrow">Our team</p>
+        <h2>Lawyers, organisers and field facilitators</h2>
+        <p>RRF's programme and operations staff work from our Paynesville office and in the counties, alongside community facilitators who live in the communities we serve. Together they bring expertise in land law, community organising, agriculture, gender and evidence-based advocacy.</p>
+      </div>
+    </div>
+  </div>
+</section>`}
 <section class="section">
   <div class="wrap">
-    ${sectionHead({ eyebrow: 'Governance', title: 'Board of Directors', lead: 'RRF is governed by an independent board that provides oversight, accountability and strategic direction.' })}
-    <ul class="people">${team.board.map(person).join('')}</ul>
+    ${sectionHead({ eyebrow: 'Governance', title: 'Board of Directors', lead: 'RRF is governed by an independent board that provides oversight, accountability and strategic direction to the Executive Director and staff.' })}
+    ${board.length ? `<ul class="people">${board.map(person).join('')}</ul>` : `<ul class="gov" data-reveal>${[['shield', 'Oversight', 'Approves strategy, budgets and policies.'], ['scale', 'Accountability', 'Ensures funds are used for their intended purpose.'], ['handshake', 'Guidance', 'Supports leadership and partnerships.']].map(([ic, t, d]) => `<li><span>${icon(ic)}</span><strong>${t}</strong><p>${d}</p></li>`).join('')}</ul>`}
   </div>
 </section>
 <section class="section section-paper">

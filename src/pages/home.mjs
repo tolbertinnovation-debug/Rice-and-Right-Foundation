@@ -112,7 +112,7 @@ export default function home({ site, programmes, impact, stories, partners }) {
 
 <section class="section section-paper">
   <div class="wrap feature" data-reveal>
-    <div class="feature-media">${photo({ caption: 'Mining-affected communities, Grand Cape Mount', tone: 'gold', ratio: '5/4' })}</div>
+    <div class="feature-media">${photo({ caption: 'Mining-affected communities, Grand Cape Mount', tone: 'gold', ratio: '5/4', icon: 'scale', seed: 1, label: '5 communities · Independent Complaint Mechanism' })}</div>
     <div class="feature-copy">
       <p class="eyebrow eyebrow-red">Featured story · ${esc(featured.category)}</p>
       <h2>${esc(featured.title)}</h2>

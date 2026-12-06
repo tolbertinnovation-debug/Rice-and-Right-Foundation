@@ -32,8 +32,9 @@ function isActive(item, path) {
   return (item.children || []).some((c) => c.href === path) || (path.startsWith('news/') && item.label === 'Media');
 }
 
-function header(site, path, base) {
-  const items = NAV.map((item) => {
+function header(site, path, base, hasGallery) {
+  const nav = NAV.map((item) => (item.children ? { ...item, children: item.children.filter((c) => hasGallery || c.href !== 'gallery.html') } : item));
+  const items = nav.map((item) => {
     const active = isActive(item, path) ? ' is-active' : '';
     if (!item.children) {
       return `<li><a class="nav-link${active}" href="${base}${item.href}"${item.href === path ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
@@ -122,7 +123,7 @@ function footer(site, base, year) {
 <a class="wa-float" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Rights & Rice Foundation,')}" aria-label="Chat with us on WhatsApp" rel="noopener">${icon('whatsapp')}<span>Chat with us</span></a>`;
 }
 
-export function layout({ site, path, title, description, body, ogType = 'website' }) {
+export function layout({ site, path, title, description, body, ogType = 'website', hasGallery = false }) {
   const depth = path.split('/').length - 1;
   const base = path === '404.html' ? '/' : depth ? '../'.repeat(depth) : '';
   const year = new Date().getFullYear();
@@ -158,15 +159,15 @@ export function layout({ site, path, title, description, body, ogType = 'website
 <meta property="og:image" content="${site.url}/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${base}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preload" href="${base}assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${base}assets/css/fonts.css">
 <link rel="stylesheet" href="${base}assets/css/styles.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-${header(site, path, base)}
+${header(site, path, base, hasGallery)}
 <main id="main">
 ${body}
 </main>

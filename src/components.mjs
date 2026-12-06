@@ -37,13 +37,48 @@ export function fields({ tone = 'indigo', sun = true, stalks = false, cls = '', 
 </svg>`;
 }
 
-/** Photo slot: real image when src is set, illustrated placeholder otherwise. */
-export function photo({ src = '', alt = '', caption = '', tone = 'indigo', base = '', ratio = '4/3', cls = '', seed }) {
+/** Topographic contour lines: a nod to land mapping. */
+function contours(seed = 0, stroke = 'rgba(255,255,255,.14)') {
+  const cx = [460, 160, 330, 520, 240][seed % 5];
+  const cy = [120, 300, 200, 330, 90][seed % 5];
+  const rot = [-18, 12, -6, 24, -30][seed % 5];
+  let rings = '';
+  for (let k = 1; k <= 14; k++) {
+    const rx = k * 38 + (k % 3) * 6;
+    const ry = k * 24 + (k % 2) * 8;
+    rings += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${rot + k * 2} ${cx} ${cy})"/>`;
+  }
+  return `<g fill="none" stroke="${stroke}" stroke-width="1.3">${rings}</g>`;
+}
+
+const COVER = {
+  gold: { a: '#F7DD7A', b: '#E3B505', line: 'rgba(122,92,0,.22)', chip: '#291866', ink: '#F2C230' },
+  red: { a: '#E4554B', b: '#A8221A', line: 'rgba(255,255,255,.16)', chip: '#fff', ink: '#B8261E' },
+  indigo: { a: '#4B3BA6', b: '#1E1252', line: 'rgba(255,255,255,.13)', chip: '#F2C230', ink: '#1E1252' },
+  green: { a: '#7DB04A', b: '#2F5A19', line: 'rgba(255,255,255,.16)', chip: '#fff', ink: '#2F5A19' },
+};
+
+/** Designed cover art used until RRF's own photos are added. */
+export function cover({ tone = 'indigo', icon: ic = 'land', seed = 0, ratio = '4/3', cls = '', label = '' }) {
+  const c = COVER[tone] || COVER.indigo;
+  const id = `cv${++uid}`;
+  return `<figure class="photo cover ${cls}" style="aspect-ratio:${ratio}" aria-hidden="true">
+  <svg viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" focusable="false"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.a}"/><stop offset="1" stop-color="${c.b}"/></linearGradient></defs>
+  <rect width="600" height="450" fill="url(#${id})"/>${contours(seed, c.line)}</svg>
+  <span class="cover-badge" style="--chip:${c.chip};--ink:${c.ink}">${icon(ic)}</span>
+  ${label ? `<span class="cover-label">${esc(label)}</span>` : ''}
+</figure>`;
+}
+
+/** Photo slot: real image when src is set, designed cover art otherwise. */
+export function photo({ src = '', alt = '', caption = '', tone = 'indigo', base = '', ratio = '4/3', cls = '', seed, icon: ic = 'land', label = '' }) {
   if (src) {
     return `<figure class="photo ${cls}" style="aspect-ratio:${ratio}"><img src="${base}${src}" alt="${esc(alt || caption)}" loading="lazy" decoding="async">${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}</figure>`;
   }
-  return `<figure class="photo photo-ph ${cls}" style="aspect-ratio:${ratio}">${fields({ tone, seed: seed ?? caption.length })}<figcaption>${icon('image')}<span>${esc(caption || 'Photo coming soon')}</span></figcaption></figure>`;
+  return cover({ tone, icon: ic, seed: seed ?? caption.length, ratio, cls, label });
 }
+
+export const CATEGORY_ICON = { 'Corporate accountability': 'scale', 'Land governance': 'land', Policy: 'megaphone', 'Community participation': 'people' };
 
 export function pageHero({ eyebrow, title, lead, tone = 'indigo', crumbs = [], base = '' }) {
   const bc = crumbs.length
@@ -80,7 +115,7 @@ export function programmeCard(p, base = '', i = 0) {
 export function storyCard(s, base = '', i = 0) {
   const tones = ['gold', 'indigo', 'green', 'red'];
   return `<article class="story-card" data-reveal style="--d:${i * 70}ms">
-  ${photo({ src: s.image || '', caption: s.category, tone: tones[i % 4], base, ratio: '16/10' })}
+  ${photo({ src: s.image || '', caption: s.category, tone: tones[i % 4], base, ratio: '16/10', icon: CATEGORY_ICON[s.category] || 'land', seed: i })}
   <div class="story-body">
     <p class="tag">${esc(s.category)}${s.date ? ` · <time datetime="${s.date}">${fmtDate(s.date)}</time>` : ''}</p>
     <h3><a class="stretched" href="${base}news/${s.slug}.html">${esc(s.title)}</a></h3>

@@ -22,6 +22,9 @@ const ctx = {
   gallery: read('gallery.json'),
 };
 
+ctx.impact.stats = ctx.impact.stats.map((s) => (s.value === 'years' ? { ...s, value: new Date().getFullYear() - ctx.site.founded } : s));
+ctx.hasGallery = ctx.gallery.items.some((g) => g.src);
+
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
@@ -31,7 +34,7 @@ const pages = [home, about, work, media, action].flatMap((fn) => fn(ctx));
 for (const p of pages) {
   const file = join(OUT, p.path);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, layout({ site: ctx.site, ...p }));
+  writeFileSync(file, layout({ site: ctx.site, hasGallery: ctx.hasGallery, ...p }));
 }
 
 const urls = pages.filter((p) => p.path !== '404.html').map((p) => `  <url><loc>${ctx.site.url}/${p.path === 'index.html' ? '' : p.path}</loc></url>`);

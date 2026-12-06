@@ -9,7 +9,7 @@ export default function work({ site, programmes, impact, stories }) {
 
   const block = (p, i) => `
 <article class="prog-detail${i % 2 ? ' flip' : ''}" id="${p.slug}">
-  <div class="pd-media" data-reveal>${photo({ caption: p.title, tone: tones[i], ratio: '4/3' })}</div>
+  <div class="pd-media" data-reveal>${photo({ src: p.image || '', caption: p.title, tone: tones[i], ratio: '4/3', icon: p.icon, seed: i, label: p.title })}</div>
   <div class="pd-copy" data-reveal style="--d:100ms">
     <p class="eyebrow">${p.kind === 'programme' ? `Programme ${String(i + 1).padStart(2, '0')}` : 'Cross-cutting theme'}</p>
     <h2><span class="pd-icon">${icon(p.icon)}</span>${esc(p.title)}</h2>
