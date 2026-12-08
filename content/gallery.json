@@ -1,13 +1,14 @@
 {
-  "note": "Put photos in assets/img/gallery/ and set src. Entries without src show an illustrated placeholder.",
+  "note": "List photo ids from photos.json to show in the Gallery, in order.",
   "items": [
-    { "src": "", "caption": "Community land mapping, Lofa County", "tone": "gold" },
-    { "src": "", "caption": "Women's land rights meeting, Nimba County", "tone": "red" },
-    { "src": "", "caption": "Multi-actor platform, Monrovia", "tone": "indigo" },
-    { "src": "", "caption": "Boundary harmonisation walk, Bong County", "tone": "green" },
-    { "src": "", "caption": "Farmer-based organisation training", "tone": "gold" },
-    { "src": "", "caption": "Community rights education session", "tone": "indigo" },
-    { "src": "", "caption": "Youth dialogue on natural resources", "tone": "green" },
-    { "src": "", "caption": "Policy validation workshop", "tone": "red" }
+    "youth-land-rights-conference-2026",
+    "community-members-field",
+    "national-land-rights-conference-2024",
+    "icm-mediation-monrovia-2025",
+    "scales-training-salayea-lofa",
+    "land-for-life-toolkit-launch-2025",
+    "eu-scales-launch-2026",
+    "map-launch-2018",
+    "rrf-board-staff-2025"
   ]
 }

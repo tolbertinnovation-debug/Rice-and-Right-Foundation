@@ -122,7 +122,13 @@
   const lb = $('[data-lightbox]');
   if (lb && typeof lb.showModal === 'function') {
     $$('.g-item').forEach((btn) => btn.addEventListener('click', () => {
-      $('[data-lb-stage]', lb).innerHTML = btn.innerHTML;
+      const stage = $('[data-lb-stage]', lb);
+      if (btn.dataset.full) {
+        const im = new Image();
+        im.src = btn.dataset.full;
+        im.alt = btn.querySelector('img')?.alt || '';
+        stage.replaceChildren(im);
+      } else stage.innerHTML = btn.innerHTML;
       $('[data-lb-cap]', lb).textContent = btn.dataset.caption || '';
       lb.showModal();
     }));

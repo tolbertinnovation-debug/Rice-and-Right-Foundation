@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { pageHero, sectionHead, storyCard, photo, fmtDate, CATEGORY_ICON } from '../components.mjs';
+import { pageHero, sectionHead, storyCard, photo, pic, getPhoto, fmtDate, CATEGORY_ICON } from '../components.mjs';
 
 const filterBar = (cats, label) =>
   `<div class="filters" role="group" aria-label="${label}" data-filters>
@@ -8,6 +8,7 @@ const filterBar = (cats, label) =>
     ${cats.map((c) => `<button type="button" class="chip" data-filter="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('')}
   </div>`;
 
+const fmtMonth = (d) => (d.length === 7 ? new Date(d + '-01T00:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : d);
 export default function media({ site, stories, events, gallery, resources }) {
   const cats = [...new Set(stories.map((s) => s.category))];
   const newsBody = `
@@ -34,7 +35,7 @@ ${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories 
       <div class="byline"><span class="by-avatar">RRF</span><span>Rights &amp; Rice Foundation<br><small>Communications team</small></span></div>
     </div>
   </header>
-  <div class="wrap article-media">${photo({ src: s.image || '', base: '../', caption: s.category, tone: ['gold', 'green', 'indigo', 'red'][i % 4], ratio: '21/9', icon: CATEGORY_ICON[s.category] || 'land', seed: i, label: s.category })}</div>
+  <div class="wrap article-media">${s.photo && getPhoto(s.photo) ? pic(s.photo, { base: '../', ratio: '21/9', sizes: '(max-width: 1240px) 100vw, 1200px' }) : photo({ base: '../', caption: s.category, tone: ['gold', 'green', 'indigo', 'red'][i % 4], ratio: '21/9', icon: CATEGORY_ICON[s.category] || 'land', seed: i, label: s.category })}</div>
   <div class="wrap narrow prose">
     ${s.body.map((p, j) => (j === 0 ? `<p class="dropcap">${esc(p)}</p>` : `<p>${esc(p)}</p>`)).join('')}
     <div class="share">
@@ -58,7 +59,7 @@ ${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories 
   const upcoming = events.items.filter((e) => e.date && e.date >= today).sort((x, y) => x.date.localeCompare(y.date));
   const convene = events.items.filter((e) => !e.date);
   const eventsBody = `
-${pageHero({ eyebrow: 'Events', title: 'Forums, dialogues & meetings', lead: 'Where communities, government, civil society and partners come together.', tone: 'indigo', crumbs: [['Media', 'news.html'], ['Events']] })}
+${pageHero({ eyebrow: 'Events', title: 'Forums, dialogues & meetings', lead: 'Where communities, government, civil society and partners come together.', tone: 'indigo', crumbs: [['Media', 'news.html'], ['Events']], photo: 'youth-land-rights-conference-2026' })}
 <section class="section">
   <div class="wrap narrow">
     ${sectionHead({ eyebrow: 'Calendar', title: 'Upcoming events' })}
@@ -74,6 +75,14 @@ ${pageHero({ eyebrow: 'Events', title: 'Forums, dialogues & meetings', lead: 'Wh
     </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('calendar')}</span><h3>New dates will be announced soon</h3><p>Subscribe to our newsletter below or follow us on Facebook to hear about upcoming forums and dialogues first.</p><a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Follow on Facebook</a></div>`}
   </div>
 </section>
+${(events.recent || []).length ? `<section class="section" id="recent">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: 'Recent events', title: 'Where we have brought people together' })}
+    <ul class="recent">
+      ${events.recent.map((e, i) => `<li class="rc${i === 0 ? ' rc-lead' : ''}" data-reveal style="--d:${(i % 3) * 70}ms">${pic(e.photo, { ratio: i === 0 ? '16/9' : '16/10', caption: false, sizes: i === 0 ? '(max-width: 720px) 100vw, 60vw' : '(max-width: 720px) 100vw, 33vw' })}<div class="rc-body"><p class="tag">${esc([e.date ? fmtMonth(e.date) : '', e.place].filter(Boolean).join(' · '))}</p><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></li>`).join('')}
+    </ul>
+  </div>
+</section>` : ''}
 ${convene.length ? `<section class="section section-paper">
   <div class="wrap">
     ${sectionHead({ eyebrow: 'What we convene', title: 'Spaces where communities are heard', lead: 'RRF regularly brings people together at community, county and national level.' })}
@@ -81,13 +90,13 @@ ${convene.length ? `<section class="section section-paper">
   </div>
 </section>` : ''}`;
 
-  const photos = gallery.items.filter((g) => g.src);
+  const photos = gallery.items.map((id) => getPhoto(id)).filter(Boolean);
   const galleryBody = `
-${pageHero({ eyebrow: 'Gallery', title: 'Our work in pictures', lead: 'Moments from communities, forums and the field.', tone: 'gold', crumbs: [['Media', 'news.html'], ['Gallery']] })}
+${pageHero({ eyebrow: 'Gallery', title: 'Our work in pictures', lead: 'Moments from communities, forums and the field.', tone: 'gold', crumbs: [['Media', 'news.html'], ['Gallery']], photo: 'national-land-rights-conference-2024' })}
 <section class="section">
   <div class="wrap">
     ${photos.length ? `<ul class="gallery" data-gallery>
-      ${photos.map((g, i) => `<li data-reveal style="--d:${(i % 4) * 60}ms"><button type="button" class="g-item" data-caption="${esc(g.caption)}" aria-label="View: ${esc(g.caption)}">${photo({ src: g.src, caption: g.caption, ratio: i % 3 === 0 ? '4/5' : '4/3' })}</button></li>`).join('')}
+      ${photos.map((g, i) => `<li data-reveal style="--d:${(i % 3) * 60}ms"><button type="button" class="g-item" data-caption="${esc(g.caption)}" data-full="assets/img/photos/${g.file}-1600.jpg" aria-label="View larger: ${esc(g.caption)}">${pic(g.file, { sizes: '(max-width: 720px) 100vw, 33vw' })}</button></li>`).join('')}
     </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('image')}</span><h3>Photos from the field are on their way</h3><p>See our latest activities on Facebook.</p><a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Visit our Facebook page</a></div>`}
   </div>
 </section>

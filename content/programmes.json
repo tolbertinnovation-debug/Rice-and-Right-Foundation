@@ -6,7 +6,13 @@
     "kind": "programme",
     "summary": "Helping customary communities secure legal title to their land and the power to negotiate over it.",
     "body": "Land is the foundation of livelihoods, identity and peace in rural Liberia. RRF supports communities through every step of customary land formalisation under the Land Rights Law: self-identification, boundary harmonisation, mapping, establishing community land governance bodies and obtaining legal title. Once their rights are recognised, communities can protect, use and negotiate over their land on their own terms.",
-    "points": ["Community land formalisation in Lofa, Nimba and Bong Counties", "Support for implementation of the Land Rights Law", "Multi-actor platforms that give communities a seat with duty bearers", "Conflict prevention and dispute resolution"]
+    "points": [
+      "Community land formalisation in Lofa, Nimba and Bong Counties",
+      "Support for implementation of the Land Rights Law",
+      "Multi-actor platforms that give communities a seat with duty bearers",
+      "Conflict prevention and dispute resolution"
+    ],
+    "photo": "scales-training-salayea-lofa"
   },
   {
     "slug": "natural-resources",
@@ -15,7 +21,13 @@
     "kind": "programme",
     "summary": "Making sure forests, minerals and carbon benefit the communities that live with them.",
     "body": "Concessions for mining, palm oil, logging and now carbon can bring investment, or they can push communities aside. RRF works with affected communities, the NGO Coalition of Liberia and government so that natural resource decisions respect customary rights, share benefits fairly and meet environmental and human rights obligations. Where harm has been done, we help communities seek redress.",
-    "points": ["Forest and carbon policy reform", "Corporate accountability and grievance mechanisms", "Free, prior and informed consent (FPIC)", "Co-chair of the NGO Coalition of Liberia on the EU Forest Partnership"]
+    "points": [
+      "Forest and carbon policy reform",
+      "Corporate accountability and grievance mechanisms",
+      "Free, prior and informed consent (FPIC)",
+      "Co-chair of the NGO Coalition of Liberia on the EU Forest Partnership"
+    ],
+    "photo": "icm-mediation-monrovia-2025"
   },
   {
     "slug": "agriculture-food-security",
@@ -24,7 +36,13 @@
     "kind": "programme",
     "summary": "Turning secure land into food, income and resilience for farming families.",
     "body": "Secure land rights mean little if families cannot feed themselves. RRF supports community and farmer-based organisations to make productive use of their land, strengthen local food systems and build income, with a focus on women and youth farmers. This is the \"rice\" in Rights and Rice: rights and livelihoods go together.",
-    "points": ["Support for farmer-based and community-based organisations", "Productive, sustainable use of community land", "Women and youth in agriculture", "Linking land rights to economic opportunity"]
+    "points": [
+      "Support for farmer-based and community-based organisations",
+      "Productive, sustainable use of community land",
+      "Women and youth in agriculture",
+      "Linking land rights to economic opportunity"
+    ],
+    "photo": "map-launch-2018"
   },
   {
     "slug": "women-empowerment",
@@ -33,7 +51,12 @@
     "kind": "cross",
     "summary": "Women's voice, land rights and safety at the centre of everything we do.",
     "body": "Women produce most of Liberia's food but are too often left out of decisions about land. Across all programmes, RRF promotes women's land rights and leadership in community governance, and supports women and girls affected by sexual and gender-based violence (SGBV).",
-    "points": ["Women's representation in land governance bodies", "Support for survivors of SGBV", "Leadership and rights training"]
+    "points": [
+      "Women's representation in land governance bodies",
+      "Support for survivors of SGBV",
+      "Leadership and rights training"
+    ],
+    "photo": "community-members-field"
   },
   {
     "slug": "human-rights",
@@ -42,7 +65,12 @@
     "kind": "cross",
     "summary": "Educating people about their rights and standing with them when those rights are violated.",
     "body": "RRF's mission is rooted in social, economic and political rights. We run rights education in communities, document violations and work with communities to seek remedies through national institutions and international mechanisms.",
-    "points": ["Community rights education", "Documentation and evidence-based advocacy", "Access to remedy and grievance mechanisms"]
+    "points": [
+      "Community rights education",
+      "Documentation and evidence-based advocacy",
+      "Access to remedy and grievance mechanisms"
+    ],
+    "photo": "national-land-rights-conference-2024"
   },
   {
     "slug": "community-empowerment",
@@ -51,6 +79,11 @@
     "kind": "cross",
     "summary": "Building organised, confident communities that lead their own development.",
     "body": "Lasting change comes from communities themselves. RRF strengthens community structures, youth groups, people with disabilities, elders and marginalised groups so they can organise, participate in governance and engage government and investors as equals.",
-    "points": ["Strengthening community-based organisations", "Inclusion of youth, the elderly and people with disabilities", "Community participation in national and county platforms"]
+    "points": [
+      "Strengthening community-based organisations",
+      "Inclusion of youth, the elderly and people with disabilities",
+      "Community participation in national and county platforms"
+    ],
+    "photo": "youth-land-rights-conference-2026"
   }
 ]

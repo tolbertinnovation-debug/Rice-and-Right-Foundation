@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { pageHero, sectionHead, partnerWall, ctaBand, photo } from '../components.mjs';
+import { pageHero, sectionHead, partnerWall, ctaBand, pic } from '../components.mjs';
 
 const initials = (n) => { const w = n.split(/\s+/).filter((x) => /^[A-Z][a-z]/.test(x)); return (w[0]?.[0] || '') + (w.length > 1 ? w[w.length - 1][0] : ''); };
 
@@ -14,7 +14,7 @@ function person(p, i) {
 </li>`;
 }
 
-export default function about({ site, team, partners, faq, programmes }) {
+export default function about({ site, team, partners, faq, programmes, events }) {
   const years = new Date().getFullYear() - site.founded;
   const approach = [
     ['book', 'Educate', 'Rights education so communities know what the law guarantees them.'],
@@ -25,7 +25,7 @@ export default function about({ site, team, partners, faq, programmes }) {
   const beneficiaries = ['Communities affected by concessions', 'Customary land owners', 'Community & farmer-based organisations', 'Women & girls affected by SGBV', 'Women, youth & people with disabilities', 'Elderly & marginalised groups', 'Government & policy makers', 'Investors, academia & development partners'];
 
   const aboutBody = `
-${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and livelihoods.', lead: `For ${years} years, Rights &amp; Rice Foundation has stood with communities who suffer injustice and lack equal opportunity.`, crumbs: [['About']] })}
+${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and livelihoods.', lead: `For ${years} years, Rights &amp; Rice Foundation has stood with communities who suffer injustice and lack equal opportunity.`, crumbs: [['About']], photo: 'national-land-rights-conference-2024' })}
 
 <section class="section">
   <div class="wrap two-col">
@@ -36,7 +36,7 @@ ${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and
       <p>Our name says what we believe. <strong>Rights</strong>: social, economic and political rights, above all the right of communities to own and manage the land they have lived on for generations. <strong>Rice</strong>: the food, income and dignity that secure rights make possible.</p>
       <p>We work at national level to shape laws and policies, and at county and community level to make those laws real for the people they are meant to protect.</p>
     </div>
-    <div data-reveal style="--d:120ms">${photo({ caption: 'RRF team with community members', tone: 'green', ratio: '4/5', icon: 'people', seed: 2, label: 'Since ' + site.foundedLabel })}</div>
+    <div data-reveal style="--d:120ms">${pic('rrf-board-staff-2025', { ratio: '4/3' })}</div>
   </div>
 </section>
 
@@ -56,6 +56,18 @@ ${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and
     <ul class="values">
       ${site.values.map((v, i) => `<li data-reveal style="--d:${i * 90}ms"><span class="value-n">${['R', 'E', 'J'][i]}</span><h3>${v.name}</h3><p>${esc(v.text)}</p></li>`).join('')}
     </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="split-head">
+      ${sectionHead({ eyebrow: 'Milestones', title: 'Moments that shaped our work' })}
+      <a class="btn btn-outline" href="events.html#recent" data-reveal>All events ${icon('arrow')}</a>
+    </div>
+    <ol class="milestones">
+      ${[...events.recent].filter((e) => e.date).sort((a, b) => a.date.localeCompare(b.date)).filter((e) => !/Board Meeting/.test(e.title)).map((e, i) => `<li data-reveal style="--d:${(i % 3) * 80}ms">${pic(e.photo, { ratio: '16/10', caption: false, sizes: '(max-width: 720px) 100vw, 33vw' })}<div class="ms-body"><span class="ms-year">${e.date.slice(0, 4)}</span><h3>${esc(e.title)}</h3><p>${esc(e.place)}</p></div></li>`).join('')}
+    </ol>
   </div>
 </section>
 
@@ -103,6 +115,7 @@ ${pageHero({ eyebrow: 'Team & Board', title: 'The people behind RRF', lead: 'Law
   <div class="wrap">
     ${sectionHead({ eyebrow: 'Leadership', title: 'Leadership' })}
     <ul class="people people-lead">${team.leadership.map(person).join('')}</ul>
+    <div class="group-photo" data-reveal>${pic('rrf-board-staff-2025', { ratio: '16/9', sizes: '(max-width: 720px) 100vw, 900px' })}</div>
   </div>
 </section>
 ${staff.length ? `<section class="section section-paper">
@@ -143,6 +156,10 @@ ${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grat
     ${sectionHead({ eyebrow: 'Donors & partners', title: 'Organisations we work with' })}
     ${partnerWall(partners)}
     <div class="partner-legend" data-reveal>${groups.map((g) => `<span><b>${partners.filter((p) => p.type === g).length}</b> ${g === 'Network' ? 'networks & coalitions' : g.toLowerCase() + 's'}</span>`).join('')}</div>
+    <div class="photo-pair">
+      <div data-reveal>${pic('land-for-life-toolkit-launch-2025', { ratio: '16/10' })}</div>
+      <div data-reveal style="--d:100ms">${pic('eu-scales-launch-2026', { ratio: '16/10' })}</div>
+    </div>
   </div>
 </section>
 <section class="section section-paper">

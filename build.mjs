@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { layout } from './src/layout.mjs';
+import { setPhotos } from './src/components.mjs';
 import home from './src/pages/home.mjs';
 import about from './src/pages/about.mjs';
 import work from './src/pages/work.mjs';
@@ -20,10 +21,12 @@ const ctx = {
   resources: read('resources.json'),
   faq: read('faq.json'),
   gallery: read('gallery.json'),
+  photos: read('photos.json').photos,
 };
+setPhotos(ctx.photos);
 
 ctx.impact.stats = ctx.impact.stats.map((s) => (s.value === 'years' ? { ...s, value: new Date().getFullYear() - ctx.site.founded } : s));
-ctx.hasGallery = ctx.gallery.items.some((g) => g.src);
+ctx.hasGallery = ctx.gallery.items.some((id) => ctx.photos[id]);
 
 const OUT = 'dist';
 rmSync(OUT, { recursive: true, force: true });

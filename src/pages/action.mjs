@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { pageHero, sectionHead, fields } from '../components.mjs';
+import { pageHero, sectionHead, fields, pic } from '../components.mjs';
 
 const field = (id, label, type = 'text', { req = false, ac = '', ph = '' } = {}) =>
   `<div class="field"><label for="${id}">${label}${req ? ' <span aria-hidden="true">*</span>' : ''}</label><input id="${id}" name="${id}" type="${type}"${req ? ' required' : ''}${ac ? ` autocomplete="${ac}"` : ''}${ph ? ` placeholder="${ph}"` : ''}></div>`;
@@ -15,7 +15,7 @@ export default function action({ site }) {
   </div>`;
 
   const donateBody = `
-${pageHero({ eyebrow: 'Donate', title: 'Your gift secures land, rights and livelihoods.', lead: 'Give from anywhere: Mobile Money in Liberia, card or PayPal from abroad, or bank transfer for institutions.', tone: 'red', crumbs: [['Donate']] })}
+${pageHero({ eyebrow: 'Donate', title: 'Your gift secures land, rights and livelihoods.', lead: 'Give from anywhere: Mobile Money in Liberia, card or PayPal from abroad, or bank transfer for institutions.', tone: 'red', crumbs: [['Donate']], photo: 'community-members-field' })}
 <section class="section donate-section">
   <div class="wrap donate-grid">
     <div class="donate-box" data-reveal>
@@ -63,7 +63,7 @@ ${pageHero({ eyebrow: 'Donate', title: 'Your gift secures land, rights and livel
     </div>
 
     <aside class="donate-side">
-      <div class="ds-art" data-reveal>${fields({ tone: 'red' })}<p>"Land is life. When a community secures its land, it secures its future."</p></div>
+      <div class="ds-art" data-reveal>${pic('scales-training-salayea-lofa', { caption: false, sizes: '(max-width: 1080px) 100vw, 400px' })}<p>"Land is life. When a community secures its land, it secures its future."</p></div>
       <div class="ds-card" data-reveal style="--d:100ms">
         <h3>Where your gift goes</h3>
         <ul class="ticks">
@@ -83,7 +83,7 @@ ${pageHero({ eyebrow: 'Donate', title: 'Your gift secures land, rights and livel
 
   const skills = ['Law & human rights', 'Community development', 'Agriculture', 'GIS & mapping', 'Communications & media', 'Research', 'Finance & admin', 'IT & data'];
   const involvedBody = `
-${pageHero({ eyebrow: 'Get involved', title: 'Lend your voice, skills and time.', lead: 'Volunteer, build your career with us, or partner with RRF to strengthen communities across Liberia.', tone: 'gold', crumbs: [['Get Involved']] })}
+${pageHero({ eyebrow: 'Get involved', title: 'Lend your voice, skills and time.', lead: 'Volunteer, build your career with us, or partner with RRF to strengthen communities across Liberia.', tone: 'gold', crumbs: [['Get Involved']], photo: 'youth-land-rights-conference-2026' })}
 <section class="section">
   <div class="wrap">
     <ul class="ways">

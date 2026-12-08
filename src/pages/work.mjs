@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { pageHero, sectionHead, ctaBand, photo } from '../components.mjs';
+import { pageHero, sectionHead, ctaBand, photo, pic } from '../components.mjs';
 
 export default function work({ site, programmes, impact, stories }) {
   const tones = ['gold', 'green', 'gold', 'red', 'indigo', 'green'];
@@ -9,7 +9,7 @@ export default function work({ site, programmes, impact, stories }) {
 
   const block = (p, i) => `
 <article class="prog-detail${i % 2 ? ' flip' : ''}" id="${p.slug}">
-  <div class="pd-media" data-reveal>${photo({ src: p.image || '', caption: p.title, tone: tones[i], ratio: '4/3', icon: p.icon, seed: i, label: p.title })}</div>
+  <div class="pd-media" data-reveal>${p.photo ? pic(p.photo, { ratio: '4/3' }) : photo({ caption: p.title, tone: tones[i], ratio: '4/3', icon: p.icon, seed: i, label: p.title })}</div>
   <div class="pd-copy" data-reveal style="--d:100ms">
     <p class="eyebrow">${p.kind === 'programme' ? `Programme ${String(i + 1).padStart(2, '0')}` : 'Cross-cutting theme'}</p>
     <h2><span class="pd-icon">${icon(p.icon)}</span>${esc(p.title)}</h2>
@@ -20,7 +20,7 @@ export default function work({ site, programmes, impact, stories }) {
 </article>`;
 
   const progBody = `
-${pageHero({ eyebrow: 'Programmes', title: 'Our work', lead: 'Three programmes and three cross-cutting themes, all working towards social justice and community economic empowerment.', tone: 'gold', crumbs: [['Programmes']] })}
+${pageHero({ eyebrow: 'Programmes', title: 'Our work', lead: 'Three programmes and three cross-cutting themes, all working towards social justice and community economic empowerment.', tone: 'gold', crumbs: [['Programmes']], photo: 'community-members-field' })}
 <div class="subnav" data-subnav>
   <div class="wrap"><ul>${programmes.map((p) => `<li><a href="#${p.slug}">${icon(p.icon)} ${esc(p.title)}</a></li>`).join('')}</ul></div>
 </div>
@@ -39,7 +39,7 @@ ${pageHero({ eyebrow: 'Programmes', title: 'Our work', lead: 'Three programmes a
 ${ctaBand({ title: 'Fund a programme. Change a community.', text: 'Talk to us about supporting land governance, natural resources or agriculture and food security work.' })}`;
 
   const impactBody = `
-${pageHero({ eyebrow: 'Impact', title: 'Change in law, and on the land', lead: 'From national laws to village boundaries, here is what our work with communities and partners has achieved.', tone: 'green', crumbs: [['Impact']] })}
+${pageHero({ eyebrow: 'Impact', title: 'Change in law, and on the land', lead: 'From national laws to village boundaries, here is what our work with communities and partners has achieved.', tone: 'green', crumbs: [['Impact']], photo: 'icm-mediation-monrovia-2025' })}
 <section class="section stats-band">
   <div class="wrap">
     <ul class="stats">

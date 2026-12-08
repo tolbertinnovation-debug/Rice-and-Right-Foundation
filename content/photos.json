@@ -1,0 +1,86 @@
+{
+  "note": "Photos live in assets/img/photos/ as <file>-1600.jpg (and <file>-800.jpg for large photos). Edit captions here.",
+  "photos": {
+    "community-members-field": {
+      "file": "community-members-field",
+      "caption": "Community members at a field activity",
+      "alt": "Community members, many of them women, gathered in a farming area",
+      "pos": "50% 45%",
+      "w": 1440,
+      "h": 810,
+      "small": true
+    },
+    "youth-land-rights-conference-2026": {
+      "file": "youth-land-rights-conference-2026",
+      "caption": "MAP 2nd National Youth Land Rights Conference, 2026",
+      "alt": "Participants holding the banner of the MAP Second National Youth Land Rights Conference 2026",
+      "pos": "50% 60%",
+      "w": 1430,
+      "h": 953,
+      "small": true
+    },
+    "national-land-rights-conference-2024": {
+      "file": "national-land-rights-conference-2024",
+      "caption": "2024 National Land Rights Conference, Ganta, Nimba County",
+      "alt": "A full conference hall at the 2024 National Land Rights Conference in Ganta",
+      "pos": "50% 50%",
+      "w": 1430,
+      "h": 953,
+      "small": true
+    },
+    "icm-mediation-monrovia-2025": {
+      "file": "icm-mediation-monrovia-2025",
+      "caption": "Community members and Bea Mountain company executives at the ICM mediation meeting, Monrovia, August 2025",
+      "alt": "Community representatives and company executives seated around a mediation table",
+      "pos": "50% 55%",
+      "w": 1600,
+      "h": 1200,
+      "small": true
+    },
+    "scales-training-salayea-lofa": {
+      "file": "scales-training-salayea-lofa",
+      "caption": "Beneficiaries of the SCALES land rights training workshop, Salayea, Lofa County",
+      "alt": "Workshop participants posing with an EU-funded SCALES project banner in Salayea",
+      "pos": "50% 50%",
+      "w": 720,
+      "h": 403,
+      "small": false
+    },
+    "land-for-life-toolkit-launch-2025": {
+      "file": "land-for-life-toolkit-launch-2025",
+      "caption": "Land for Life Toolkit launch, 2025",
+      "alt": "Partners holding a banner for the launch of the Land for Life toolbox and MAP resource mobilisation strategy",
+      "pos": "50% 50%",
+      "w": 956,
+      "h": 466,
+      "small": true
+    },
+    "map-launch-2018": {
+      "file": "map-launch-2018",
+      "caption": "Multi-Actor Platform (MAP) project launch, Monrovia, 2018",
+      "alt": "Participants at the launch of the Land for Life Multi-Actor Platform project",
+      "pos": "50% 40%",
+      "w": 806,
+      "h": 326,
+      "small": true
+    },
+    "eu-scales-launch-2026": {
+      "file": "eu-scales-launch-2026",
+      "caption": "EU SCALES project launch, February 2026",
+      "alt": "Officials and partners at the launch of the EU-funded SCALES project",
+      "pos": "50% 40%",
+      "w": 549,
+      "h": 289,
+      "small": false
+    },
+    "rrf-board-staff-2025": {
+      "file": "rrf-board-staff-2025",
+      "caption": "RRF Board and staff after the July 2025 Board Meeting",
+      "alt": "RRF board and staff members standing beside an RRF banner outside the office",
+      "pos": "50% 50%",
+      "w": 688,
+      "h": 378,
+      "small": false
+    }
+  }
+}

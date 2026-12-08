@@ -1,8 +1,8 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { fields, sectionHead, programmeCard, storyCard, ctaBand, photo } from '../components.mjs';
+import { sectionHead, programmeCard, storyCard, ctaBand, pic } from '../components.mjs';
 
-export default function home({ site, programmes, impact, stories, partners }) {
+export default function home({ site, programmes, impact, stories, partners, events }) {
   const main = programmes.filter((p) => p.kind === 'programme');
   const cross = programmes.filter((p) => p.kind === 'cross');
   const years = new Date().getFullYear() - site.founded;
@@ -27,7 +27,7 @@ export default function home({ site, programmes, impact, stories, partners }) {
       </dl>
     </div>
     <div class="hero-art">
-      <div class="hero-frame">${fields({ tone: 'indigo' })}</div>
+      <div class="hero-frame">${pic('community-members-field', { caption: false, eager: true, sizes: '(max-width: 1080px) 90vw, 40vw' })}</div>
       <div class="float-card fc-1">
         <span class="fc-icon">${icon('shield')}</span>
         <div><strong>Land Rights Law</strong><span>Customary ownership recognised</span></div>
@@ -112,7 +112,7 @@ export default function home({ site, programmes, impact, stories, partners }) {
 
 <section class="section section-paper">
   <div class="wrap feature" data-reveal>
-    <div class="feature-media">${photo({ caption: 'Mining-affected communities, Grand Cape Mount', tone: 'gold', ratio: '5/4', icon: 'scale', seed: 1, label: '5 communities · Independent Complaint Mechanism' })}</div>
+    <div class="feature-media">${pic(featured.photo, { ratio: '5/4' })}</div>
     <div class="feature-copy">
       <p class="eyebrow eyebrow-red">Featured story · ${esc(featured.category)}</p>
       <h2>${esc(featured.title)}</h2>
@@ -145,6 +145,18 @@ export default function home({ site, programmes, impact, stories, partners }) {
       <a class="btn btn-outline" href="news.html" data-reveal>All stories ${icon('arrow')}</a>
     </div>
     <div class="story-grid">${stories.slice(1, 4).map((s, i) => storyCard(s, '', i)).join('')}</div>
+  </div>
+</section>
+
+<section class="section moments">
+  <div class="wrap">
+    <div class="split-head">
+      ${sectionHead({ eyebrow: 'In the field', title: 'Moments from our work', lead: 'From village workshops to national conferences, RRF brings communities, government and partners together.' })}
+      <a class="btn btn-outline" href="gallery.html" data-reveal>View gallery ${icon('arrow')}</a>
+    </div>
+    <ul class="mosaic">
+      ${['youth-land-rights-conference-2026', 'scales-training-salayea-lofa', 'national-land-rights-conference-2024', 'icm-mediation-monrovia-2025', 'land-for-life-toolkit-launch-2025'].map((id) => events.recent.find((e) => e.photo === id)).filter(Boolean).map((e, i) => `<li class="m-${i + 1}" data-reveal style="--d:${i * 70}ms"><a href="events.html#recent">${pic(e.photo, { caption: false, sizes: i === 0 ? '(max-width: 720px) 100vw, 50vw' : '(max-width: 720px) 50vw, 25vw' })}<span class="m-cap"><b>${esc(e.title)}</b><small>${esc([e.place, e.date ? e.date.slice(0, 4) : ''].filter(Boolean).join(' · '))}</small></span></a></li>`).join('')}
+    </ul>
   </div>
 </section>
 

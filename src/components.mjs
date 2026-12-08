@@ -78,14 +78,31 @@ export function photo({ src = '', alt = '', caption = '', tone = 'indigo', base 
   return cover({ tone, icon: ic, seed: seed ?? caption.length, ratio, cls, label });
 }
 
+let PH = {};
+export const setPhotos = (p) => { PH = p || {}; };
+export const getPhoto = (id) => PH[id];
+
+/** Responsive <img> from the photo registry (content/photos.json). */
+export function pic(id, { base = '', ratio = '', cls = '', caption = true, sizes = '(max-width: 720px) 100vw, 50vw', eager = false, pos = '' } = {}) {
+  const p = PH[id];
+  if (!p) return '';
+  const dir = `${base}assets/img/photos/`;
+  const lg = `${dir}${p.file}-1600.jpg`;
+  const sm = p.small ? `${dir}${p.file}-800.jpg` : '';
+  const srcset = sm ? ` srcset="${sm} 800w, ${lg} ${p.w}w" sizes="${sizes}"` : '';
+  return `<figure class="photo is-photo ${cls}"${ratio ? ` style="aspect-ratio:${ratio}"` : ''}><img src="${sm || lg}"${srcset} alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="object-position:${pos || p.pos}">${caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`;
+}
+
 export const CATEGORY_ICON = { 'Corporate accountability': 'scale', 'Land governance': 'land', Policy: 'megaphone', 'Community participation': 'people' };
 
-export function pageHero({ eyebrow, title, lead, tone = 'indigo', crumbs = [], base = '' }) {
+export function pageHero({ eyebrow, title, lead, tone = 'indigo', crumbs = [], base = '', photo: ph = '' }) {
+  const hp = ph && PH[ph];
   const bc = crumbs.length
     ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="${base}index.html">Home</a>${crumbs.map(([l, h]) => h ? `<span>/</span><a href="${base}${h}">${l}</a>` : `<span>/</span><span aria-current="page">${l}</span>`).join('')}</nav>`
     : '';
-  return `<section class="page-hero page-hero-${tone}">
-  <div class="page-hero-art">${fields({ tone, stalks: false })}</div>
+  return `<section class="page-hero page-hero-${tone}${hp ? ' has-photo' : ''}">
+  <div class="page-hero-art">${hp ? pic(ph, { base, caption: false, eager: true, sizes: '100vw' }) : fields({ tone, stalks: false })}</div>
+  ${hp ? `<p class="hero-credit">${esc(hp.caption)}</p>` : ''}
   <div class="wrap page-hero-inner">
     ${bc}
     ${eyebrow ? `<p class="eyebrow eyebrow-gold">${eyebrow}</p>` : ''}
@@ -115,7 +132,7 @@ export function programmeCard(p, base = '', i = 0) {
 export function storyCard(s, base = '', i = 0) {
   const tones = ['gold', 'indigo', 'green', 'red'];
   return `<article class="story-card" data-reveal style="--d:${i * 70}ms">
-  ${photo({ src: s.image || '', caption: s.category, tone: tones[i % 4], base, ratio: '16/10', icon: CATEGORY_ICON[s.category] || 'land', seed: i })}
+  ${s.photo && PH[s.photo] ? pic(s.photo, { base, ratio: '16/10', caption: false, sizes: '(max-width: 720px) 100vw, 33vw' }) : photo({ caption: s.category, tone: tones[i % 4], base, ratio: '16/10', icon: CATEGORY_ICON[s.category] || 'land', seed: i })}
   <div class="story-body">
     <p class="tag">${esc(s.category)}${s.date ? ` · <time datetime="${s.date}">${fmtDate(s.date)}</time>` : ''}</p>
     <h3><a class="stretched" href="${base}news/${s.slug}.html">${esc(s.title)}</a></h3>

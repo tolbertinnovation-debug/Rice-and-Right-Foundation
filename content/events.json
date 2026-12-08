@@ -1,5 +1,5 @@
 {
-  "note": "Items with a date (YYYY-MM-DD) show as upcoming events until the date passes. Items without a date show under 'What we convene'.",
+  "note": "items: future events (YYYY-MM-DD) show as upcoming; items without a date show under 'What we convene'. recent: past events with photos (date as YYYY or YYYY-MM).",
   "items": [
     {
       "title": "Community Land Rights Dialogue",
@@ -18,6 +18,64 @@
       "date": "",
       "place": "Nimba County",
       "text": "Strengthening women's voice and leadership in community land governance bodies."
+    }
+  ],
+  "recent": [
+    {
+      "title": "MAP 2nd National Youth Land Rights Conference",
+      "date": "2026",
+      "place": "Liberia",
+      "photo": "youth-land-rights-conference-2026",
+      "text": "Young people from across Liberia gathered to promote youth land rights, held in celebration of International Youth Day."
+    },
+    {
+      "title": "EU SCALES Project Launch",
+      "date": "2026-02",
+      "place": "Monrovia",
+      "photo": "eu-scales-launch-2026",
+      "text": "Launch of the EU-funded SCALES project with government, civil society and development partners."
+    },
+    {
+      "title": "ICM Mediation Meeting",
+      "date": "2025-08",
+      "place": "Monrovia",
+      "photo": "icm-mediation-monrovia-2025",
+      "text": "Affected community members met Bea Mountain company executives through the Independent Complaint Mechanism mediation process."
+    },
+    {
+      "title": "RRF Board Meeting",
+      "date": "2025-07",
+      "place": "RRF office, Paynesville",
+      "photo": "rrf-board-staff-2025",
+      "text": "RRF Board members and staff met to review progress and guide the organisation’s direction."
+    },
+    {
+      "title": "Land for Life Toolkit Launch",
+      "date": "2025",
+      "place": "Monrovia",
+      "photo": "land-for-life-toolkit-launch-2025",
+      "text": "The MAP Liberia Land Platform launched the Land for Life Toolbox and MAP Resource Mobilisation Strategy with partners."
+    },
+    {
+      "title": "SCALES Land Rights Training Workshop",
+      "date": "",
+      "place": "Salayea, Lofa County",
+      "photo": "scales-training-salayea-lofa",
+      "text": "Community members took part in a land rights training workshop under the SCALES project."
+    },
+    {
+      "title": "National Land Rights Conference",
+      "date": "2024",
+      "place": "Ganta, Nimba County",
+      "photo": "national-land-rights-conference-2024",
+      "text": "Communities, government and civil society met in Ganta to discuss land rights in Liberia."
+    },
+    {
+      "title": "Multi-Actor Platform (MAP) Launch",
+      "date": "2018",
+      "place": "Monrovia",
+      "photo": "map-launch-2018",
+      "text": "Launch of the Land for Life Multi-Actor Platform: “Making policies work for food security”."
     }
   ]
 }
