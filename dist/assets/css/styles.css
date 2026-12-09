@@ -1221,3 +1221,36 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
 @media (min-width: 721px) and (max-width: 1080px) { .ph-frame { aspect-ratio: 16 / 9; } }
 .ph-dot { width: 34px; height: 40px; }
 @media (max-width: 720px) { .ph-dot { width: 28px; height: 40px; } .ph-dots { gap: 2px; } }
+
+/* Bigger hero photos, smaller hero text ------------------------------------- */
+.hero-light .hero-grid { grid-template-columns: .82fr 1.25fr; gap: clamp(28px, 3.5vw, 56px); }
+.hero-light .h1, .hero-light h1 { font-size: clamp(2rem, 3.3vw, 3rem); line-height: 1.12; margin-bottom: 16px; }
+.hero-light .lead { font-size: 1.02rem; line-height: 1.65; margin-bottom: 26px; }
+.hero-light .hero-eyebrow { font-size: .72rem; padding: 7px 13px; }
+.hero-light .hero-actions { flex-wrap: wrap; gap: 10px; }
+.hero-light .hero-actions .btn-lg { padding: 14px 22px; font-size: .95rem; }
+.hero-light .hero-frame { aspect-ratio: 1 / .86; }
+.hero-light .slider-nav { margin-top: 24px; }
+
+.ph-grid { grid-template-columns: .78fr 1.4fr; gap: clamp(28px, 4vw, 60px); }
+.page-hero-split h1 { font-size: clamp(1.9rem, 3vw, 2.75rem); margin: 8px 0 14px; }
+.page-hero-split .lead { font-size: 1rem; line-height: 1.65; }
+.page-hero-split .crumbs { font-size: .85rem; margin-bottom: 12px; }
+.page-hero-split .eyebrow { font-size: .72rem; }
+
+@media (max-width: 1080px) {
+  .hero-light .hero-grid, .ph-grid { grid-template-columns: 1fr; }
+  .hero-light .hero-frame { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 720px) {
+  .hero-light .h1, .hero-light h1 { font-size: 1.8rem; }
+  .hero-light .lead, .page-hero-split .lead { font-size: .95rem; }
+  .hero-light .hero-frame { aspect-ratio: 1 / .9; }
+  .page-hero-split h1 { font-size: 1.75rem; }
+  .ph-frame { aspect-ratio: 1 / .85; }
+}
+@media (max-width: 720px) { .sl-edge { top: calc(var(--hero-pt) + min(680px, 100vw - 2 * var(--gutter)) * .45); } }
+.hero-light .hero-grid { grid-template-columns: .87fr 1.25fr; }
+.hero-light .hero-actions .btn-lg { padding: 13px 18px; font-size: .92rem; gap: 8px; }
+@media (max-width: 1080px) { .hero-light .hero-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .hero-light .hero-actions .btn-lg { padding: 14px 20px; font-size: .95rem; } }
