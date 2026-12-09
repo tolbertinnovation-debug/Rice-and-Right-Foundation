@@ -15,8 +15,8 @@
       "caption": "MAP 2nd National Youth Land Rights Conference, 2026",
       "alt": "Participants holding the banner of the MAP Second National Youth Land Rights Conference 2026",
       "pos": "50% 60%",
-      "w": 1430,
-      "h": 953,
+      "w": 1600,
+      "h": 1066,
       "small": true
     },
     "national-land-rights-conference-2024": {
@@ -42,17 +42,17 @@
       "caption": "Beneficiaries of the SCALES land rights training workshop, Salayea, Lofa County",
       "alt": "Workshop participants posing with an EU-funded SCALES project banner in Salayea",
       "pos": "50% 50%",
-      "w": 720,
-      "h": 403,
-      "small": false
+      "w": 1440,
+      "h": 806,
+      "small": true
     },
     "land-for-life-toolkit-launch-2025": {
       "file": "land-for-life-toolkit-launch-2025",
       "caption": "Land for Life Toolkit launch, 2025",
       "alt": "Partners holding a banner for the launch of the Land for Life toolbox and MAP resource mobilisation strategy",
       "pos": "50% 50%",
-      "w": 956,
-      "h": 466,
+      "w": 1600,
+      "h": 780,
       "small": true
     },
     "map-launch-2018": {
@@ -60,8 +60,8 @@
       "caption": "Multi-Actor Platform (MAP) project launch, Monrovia, 2018",
       "alt": "Participants at the launch of the Land for Life Multi-Actor Platform project",
       "pos": "50% 40%",
-      "w": 806,
-      "h": 326,
+      "w": 1600,
+      "h": 647,
       "small": true
     },
     "eu-scales-launch-2026": {
