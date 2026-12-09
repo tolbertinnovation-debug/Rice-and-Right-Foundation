@@ -1265,3 +1265,12 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
 @media (max-width: 720px) { .hero.hero-light { --hero-pt: 12px; } .page-hero.page-hero-split { padding-top: 12px; } }
 .page-hero.page-hero-split { padding-bottom: clamp(24px, 3vw, 40px); }
 @media (max-width: 720px) { .page-hero.page-hero-split { padding-bottom: 28px; } }
+
+/* Light brand tint behind the hero and page banners ----------------------- */
+.hero-light .hero-bg, .ph-bg { background:
+  radial-gradient(55% 70% at 92% 8%, rgba(242, 194, 48, .22), transparent 65%),
+  radial-gradient(45% 60% at 4% 100%, rgba(215, 53, 43, .07), transparent 62%),
+  radial-gradient(60% 80% at 18% 0%, rgba(84, 68, 168, .10), transparent 65%),
+  linear-gradient(135deg, #F5F3FC 0%, #FAF8F6 48%, #FDF6E6 100%); }
+.hero-light .hero-bg::after, .ph-bg::after { background-image: radial-gradient(rgba(41, 24, 102, .09) 1px, transparent 1px); background-size: 22px 22px; }
+.page-hero.page-hero-split { border-bottom: 1px solid rgba(30, 18, 82, .08); }
