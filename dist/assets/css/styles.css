@@ -1097,3 +1097,26 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   .mm-col + .mm-col { border-left: 0; padding-left: 0; margin-top: 6px; }
   .mm-head { margin: 8px 12px 2px; border-bottom-width: 1px; }
 }
+
+/* Home hero: light (white) version ------------------------------------------ */
+.hero.hero-light { background: #fff; color: var(--ink); }
+.hero-light .hero-bg { background:
+  radial-gradient(50% 60% at 90% 18%, rgba(242, 194, 48, .2), transparent 62%),
+  radial-gradient(40% 55% at -5% 105%, rgba(215, 53, 43, .09), transparent 60%),
+  radial-gradient(35% 45% at 45% -10%, rgba(84, 68, 168, .07), transparent 60%),
+  linear-gradient(180deg, #fff 0%, #FDFBF6 60%, var(--paper) 100%); }
+.hero-light .hero-bg::after { opacity: 1; background-image: radial-gradient(rgba(41, 24, 102, .11) 1px, transparent 1px); }
+.hero-light h1, .hero-light .h1 { color: var(--indigo-800); }
+.hero-light h1 em, .hero-light .h1 em { color: var(--red-500); }
+.hero-light .lead { color: #4A4566; }
+.hero-light .hero-eyebrow { color: var(--indigo-700); background: #fff; border-color: var(--line); box-shadow: 0 6px 18px -10px rgba(20, 11, 56, .25); }
+.hero-light .btn-ghost { --fg: var(--indigo-800); border-color: rgba(30, 18, 82, .22); }
+.hero-light .btn-ghost:hover { --bg: var(--indigo-50); border-color: var(--indigo-700); }
+.hero-light .sl-btn, .hero-light .sl-pause { color: var(--indigo-800); border-color: rgba(30, 18, 82, .2); background: #fff; }
+.hero-light .sl-btn:hover, .hero-light .sl-pause:hover { background: var(--indigo-800); border-color: var(--indigo-800); color: #fff; }
+.hero-light .sl-dot span { background: rgba(30, 18, 82, .14); }
+.hero-light .sl-dot span::after { background: var(--red-500); }
+.hero-light .float-card { box-shadow: 0 24px 48px -18px rgba(20, 11, 56, .35), 0 0 0 1px rgba(23, 18, 58, .05); }
+.hero-light .hero-frame::after { background: linear-gradient(180deg, transparent 65%, rgba(20, 11, 56, .25)); }
+.hero-light .hero-art { filter: drop-shadow(0 30px 40px rgba(20, 11, 56, .18)); }
+.site-header { border-bottom: 1px solid rgba(23, 18, 58, .07); }

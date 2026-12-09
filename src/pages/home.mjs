@@ -26,7 +26,7 @@ export default function home({ site, programmes, impact, stories, partners, even
   ];
 
   const body = `
-<section class="hero">
+<section class="hero hero-light">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy" data-slider aria-roledescription="carousel" aria-label="Our work">
