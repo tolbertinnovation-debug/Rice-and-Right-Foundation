@@ -1254,3 +1254,14 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
 .hero-light .hero-actions .btn-lg { padding: 13px 18px; font-size: .92rem; gap: 8px; }
 @media (max-width: 1080px) { .hero-light .hero-grid { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .hero-light .hero-actions .btn-lg { padding: 14px 20px; font-size: .95rem; } }
+
+/* Hero text starts at the top, close to the header */
+.hero-light .hero-grid, .ph-grid { align-items: start; }
+.hero.hero-light { --hero-pt: clamp(18px, 2vw, 28px); }
+.page-hero.page-hero-split { padding-top: clamp(18px, 2vw, 28px); }
+.hero-light .hero-copy, .ph-copy { padding-top: 4px; }
+.page-hero-split .crumbs { margin-bottom: 8px; }
+@media (max-width: 1080px) { .hero.hero-light { --hero-pt: 14px; } .page-hero.page-hero-split { padding-top: 14px; } }
+@media (max-width: 720px) { .hero.hero-light { --hero-pt: 12px; } .page-hero.page-hero-split { padding-top: 12px; } }
+.page-hero.page-hero-split { padding-bottom: clamp(24px, 3vw, 40px); }
+@media (max-width: 720px) { .page-hero.page-hero-split { padding-bottom: 28px; } }
