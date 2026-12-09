@@ -54,10 +54,6 @@ export default function home({ site, programmes, impact, stories, partners, even
         <span class="fc-icon">${icon('shield')}</span>
         <div><strong>Land Rights Law</strong><span>Customary ownership recognised</span></div>
       </div>
-      <div class="float-card fc-2">
-        <span class="fc-icon fc-red">${icon('fist')}</span>
-        <div><strong>Respect · Equity · Justice</strong><span>Our core values</span></div>
-      </div>
     </div>
   </div>
 </section>
