@@ -95,12 +95,38 @@ export function pic(id, { base = '', ratio = '', cls = '', caption = true, sizes
 
 export const CATEGORY_ICON = { 'Corporate accountability': 'scale', 'Land governance': 'land', Policy: 'megaphone', 'Community participation': 'people' };
 
+// Photos used in rotating page banners (largest, clearest first).
+const HERO_POOL = ['national-land-rights-conference-2024', 'youth-land-rights-conference-2026', 'community-members-field', 'icm-mediation-monrovia-2025', 'land-for-life-toolkit-launch-2025', 'map-launch-2018', 'scales-training-salayea-lofa', 'rrf-board-staff-2025'];
+
 export function pageHero({ eyebrow, title, lead, tone = 'indigo', crumbs = [], base = '', photo: ph = '' }) {
   const hp = ph && PH[ph];
   const bc = crumbs.length
     ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="${base}index.html">Home</a>${crumbs.map(([l, h]) => h ? `<span>/</span><a href="${base}${h}">${l}</a>` : `<span>/</span><span aria-current="page">${l}</span>`).join('')}</nav>`
     : '';
-  return `<section class="page-hero page-hero-${tone}${hp ? ' has-photo' : ''}">
+  if (hp) {
+    const ids = [ph, ...HERO_POOL.filter((id) => id !== ph && PH[id])].slice(0, 4);
+    const slides = ids.map((id, i) => `<div class="ph-slide${i === 0 ? ' is-on' : ''}" data-caption="${esc(PH[id].caption)}">${pic(id, { base, caption: false, eager: i === 0, sizes: '(max-width: 1080px) 100vw, 55vw' })}</div>`).join('');
+    const dots = ids.map((id, i) => `<button type="button" class="ph-dot${i === 0 ? ' is-on' : ''}" aria-label="Show photo ${i + 1} of ${ids.length}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
+    return `<section class="page-hero page-hero-split">
+  <div class="ph-bg" aria-hidden="true"></div>
+  <div class="wrap ph-grid">
+    <div class="ph-copy">
+      ${bc}
+      ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+      <h1>${title}</h1>
+      ${lead ? `<p class="lead">${lead}</p>` : ''}
+    </div>
+    <div class="ph-media" data-ph-slides>
+      <div class="ph-frame">${slides}</div>
+      <div class="ph-meta">
+        <p class="ph-caption" aria-live="polite"><strong>Photo:</strong> <span>${esc(hp.caption)}</span></p>
+        <div class="ph-dots">${dots}</div>
+      </div>
+    </div>
+  </div>
+</section>`;
+  }
+  return `<section class="page-hero page-hero-${tone}">
   <div class="page-hero-art">${hp ? pic(ph, { base, caption: false, eager: true, sizes: '100vw' }) : fields({ tone, stalks: false })}</div>
   ${hp ? `<p class="hero-credit">${esc(hp.caption)}</p>` : ''}
   <div class="wrap page-hero-inner">

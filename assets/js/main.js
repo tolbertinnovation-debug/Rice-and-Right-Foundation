@@ -64,6 +64,29 @@
     schedule();
   }
 
+  /* Inner page banners: rotating photos */
+  $$('[data-ph-slides]').forEach((box) => {
+    const slides = $$('.ph-slide', box), dots = $$('.ph-dot', box), cap = $('.ph-caption span', box);
+    if (slides.length < 2) return;
+    let cur = 0, timer = null, hover = false;
+    const plan = () => { clearTimeout(timer); if (!reduced && !hover && !document.hidden) timer = setTimeout(() => show(cur + 1), 5500); };
+    const show = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-on', i === cur));
+      dots.forEach((d, i) => { d.classList.toggle('is-on', i === cur); if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      if (cap) cap.textContent = slides[cur].dataset.caption || '';
+      plan();
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    box.addEventListener('mouseenter', () => { hover = true; plan(); });
+    box.addEventListener('mouseleave', () => { hover = false; plan(); });
+    let x0 = null;
+    box.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener('visibilitychange', plan);
+    plan();
+  });
+
   /* Mobile nav */
   const toggle = $('.nav-toggle');
   const setNav = (open) => {
