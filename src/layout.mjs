@@ -37,7 +37,8 @@ function header(site, path, base, hasGallery, programmes = []) {
   const items = nav.map((item) => {
     const active = isActive(item, path) ? ' is-active' : '';
     if (item.mega && programmes.length) {
-      const cards = programmes.map((p) => `<li><a class="mm-item" href="${base}programmes.html#${p.slug}"><span class="mm-icon">${icon(p.icon)}</span><span class="mm-text"><strong>${esc(p.title)}</strong><span>${esc(p.menu || '')}</span></span></a></li>`).join('');
+      const card = (p) => `<li><a class="mm-item" href="${base}programmes.html#${p.slug}"><span class="mm-icon">${icon(p.icon)}</span><span class="mm-text"><strong>${esc(p.title)}</strong><span>${esc(p.menu || '')}</span></span></a></li>`;
+      const group = (title, kind) => `<div class="mm-col"><p class="mm-head">${title}</p><ul class="mm-list">${programmes.filter((p) => p.kind === kind).map(card).join('')}</ul></div>`;
       return `<li class="has-sub has-mega">
         <button class="nav-link${active}" type="button" aria-expanded="false">${item.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
         <div class="sub sub-mega">
@@ -45,7 +46,7 @@ function header(site, path, base, hasGallery, programmes = []) {
             <img src="${base}assets/img/photos/community-members-field-800.jpg" alt="" loading="lazy" width="800" height="533">
             <span class="mm-feature-text"><strong>Our programmes</strong><span>Six areas of work, one goal: secure rights and better lives for Liberia's rural communities.</span><em>View all programmes ${icon('arrow')}</em></span>
           </a>
-          <ul class="mm-grid">${cards}</ul>
+          <div class="mm-grid">${group('Programmes', 'programme')}${group('Cross-cutting', 'cross')}</div>
         </div>
       </li>`;
     }

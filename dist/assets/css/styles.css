@@ -1088,3 +1088,12 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   .fc-1 { left: 4px; bottom: 10%; }
   .fc-2 { right: 4px; top: 5%; }
 }
+/* Mega menu: Programmes | Cross-cutting columns */
+.mm-grid { gap: 0 8px; }
+.mm-col + .mm-col { border-left: 1px solid var(--line); padding-left: 8px; }
+.mm-head { margin: 6px 12px 4px; padding-bottom: 8px; border-bottom: 2px solid var(--red-500); font: 700 .78rem/1 var(--ff-body, inherit); letter-spacing: .14em; text-transform: uppercase; color: var(--red-500); }
+.mm-list { list-style: none; margin: 0; padding: 0; }
+@media (max-width: 1080px) {
+  .mm-col + .mm-col { border-left: 0; padding-left: 0; margin-top: 6px; }
+  .mm-head { margin: 8px 12px 2px; border-bottom-width: 1px; }
+}
