@@ -88,7 +88,7 @@ ${pageHero({ eyebrow: 'About RRF', title: 'A Liberian voice for land, rights and
       <p>We work at national level and at county and community level. Our work reaches those who suffer injustice directly, and the duty bearers and partners who can change things.</p>
       <a class="link-arrow" href="programmes.html">See our programmes ${icon('arrow')}</a>
     </div>
-    <ul class="chips" data-reveal style="--d:120ms">${beneficiaries.map((b) => `<li>${icon('check')} ${b}</li>`).join('')}</ul>
+    <ul class="chips chips-grid" data-reveal style="--d:120ms">${beneficiaries.map((b) => `<li>${icon('check')} ${b}</li>`).join('')}</ul>
   </div>
 </section>
 
@@ -110,7 +110,7 @@ ${ctaBand({ title: 'Join us in building an equitable Liberia.', text: 'Partner w
   const staff = team.staff.filter((p) => !p.placeholder);
   const board = team.board.filter((p) => !p.placeholder);
   const teamBody = `
-${pageHero({ eyebrow: 'Team & Board', title: 'The people behind RRF', lead: 'Lawyers, community organisers, agriculturalists and advocates, working side by side with communities.', crumbs: [['About', 'about.html'], ['Team & Board']] })}
+${pageHero({ eyebrow: 'Team & Board', title: 'The people behind RRF', lead: 'Lawyers, community organisers, agriculturalists and advocates, working side by side with communities.', crumbs: [['About', 'about.html'], ['Team & Board']], photo: 'rrf-board-staff-2025' })}
 <section class="section">
   <div class="wrap">
     ${sectionHead({ eyebrow: 'Leadership', title: 'Leadership' })}
@@ -150,7 +150,7 @@ ${staff.length ? `<section class="section section-paper">
 
   const groups = ['Donor', 'Network', 'Partner'];
   const partnersBody = `
-${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grateful to the donors, networks and partners who make our work possible and amplify community voices.', crumbs: [['About', 'about.html'], ['Partners']] })}
+${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grateful to the donors, networks and partners who make our work possible and amplify community voices.', crumbs: [['About', 'about.html'], ['Partners']], photo: 'map-launch-2018' })}
 <section class="section">
   <div class="wrap">
     ${sectionHead({ eyebrow: 'Donors & partners', title: 'Organisations we work with' })}
@@ -183,7 +183,7 @@ ${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grat
 </section>`;
 
   const faqBody = `
-${pageHero({ eyebrow: 'FAQ', title: 'Frequently asked questions', lead: 'Quick answers about who we are, how we work and how you can help.', crumbs: [['About', 'about.html'], ['FAQ']] })}
+${pageHero({ eyebrow: 'FAQ', title: 'Frequently asked questions', lead: 'Quick answers about who we are, how we work and how you can help.', crumbs: [['About', 'about.html'], ['FAQ']], photo: 'community-members-field' })}
 <section class="section">
   <div class="wrap narrow">
     <div class="faq">

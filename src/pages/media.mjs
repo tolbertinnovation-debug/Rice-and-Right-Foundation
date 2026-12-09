@@ -12,7 +12,7 @@ const fmtMonth = (d) => (d.length === 7 ? new Date(d + '-01T00:00:00').toLocaleD
 export default function media({ site, stories, events, gallery, resources }) {
   const cats = [...new Set(stories.map((s) => s.category))];
   const newsBody = `
-${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories of communities claiming their rights, and updates on our work across Liberia.', tone: 'red', crumbs: [['News & Stories']] })}
+${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories of communities claiming their rights, and updates on our work across Liberia.', tone: 'red', crumbs: [['News & Stories']], photo: 'land-for-life-toolkit-launch-2025' })}
 <section class="section">
   <div class="wrap">
     ${filterBar(cats, 'Filter stories')}
@@ -60,7 +60,15 @@ ${pageHero({ eyebrow: 'News & Stories', title: 'From the field', lead: 'Stories 
   const convene = events.items.filter((e) => !e.date);
   const eventsBody = `
 ${pageHero({ eyebrow: 'Events', title: 'Forums, dialogues & meetings', lead: 'Where communities, government, civil society and partners come together.', tone: 'indigo', crumbs: [['Media', 'news.html'], ['Events']], photo: 'youth-land-rights-conference-2026' })}
-<section class="section">
+${(events.recent || []).length ? `<section class="section" id="recent">
+  <div class="wrap">
+    ${sectionHead({ eyebrow: 'Recent events', title: 'Where we have brought people together' })}
+    <ul class="recent">
+      ${events.recent.map((e, i) => `<li class="rc${i === 0 ? ' rc-lead' : ''}" data-reveal style="--d:${(i % 3) * 70}ms">${pic(e.photo, { ratio: i === 0 ? '16/9' : '16/10', caption: false, sizes: i === 0 ? '(max-width: 720px) 100vw, 60vw' : '(max-width: 720px) 100vw, 33vw' })}<div class="rc-body"><p class="tag">${esc([e.date ? fmtMonth(e.date) : '', e.place].filter(Boolean).join(' · '))}</p><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></li>`).join('')}
+    </ul>
+  </div>
+</section>` : ''}
+<section class="section section-tight">
   <div class="wrap narrow">
     ${sectionHead({ eyebrow: 'Calendar', title: 'Upcoming events' })}
     ${upcoming.length ? `<ul class="events">
@@ -72,17 +80,9 @@ ${pageHero({ eyebrow: 'Events', title: 'Forums, dialogues & meetings', lead: 'Wh
           <a class="btn btn-outline btn-sm" href="contact.html?subject=${encodeURIComponent('Event: ' + e.title)}">Enquire</a>
         </li>`;
       }).join('')}
-    </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('calendar')}</span><h3>New dates will be announced soon</h3><p>Subscribe to our newsletter below or message us to hear about upcoming forums and dialogues first.</p>${site.facebook ? `<a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Follow on Facebook</a>` : `<a class="btn btn-primary" href="https://wa.me/${site.whatsapp}" rel="noopener">${icon('whatsapp')} Message us on WhatsApp</a>`}</div>`}
+    </ul>` : `<div class="empty-inline" data-reveal><span class="es-icon">${icon('calendar')}</span><div><h3>New dates will be announced soon</h3><p>Subscribe to our newsletter below or message us to hear about upcoming forums and dialogues first.</p></div>${site.facebook ? `<a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Follow on Facebook</a>` : `<a class="btn btn-primary" href="https://wa.me/${site.whatsapp}" rel="noopener">${icon('whatsapp')} Message us on WhatsApp</a>`}</div>`}
   </div>
 </section>
-${(events.recent || []).length ? `<section class="section" id="recent">
-  <div class="wrap">
-    ${sectionHead({ eyebrow: 'Recent events', title: 'Where we have brought people together' })}
-    <ul class="recent">
-      ${events.recent.map((e, i) => `<li class="rc${i === 0 ? ' rc-lead' : ''}" data-reveal style="--d:${(i % 3) * 70}ms">${pic(e.photo, { ratio: i === 0 ? '16/9' : '16/10', caption: false, sizes: i === 0 ? '(max-width: 720px) 100vw, 60vw' : '(max-width: 720px) 100vw, 33vw' })}<div class="rc-body"><p class="tag">${esc([e.date ? fmtMonth(e.date) : '', e.place].filter(Boolean).join(' · '))}</p><h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div></li>`).join('')}
-    </ul>
-  </div>
-</section>` : ''}
 ${convene.length ? `<section class="section section-paper">
   <div class="wrap">
     ${sectionHead({ eyebrow: 'What we convene', title: 'Spaces where communities are heard', lead: 'RRF regularly brings people together at community, county and national level.' })}
@@ -108,7 +108,7 @@ ${pageHero({ eyebrow: 'Gallery', title: 'Our work in pictures', lead: 'Moments f
 
   const types = [...new Set(resources.items.map((r) => r.type))];
   const resourcesBody = `
-${pageHero({ eyebrow: 'Resources', title: 'Reports & publications', lead: 'Annual reports, policy briefs, case studies and organisational documents.', tone: 'green', crumbs: [['Media', 'news.html'], ['Resources']] })}
+${pageHero({ eyebrow: 'Resources', title: 'Reports & publications', lead: 'Annual reports, policy briefs, case studies and organisational documents.', tone: 'green', crumbs: [['Media', 'news.html'], ['Resources']], photo: 'icm-mediation-monrovia-2025' })}
 <section class="section">
   <div class="wrap">
     <div class="res-tools">

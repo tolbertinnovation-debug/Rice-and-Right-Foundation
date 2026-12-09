@@ -121,7 +121,9 @@ export function sectionHead({ eyebrow, title, lead, align = 'left', cls = '' }) 
 }
 
 export function programmeCard(p, base = '', i = 0) {
-  return `<article class="prog-card" data-reveal style="--d:${i * 70}ms">
+  const ph = p.photo && PH[p.photo];
+  return `<article class="prog-card${ph ? ' has-photo' : ''}" data-reveal style="--d:${i * 70}ms">
+  ${ph ? `<div class="prog-photo">${pic(p.photo, { base, ratio: '16/10', caption: false, sizes: '(max-width: 720px) 100vw, 33vw' })}</div>` : ''}
   <div class="prog-icon">${icon(p.icon)}</div>
   <h3><a href="${base}programmes.html#${p.slug}" class="stretched">${esc(p.title)}</a></h3>
   <p>${esc(p.summary)}</p>

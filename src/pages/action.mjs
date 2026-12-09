@@ -148,7 +148,7 @@ ${pageHero({ eyebrow: 'Get involved', title: 'Lend your voice, skills and time.'
 </section>`;
 
   const contactBody = `
-${pageHero({ eyebrow: 'Contact', title: "Let's talk.", lead: 'Questions, partnerships, media or community support: we would like to hear from you.', tone: 'indigo', crumbs: [['Contact']] })}
+${pageHero({ eyebrow: 'Contact', title: "Let's talk.", lead: 'Questions, partnerships, media or community support: we would like to hear from you.', tone: 'indigo', crumbs: [['Contact']], photo: 'youth-land-rights-conference-2026' })}
 <section class="section">
   <div class="wrap contact-grid">
     <div class="contact-cards">

@@ -5,7 +5,6 @@ import { sectionHead, programmeCard, storyCard, ctaBand, pic, partnerMark } from
 export default function home({ site, programmes, impact, stories, partners, events }) {
   const main = programmes.filter((p) => p.kind === 'programme');
   const cross = programmes.filter((p) => p.kind === 'cross');
-  const years = new Date().getFullYear() - site.founded;
   const featured = stories[0];
 
   const body = `
@@ -20,11 +19,6 @@ export default function home({ site, programmes, impact, stories, partners, even
         <a class="btn btn-gold btn-lg" href="donate.html">${icon('heart')} Support our work</a>
         <a class="btn btn-ghost btn-lg" href="programmes.html">Explore our programmes ${icon('arrow')}</a>
       </div>
-      <dl class="hero-facts">
-        <div><dt>${years}+</dt><dd>years standing with communities</dd></div>
-        <div><dt>6</dt><dd>national policies &amp; laws influenced</dd></div>
-        <div><dt>3</dt><dd>counties securing land titles</dd></div>
-      </dl>
     </div>
     <div class="hero-art">
       <div class="hero-frame">${pic('community-members-field', { caption: false, eager: true, sizes: '(max-width: 1080px) 90vw, 40vw' })}</div>
