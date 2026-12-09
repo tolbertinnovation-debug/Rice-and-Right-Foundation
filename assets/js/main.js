@@ -46,8 +46,8 @@
       dots.forEach((d, i) => { d.classList.toggle('is-on', i === cur); if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       schedule();
     };
-    $('.sl-next', slider).addEventListener('click', () => show(cur + 1));
-    $('.sl-prev', slider).addEventListener('click', () => show(cur - 1));
+    $('.sl-next', hero).addEventListener('click', () => show(cur + 1));
+    $('.sl-prev', hero).addEventListener('click', () => show(cur - 1));
     dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
     const setPauseLabel = () => pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
     pauseBtn.addEventListener('click', () => { paused = !paused; setPauseLabel(); schedule(); });

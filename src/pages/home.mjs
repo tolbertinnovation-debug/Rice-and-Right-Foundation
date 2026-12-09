@@ -42,9 +42,7 @@ export default function home({ site, programmes, impact, stories, partners, even
         </div>`).join('')}
       </div>
       <div class="slider-nav">
-        <button type="button" class="sl-btn sl-prev" aria-label="Previous slide">${icon('arrow')}</button>
         <div class="sl-dots">${SLIDES.map((sl, i) => `<button type="button" class="sl-dot${i === 0 ? ' is-on' : ''}" aria-label="Show slide ${i + 1}: ${sl.label}"${i === 0 ? ' aria-current="true"' : ''}><span></span></button>`).join('')}</div>
-        <button type="button" class="sl-btn sl-next" aria-label="Next slide">${icon('arrow')}</button>
         <button type="button" class="sl-pause" aria-label="Pause slideshow" data-paused-label="Play slideshow"><span class="i-pause"></span></button>
       </div>
     </div>
@@ -56,6 +54,8 @@ export default function home({ site, programmes, impact, stories, partners, even
       </div>
     </div>
   </div>
+  <button type="button" class="sl-btn sl-edge sl-prev" aria-label="Previous slide">${icon('arrow')}</button>
+  <button type="button" class="sl-btn sl-edge sl-next" aria-label="Next slide">${icon('arrow')}</button>
 </section>
 
 <section class="prog-strip" aria-label="Our programmes">
