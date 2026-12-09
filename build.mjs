@@ -38,7 +38,7 @@ const pages = [home, about, work, media, action].flatMap((fn) => fn(ctx));
 for (const p of pages) {
   const file = join(OUT, p.path);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, layout({ site: ctx.site, hasGallery: ctx.hasGallery, ...p }));
+  writeFileSync(file, layout({ site: ctx.site, hasGallery: ctx.hasGallery, programmes: ctx.programmes, ...p }));
 }
 
 mkdirSync(join(OUT, 'assets/data'), { recursive: true });

@@ -12,7 +12,8 @@
       "Multi-actor platforms that give communities a seat with duty bearers",
       "Conflict prevention and dispute resolution"
     ],
-    "photo": "scales-training-salayea-lofa"
+    "photo": "scales-training-salayea-lofa",
+    "menu": "Legal title to customary land"
   },
   {
     "slug": "natural-resources",
@@ -27,7 +28,8 @@
       "Free, prior and informed consent (FPIC)",
       "Co-chair of the NGO Coalition of Liberia on the EU Forest Partnership"
     ],
-    "photo": "icm-mediation-monrovia-2025"
+    "photo": "icm-mediation-monrovia-2025",
+    "menu": "Forests, mining and carbon"
   },
   {
     "slug": "agriculture-food-security",
@@ -42,7 +44,8 @@
       "Women and youth in agriculture",
       "Linking land rights to economic opportunity"
     ],
-    "photo": "map-launch-2018"
+    "photo": "map-launch-2018",
+    "menu": "Food, farming and income"
   },
   {
     "slug": "women-empowerment",
@@ -56,7 +59,8 @@
       "Support for survivors of SGBV",
       "Leadership and rights training"
     ],
-    "photo": "community-members-field"
+    "photo": "community-members-field",
+    "menu": "Women's land rights and leadership"
   },
   {
     "slug": "human-rights",
@@ -70,7 +74,8 @@
       "Documentation and evidence-based advocacy",
       "Access to remedy and grievance mechanisms"
     ],
-    "photo": "national-land-rights-conference-2024"
+    "photo": "national-land-rights-conference-2024",
+    "menu": "Accountability and redress"
   },
   {
     "slug": "community-empowerment",
@@ -84,6 +89,7 @@
       "Inclusion of youth, the elderly and people with disabilities",
       "Community participation in national and county platforms"
     ],
-    "photo": "youth-land-rights-conference-2026"
+    "photo": "youth-land-rights-conference-2026",
+    "menu": "A stronger voice for communities and youth"
   }
 ]

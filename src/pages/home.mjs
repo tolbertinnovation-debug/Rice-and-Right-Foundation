@@ -62,6 +62,14 @@ export default function home({ site, programmes, impact, stories, partners, even
   </div>
 </section>
 
+<section class="prog-strip" aria-label="Our programmes">
+  <div class="wrap">
+    <ul class="ps-list">
+      ${programmes.map((p, i) => `<li data-reveal style="--d:${i * 60}ms"><a href="programmes.html#${p.slug}"><span class="ps-icon ps-${['gold', 'red', 'indigo'][i % 3]}">${icon(p.icon)}</span><strong>${esc(p.title)}</strong><span>${esc(p.menu)}</span></a></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
 <section class="trust" aria-label="Partners and donors">
   <div class="wrap trust-inner">
     <p>In partnership with</p>

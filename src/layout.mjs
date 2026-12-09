@@ -13,7 +13,7 @@ export const NAV = [
       { label: 'FAQ', href: 'faq.html', desc: 'Common questions' },
     ],
   },
-  { label: 'Programmes', href: 'programmes.html' },
+  { label: 'Programmes', href: 'programmes.html', mega: true },
   { label: 'Impact', href: 'impact.html' },
   {
     label: 'Media', href: 'news.html', children: [
@@ -32,10 +32,23 @@ function isActive(item, path) {
   return (item.children || []).some((c) => c.href === path) || (path.startsWith('news/') && item.label === 'Media');
 }
 
-function header(site, path, base, hasGallery) {
+function header(site, path, base, hasGallery, programmes = []) {
   const nav = NAV.map((item) => (item.children ? { ...item, children: item.children.filter((c) => hasGallery || c.href !== 'gallery.html') } : item));
   const items = nav.map((item) => {
     const active = isActive(item, path) ? ' is-active' : '';
+    if (item.mega && programmes.length) {
+      const cards = programmes.map((p) => `<li><a class="mm-item" href="${base}programmes.html#${p.slug}"><span class="mm-icon">${icon(p.icon)}</span><span class="mm-text"><strong>${esc(p.title)}</strong><span>${esc(p.menu || '')}</span></span></a></li>`).join('');
+      return `<li class="has-sub has-mega">
+        <button class="nav-link${active}" type="button" aria-expanded="false">${item.label}<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <div class="sub sub-mega">
+          <a class="mm-feature" href="${base}programmes.html"${path === 'programmes.html' ? ' aria-current="page"' : ''}>
+            <img src="${base}assets/img/photos/community-members-field-800.jpg" alt="" loading="lazy" width="800" height="533">
+            <span class="mm-feature-text"><strong>Our programmes</strong><span>Six areas of work, one goal: secure rights and better lives for Liberia's rural communities.</span><em>View all programmes ${icon('arrow')}</em></span>
+          </a>
+          <ul class="mm-grid">${cards}</ul>
+        </div>
+      </li>`;
+    }
     if (!item.children) {
       return `<li><a class="nav-link${active}" href="${base}${item.href}"${item.href === path ? ' aria-current="page"' : ''}>${item.label}</a></li>`;
     }
@@ -153,7 +166,7 @@ function footer(site, base, year) {
 </div>`;
 }
 
-export function layout({ site, path, title, description, body, ogType = 'website', hasGallery = false }) {
+export function layout({ site, path, title, description, body, ogType = 'website', hasGallery = false, programmes = [] }) {
   const depth = path.split('/').length - 1;
   const base = path === '404.html' ? '/' : depth ? '../'.repeat(depth) : '';
   const year = new Date().getFullYear();
@@ -199,7 +212,7 @@ export function layout({ site, path, title, description, body, ogType = 'website
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-${header(site, path, base, hasGallery)}
+${header(site, path, base, hasGallery, programmes)}
 <main id="main">
 ${body}
 </main>
