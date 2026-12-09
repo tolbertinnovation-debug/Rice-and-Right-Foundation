@@ -148,14 +148,21 @@ ${staff.length ? `<section class="section section-paper">
   </div>
 </section>`;
 
-  const groups = ['Donor', 'Network', 'Partner'];
+  const sponsors = partners.filter((p) => p.type === 'Sponsor');
+  const govPartners = partners.filter((p) => p.type === 'Partner');
   const partnersBody = `
-${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grateful to the donors, networks and partners who make our work possible and amplify community voices.', crumbs: [['About', 'about.html'], ['Partners']], photo: 'map-launch-2018' })}
+${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grateful to the sponsors who make our work possible, and to the government partners we work alongside to secure land and resource rights.', crumbs: [['About', 'about.html'], ['Partners']], photo: 'map-launch-2018' })}
 <section class="section">
   <div class="wrap">
-    ${sectionHead({ eyebrow: 'Donors & partners', title: 'Organisations we work with' })}
-    ${partnerWall(partners)}
-    <div class="partner-legend" data-reveal>${groups.map((g) => `<span><b>${partners.filter((p) => p.type === g).length}</b> ${g === 'Network' ? 'networks & coalitions' : g.toLowerCase() + 's'}</span>`).join('')}</div>
+    <div class="partner-legend" data-reveal><span><b>${sponsors.length}</b> sponsors</span><span><b>${govPartners.length}</b> government partners</span></div>
+    <div id="sponsors" class="partner-block">
+      ${sectionHead({ eyebrow: 'Sponsors', title: 'Organisations that fund our work' })}
+      ${partnerWall(sponsors)}
+    </div>
+    <div id="partners" class="partner-block">
+      ${sectionHead({ eyebrow: 'Partners', title: 'Government agencies we work with', lead: 'We work with Liberian government institutions on land, agriculture, forest and environmental governance.' })}
+      ${partnerWall(govPartners, { cls: 'partner-wall-4' })}
+    </div>
     <div class="photo-pair">
       <div data-reveal>${pic('land-for-life-toolkit-launch-2025', { ratio: '16/10' })}</div>
       <div data-reveal style="--d:100ms">${pic('eu-scales-launch-2026', { ratio: '16/10' })}</div>
@@ -200,7 +207,7 @@ ${pageHero({ eyebrow: 'FAQ', title: 'Frequently asked questions', lead: 'Quick a
   return [
     { path: 'about.html', title: 'About us', description: `${site.name}: a Liberian NGO founded in 2007. ${site.mission}`, body: aboutBody },
     { path: 'team.html', title: 'Team & Board', description: 'Meet the leadership, staff and board of Rights & Rice Foundation.', body: teamBody },
-    { path: 'partners.html', title: 'Partners', description: 'Donors, networks and partners of Rights & Rice Foundation, including the EU, BMZ, ILC, RRI, UN Women, FAO, OSIWA and USAID.', body: partnersBody },
+    { path: 'partners.html', title: 'Partners', description: 'Sponsors and partners of Rights & Rice Foundation: sponsors including the EU, BMZ, ILC, RRI, UN Women, FAO, OSIWA and USAID, and partners including the Liberia Land Authority, Ministry of Agriculture, FDA and EPA.', body: partnersBody },
     { path: 'faq.html', title: 'FAQ', description: 'Frequently asked questions about Rights & Rice Foundation.', body: faqBody },
   ];
 }

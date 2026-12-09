@@ -75,7 +75,7 @@ ${pageHero({ eyebrow: 'Donate', title: 'Your gift secures land, rights and livel
       </div>
       <div class="ds-card ds-trust" data-reveal style="--d:180ms">
         <h3>${icon('shield')} Accountable since ${site.founded}</h3>
-        <p>RRF is a registered Liberian non-profit trusted by partners including the EU, ILC, UN Women, FAO, OSIWA and USAID. We report on how every contribution is used.</p>
+        <p>RRF is a registered Liberian non-profit supported by sponsors including the EU, ILC, UN Women, FAO, OSIWA and USAID, and working with partners such as the Liberia Land Authority and the EPA. We report on how every contribution is used.</p>
       </div>
     </aside>
   </div>

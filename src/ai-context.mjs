@@ -38,7 +38,7 @@ export function buildContext(dir = join(process.cwd(), 'content')) {
     `# Laws and policies RRF helped shape`,
     ...impact.policies.map((p) => `- ${p.title}: ${p.text}`),
     ``,
-    `# Partners, donors and networks`,
+    `# Sponsors (funders) and partners (government agencies)`,
     ...partners.map((p) => `- ${p.name} (${p.type})`),
     ``,
     `# Stories`,

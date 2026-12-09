@@ -177,8 +177,8 @@ export function partnerMark(p, base = '', { label = false } = {}) {
   return p.logoShape === 'flag' || label ? `<span class="p-lockup">${img}<span class="p-word">${esc(p.logoShape === 'flag' ? p.name : p.short)}</span></span>` : img;
 }
 
-export function partnerWall(partners, { compact = false, base = '' } = {}) {
-  return `<ul class="partner-wall${compact ? ' compact' : ''}">${partners
+export function partnerWall(partners, { compact = false, base = '', cls = '' } = {}) {
+  return `<ul class="partner-wall${compact ? ' compact' : ''}${cls ? ' ' + cls : ''}">${partners
     .map((p, i) => `<li data-reveal style="--d:${i * 40}ms"><span class="p-mark">${partnerMark(p, base)}</span>${p.name === p.short || p.logoShape === 'flag' ? '' : `<span class="p-name">${esc(p.name)}</span>`}<span class="p-type">${esc(p.type)}</span></li>`)
     .join('')}</ul>`;
 }

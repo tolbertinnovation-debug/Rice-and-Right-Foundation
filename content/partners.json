@@ -1,12 +1,16 @@
 [
-  {"name": "European Union", "short": "EU", "type": "Donor", "logo": "assets/img/partners/eu.svg", "logoShape": "flag"},
-  {"name": "German Federal Ministry for Economic Cooperation and Development", "short": "BMZ", "type": "Donor", "logo": "assets/img/partners/bmz.svg", "logoShape": "block"},
-  {"name": "Welthungerhilfe", "short": "WHH", "type": "Partner", "logo": "assets/img/partners/whh.png", "logoShape": "block"},
-  {"name": "International Land Coalition", "short": "ILC", "type": "Network", "logo": "assets/img/partners/ilc.svg", "logoShape": "block"},
-  {"name": "Rights and Resources Initiative", "short": "RRI", "type": "Network", "logo": "assets/img/partners/rri.png", "logoShape": "wide"},
-  {"name": "Inclusive Development International", "short": "IDI", "type": "Partner", "logo": "assets/img/partners/idi.png", "logoShape": "block"},
-  {"name": "UN Women", "short": "UN Women", "type": "Partner", "logo": "assets/img/partners/un-women.svg", "logoShape": "wide"},
-  {"name": "Food and Agriculture Organization", "short": "FAO", "type": "Partner", "logo": "assets/img/partners/fao.svg", "logoShape": "square"},
-  {"name": "Open Society Initiative for West Africa", "short": "OSIWA", "type": "Donor", "logo": "assets/img/partners/osf.svg", "logoShape": "wide"},
-  {"name": "USAID", "short": "USAID", "type": "Donor", "logo": "assets/img/partners/usaid.png", "logoShape": "wide"}
+  {"name": "European Union", "short": "EU", "type": "Sponsor", "logo": "assets/img/partners/eu.svg", "logoShape": "flag"},
+  {"name": "German Federal Ministry for Economic Cooperation and Development", "short": "BMZ", "type": "Sponsor", "logo": "assets/img/partners/bmz.svg", "logoShape": "block"},
+  {"name": "Welthungerhilfe", "short": "WHH", "type": "Sponsor", "logo": "assets/img/partners/whh.png", "logoShape": "block"},
+  {"name": "International Land Coalition", "short": "ILC", "type": "Sponsor", "logo": "assets/img/partners/ilc.svg", "logoShape": "block"},
+  {"name": "Rights and Resources Initiative", "short": "RRI", "type": "Sponsor", "logo": "assets/img/partners/rri.png", "logoShape": "wide"},
+  {"name": "Inclusive Development International", "short": "IDI", "type": "Sponsor", "logo": "assets/img/partners/idi.png", "logoShape": "block"},
+  {"name": "UN Women", "short": "UN Women", "type": "Sponsor", "logo": "assets/img/partners/un-women.svg", "logoShape": "wide"},
+  {"name": "Food and Agriculture Organization", "short": "FAO", "type": "Sponsor", "logo": "assets/img/partners/fao.svg", "logoShape": "square"},
+  {"name": "Open Society Initiative for West Africa", "short": "OSIWA", "type": "Sponsor", "logo": "assets/img/partners/osf.svg", "logoShape": "wide"},
+  {"name": "USAID", "short": "USAID", "type": "Sponsor", "logo": "assets/img/partners/usaid.png", "logoShape": "wide"},
+  {"name": "Liberia Land Authority", "short": "LLA", "type": "Partner", "logo": "assets/img/partners/lla.png", "logoShape": "wide"},
+  {"name": "Ministry of Agriculture", "short": "MoA", "type": "Partner", "logo": "assets/img/partners/moa.svg", "logoShape": "gov"},
+  {"name": "Forestry Development Authority", "short": "FDA", "type": "Partner", "logo": "assets/img/partners/fda.svg", "logoShape": "gov"},
+  {"name": "Environmental Protection Agency of Liberia", "short": "EPA", "type": "Partner", "logo": "assets/img/partners/epa.png", "logoShape": "square"}
 ]

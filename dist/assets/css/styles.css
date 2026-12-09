@@ -1274,3 +1274,43 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   linear-gradient(135deg, #F5F3FC 0%, #FAF8F6 48%, #FDF6E6 100%); }
 .hero-light .hero-bg::after, .ph-bg::after { background-image: radial-gradient(rgba(41, 24, 102, .09) 1px, transparent 1px); background-size: 22px 22px; }
 .page-hero.page-hero-split { border-bottom: 1px solid rgba(30, 18, 82, .08); }
+
+/* Sponsors and partners ---------------------------------------------------- */
+.p-logo-gov { height: 46px; }
+.p-mark .p-logo-gov { height: 66px; }
+.trust-partners { padding-top: 0; }
+.trust-inner + .trust-partners { border-top: 1px solid var(--line); padding-top: 20px; padding-bottom: 22px; }
+.trust p { min-width: 128px; }
+.trust-gov { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 44px; margin: 0; padding: 0; }
+.trust-gov li { display: flex; align-items: center; height: 56px; }
+.trust-gov a { display: flex; align-items: center; border-radius: 6px; }
+.trust-gov .p-logo { transition: transform .3s var(--ease); }
+.trust-gov a:hover .p-logo, .trust-gov a:focus-visible .p-logo { transform: scale(1.06); }
+.partner-block { scroll-margin-top: 110px; }
+.partner-block + .partner-block { margin-top: 64px; }
+.partner-legend { margin: 0 0 36px; }
+.partner-wall-4 { grid-template-columns: repeat(4, 1fr); }
+.partner-wall-4 li { min-height: 200px; }
+.partner-wall-4 .p-mark { min-height: 84px; }
+.partner-wall-4 .p-logo-wide { height: 60px; }
+.partner-wall-4 .p-logo-gov { height: 80px; }
+.partner-wall-4 .p-logo-square { height: 84px; }
+@media (max-width: 1080px) {
+  .partner-wall-4 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .trust-gov { gap: 14px 26px; }
+  .trust-gov li { height: 46px; }
+  .trust-gov .p-logo-wide { height: 32px; }
+  .trust-gov .p-logo-gov { height: 40px; }
+  .trust-gov .p-logo-square { height: 40px; }
+  .partner-wall-4 li { min-height: 170px; padding: 26px 14px; }
+  .partner-wall-4 .p-logo-wide { height: 44px; }
+  .partner-wall-4 .p-logo-gov { height: 60px; }
+  .partner-wall-4 .p-logo-square { height: 66px; }
+  .partner-block + .partner-block { margin-top: 44px; }
+}
+.trust-gov li { height: 64px; }
+.trust-gov .p-logo-wide { height: 46px; }
+.trust-gov .p-logo-gov { height: 60px; }
+.trust-gov .p-logo-square { height: 60px; }

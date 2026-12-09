@@ -3,6 +3,8 @@ import { esc } from '../layout.mjs';
 import { sectionHead, programmeCard, storyCard, ctaBand, pic, partnerMark } from '../components.mjs';
 
 export default function home({ site, programmes, impact, stories, partners, events }) {
+  const sponsors = partners.filter((p) => p.type === 'Sponsor');
+  const govPartners = partners.filter((p) => p.type === 'Partner');
   const main = programmes.filter((p) => p.kind === 'programme');
   const cross = programmes.filter((p) => p.kind === 'cross');
   const featured = stories[0];
@@ -66,13 +68,17 @@ export default function home({ site, programmes, impact, stories, partners, even
   </div>
 </section>
 
-<section class="trust" aria-label="Partners and donors">
+<section class="trust" aria-label="Sponsors and partners">
   <div class="wrap trust-inner">
-    <p>In partnership with</p>
+    <p>Our sponsors</p>
     <div class="marquee" data-marquee>
-      <ul>${partners.map((p) => `<li>${partnerMark(p)}</li>`).join('')}</ul>
-      <ul aria-hidden="true">${partners.map((p) => `<li>${partnerMark(p)}</li>`).join('')}</ul>
+      <ul>${sponsors.map((p) => `<li>${partnerMark(p)}</li>`).join('')}</ul>
+      <ul aria-hidden="true">${sponsors.map((p) => `<li>${partnerMark(p)}</li>`).join('')}</ul>
     </div>
+  </div>
+  <div class="wrap trust-inner trust-partners">
+    <p>Our partners</p>
+    <ul class="trust-gov">${govPartners.map((p) => `<li><a href="partners.html#partners" title="${p.name}">${partnerMark(p)}</a></li>`).join('')}</ul>
   </div>
 </section>
 
