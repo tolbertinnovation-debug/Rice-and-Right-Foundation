@@ -90,12 +90,18 @@
   /* Mobile nav */
   const toggle = $('.nav-toggle');
   const setNav = (open) => {
+    if (open) {
+      const hdr = $('.nav-row');
+      if (hdr) document.documentElement.style.setProperty('--hdr-h', `${Math.round(hdr.getBoundingClientRect().bottom)}px`);
+    }
     document.body.classList.toggle('nav-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.body.style.overflow = open ? 'hidden' : '';
   };
   toggle?.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
+  // Close the menu after a link is tapped (also for #links on the same page)
+  $$('#site-nav a').forEach((a) => a.addEventListener('click', () => setNav(false)));
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       setNav(false);

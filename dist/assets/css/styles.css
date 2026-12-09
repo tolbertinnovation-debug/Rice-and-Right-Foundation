@@ -1314,3 +1314,32 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
 .trust-gov .p-logo-wide { height: 46px; }
 .trust-gov .p-logo-gov { height: 60px; }
 .trust-gov .p-logo-square { height: 60px; }
+
+/* Mobile menu v2 ------------------------------------------------------------ */
+@media (max-width: 1080px) {
+  /* Solid header row so menu items never show behind the logo while scrolling */
+  .nav-open .nav-row::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: #fff; box-shadow: 0 1px 0 var(--line); z-index: 1; }
+  .nav { padding: calc(var(--hdr-h, 106px) + 10px) 20px 28px; }
+  .nav-list { gap: 0; }
+  .nav-list > li { border-bottom: 1px solid var(--line); }
+  .nav-list > li:last-child { border-bottom: 0; }
+  .nav-link { padding: 13px 12px; font-size: 1.02rem; font-weight: 600; border-radius: 10px; min-height: 50px; }
+  .nav-link[aria-expanded="true"] { background: var(--indigo-50); }
+  .nav-link .chev { width: 14px; height: 14px; transition: transform .25s; }
+  /* Programmes panel: closed until tapped, like the other dropdowns */
+  .sub.sub-mega { display: none; padding: 4px 0 10px; }
+  .has-mega.open .sub.sub-mega { display: block; }
+  .sub:not(.sub-mega) { padding: 4px 0 10px 8px; }
+  .sub:not(.sub-mega) a { padding: 9px 12px; }
+  .mm-col + .mm-col { margin-top: 6px; }
+  .mm-head { font-size: .7rem; margin: 6px 12px 4px; padding-bottom: 6px; }
+  .sub a.mm-item { padding: 8px 12px; gap: 12px; align-items: center; }
+  .sub .mm-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .mm-icon .icon { width: 18px; height: 18px; }
+  .sub .mm-text strong { font-size: .93rem; }
+  .sub .mm-text span { font-size: .8rem; }
+  .sub a.mm-item:hover, .sub a.mm-item:active { background: var(--paper); }
+  .nav-mobile-extra { margin-top: 18px; padding-top: 18px; }
+  /* The chat button stays out of the way while the menu is open */
+  .nav-open .assistant { display: none; }
+}
