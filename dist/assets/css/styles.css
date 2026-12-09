@@ -197,9 +197,10 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(4px);
 .marquee .p-word { opacity: .55; }
 .marquee .p-logo { filter: grayscale(1); opacity: .7; transition: filter .3s, opacity .3s; }
 .marquee li:hover .p-logo { filter: none; opacity: 1; }
-.p-logo { display: block; width: auto; max-width: 100%; }
+.p-logo { display: block; width: auto; max-width: 100%; object-fit: contain; }
 .p-logo-wide { height: 40px; }
 .p-logo-square { height: 44px; }
+.p-logo-block { height: 50px; }
 .p-logo-flag { height: 26px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
 .p-lockup { display: inline-flex; align-items: center; gap: 12px; }
 .p-lockup .p-word { font-size: 1.1rem; }
@@ -477,6 +478,7 @@ a:hover .link-arrow .icon, .link-arrow:hover .icon { transform: translateX(4px);
 .p-mark .p-lockup .p-word { font-size: 1.05rem; line-height: 1.2; text-align: left; }
 .p-mark .p-logo-wide { height: 52px; }
 .p-mark .p-logo-square { height: 62px; }
+.p-mark .p-logo-block { height: 72px; }
 .p-mark .p-logo-flag { height: 34px; }
 .partner-wall .p-logo { filter: grayscale(1); opacity: .8; transition: filter .3s, opacity .3s; }
 .partner-wall li:hover .p-logo { filter: none; opacity: 1; }
