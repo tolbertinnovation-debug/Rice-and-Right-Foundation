@@ -8,6 +8,7 @@ import about from './src/pages/about.mjs';
 import work from './src/pages/work.mjs';
 import media from './src/pages/media.mjs';
 import action from './src/pages/action.mjs';
+import { buildAssistant } from './src/assistant.mjs';
 
 const read = (f) => JSON.parse(readFileSync(join('content', f), 'utf8'));
 const ctx = {
@@ -39,6 +40,9 @@ for (const p of pages) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, layout({ site: ctx.site, hasGallery: ctx.hasGallery, ...p }));
 }
+
+mkdirSync(join(OUT, 'assets/data'), { recursive: true });
+writeFileSync(join(OUT, 'assets/data/assistant.json'), JSON.stringify(buildAssistant(ctx)));
 
 const urls = pages.filter((p) => p.path !== '404.html').map((p) => `  <url><loc>${ctx.site.url}/${p.path === 'index.html' ? '' : p.path}</loc></url>`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);

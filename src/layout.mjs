@@ -120,7 +120,24 @@ function footer(site, base, year) {
     <p class="f-values"><span>Respect</span><span>Equity</span><span>Justice</span></p>
   </div>
 </footer>
-<a class="wa-float" href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Rights & Rice Foundation,')}" aria-label="Chat with us on WhatsApp" rel="noopener">${icon('whatsapp')}<span>Chat with us</span></a>`;
+<div class="assistant" data-assistant data-base="${base}">
+  <button class="ast-hint" type="button" tabindex="-1" aria-hidden="true">Have a question about RRF? <strong>Ask me</strong></button>
+  <section class="ast-panel" id="ast-panel" role="dialog" aria-modal="false" aria-labelledby="ast-title" hidden>
+    <header class="ast-head">
+      <span class="ast-avatar" aria-hidden="true">${icon('chat')}</span>
+      <div><h2 id="ast-title">Ask RRF</h2><p><span class="ast-dot"></span> Answers about our work, instantly</p></div>
+      <button class="ast-close" type="button" aria-label="Close chat">${icon('close')}</button>
+    </header>
+    <div class="ast-log" role="log" aria-live="polite"></div>
+    <form class="ast-form" autocomplete="off">
+      <label class="sr-only" for="ast-input">Type your question</label>
+      <input id="ast-input" type="text" placeholder="Type your question…" maxlength="300">
+      <button type="submit" aria-label="Send">${icon('send')}</button>
+    </form>
+    <p class="ast-foot">Prefer a person? <a href="https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Rights & Rice Foundation,')}" target="_blank" rel="noopener">${icon('whatsapp')} WhatsApp our team</a></p>
+  </section>
+  <button class="ast-launch" type="button" aria-expanded="false" aria-controls="ast-panel" aria-label="Ask RRF: chat assistant"><span class="ast-ic-open">${icon('chat')}</span><span class="ast-ic-close">${icon('close')}</span><span class="ast-label">Ask RRF</span></button>
+</div>`;
 }
 
 export function layout({ site, path, title, description, body, ogType = 'website', hasGallery = false }) {
@@ -174,6 +191,7 @@ ${header(site, path, base, hasGallery)}
 ${body}
 </main>
 ${footer(site, base, year)}
+<script src="${base}assets/js/assistant.js" defer></script>
 <script src="${base}assets/js/main.js" defer data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"></script>
 </body>
 </html>
