@@ -151,7 +151,7 @@ ${staff.length ? `<section class="section section-paper">
   const sponsors = partners.filter((p) => p.type === 'Sponsor');
   const govPartners = partners.filter((p) => p.type === 'Partner');
   const partnersBody = `
-${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grateful to the sponsors who make our work possible, and to the government partners we work alongside to secure land and resource rights.', crumbs: [['About', 'about.html'], ['Partners']], photo: 'map-launch-2018' })}
+${pageHero({ eyebrow: 'Partners', title: 'Stronger together', lead: 'We are grateful to the sponsors who make our work possible, and to the government partners we work alongside to secure land and resource rights.', crumbs: [['About', 'about.html'], ['Partners']], photo: 'land-for-life-toolkit-launch-2025' })}
 <section class="section">
   <div class="wrap">
     <div class="partner-legend" data-reveal><span><b>${sponsors.length}</b> sponsors</span><span><b>${govPartners.length}</b> government partners</span></div>

@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { sectionHead, programmeCard, storyCard, ctaBand, pic, partnerMark } from '../components.mjs';
+import { sectionHead, programmeCard, storyCard, ctaBand, pic, partnerMark, COVER_SIZES } from '../components.mjs';
 
 export default function home({ site, programmes, impact, stories, partners, events }) {
   const sponsors = partners.filter((p) => p.type === 'Sponsor');
@@ -11,9 +11,9 @@ export default function home({ site, programmes, impact, stories, partners, even
 
   const SLIDES = [
     { label: 'Our mission', title: 'When communities own their land, they <em>own their future.</em>', lead: `${esc(site.name)} works with Liberia's rural communities, women and youth to secure their rights to land and natural resources, and to turn those rights into food, income and dignity.`, cta: 'Support our work', icon: 'heart', href: 'donate.html', cta2: 'Explore our programmes', href2: 'programmes.html', photo: 'community-members-field' },
-    { label: 'Land governance', title: 'Customary land, <em>secured by law.</em>', lead: 'We accompany communities in Lofa, Nimba and Bong from customary claim to legal title, so they can protect and plan the land they have lived on for generations.', cta: 'Land governance', href: 'programmes.html#land-governance', cta2: 'Read the story', href2: 'news/land-titles-lofa-nimba-bong.html', photo: 'scales-training-salayea-lofa' },
+    { label: 'Land governance', title: 'Customary land, <em>secured by law.</em>', lead: 'We accompany communities in Lofa, Nimba and Bong from customary claim to legal title, so they can protect and plan the land they have lived on for generations.', cta: 'Land governance', href: 'programmes.html#land-governance', cta2: 'Read the story', href2: 'news/land-titles-lofa-nimba-bong.html', photo: 'national-land-rights-conference-2024' },
     { label: 'Accountability', title: 'Communities <em>holding investors to account.</em>', lead: 'RRF supported five communities affected by the New Liberty Gold Mine to seek redress through the Independent Complaint Mechanism.', cta: 'Read the story', href: 'news/new-liberty-gold-mine-icm.html', cta2: 'Natural resources', href2: 'programmes.html#natural-resources', photo: 'icm-mediation-monrovia-2025' },
-    { label: 'Policy', title: 'Community evidence <em>in national law.</em>', lead: 'From the Land Rights Law to Liberia’s climate commitments, RRF brings the voices of rural communities to where national decisions are made.', cta: 'See our impact', href: 'impact.html', cta2: 'Our events', href2: 'events.html', photo: 'national-land-rights-conference-2024' },
+    { label: 'Policy', title: 'Community evidence <em>in national law.</em>', lead: 'From the Land Rights Law to Liberia’s climate commitments, RRF brings the voices of rural communities to where national decisions are made.', cta: 'See our impact', href: 'impact.html', cta2: 'Our events', href2: 'events.html', photo: 'land-for-life-toolkit-launch-2025' },
     { label: 'Women and youth', title: 'Women and youth <em>at the table.</em>', lead: 'We put women’s land rights and young people’s voices at the centre of land governance, from village dialogues to national youth conferences.', cta: 'Get involved', href: 'get-involved.html', cta2: 'Gender & women', href2: 'programmes.html#women-empowerment', photo: 'youth-land-rights-conference-2026' },
   ];
 
@@ -49,7 +49,7 @@ export default function home({ site, programmes, impact, stories, partners, even
       </div>
     </div>
     <div class="hero-art">
-      <div class="hero-frame">${SLIDES.map((sl, i) => `<div class="hf-slide${i === 0 ? ' is-on' : ''}">${pic(sl.photo, { caption: false, eager: i === 0, sizes: '(max-width: 1080px) 90vw, 40vw' })}</div>`).join('')}</div>
+      <div class="hero-frame">${SLIDES.map((sl, i) => `<div class="hf-slide${i === 0 ? ' is-on' : ''}">${pic(sl.photo, { caption: false, eager: i === 0, sizes: COVER_SIZES })}</div>`).join('')}</div>
       <div class="float-card fc-1">
         <span class="fc-icon">${icon('shield')}</span>
         <div><strong>Land Rights Law</strong><span>Customary ownership recognised</span></div>

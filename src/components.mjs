@@ -1,4 +1,6 @@
 import { icon } from './icons.mjs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { esc } from './layout.mjs';
 
 const TONES = {
@@ -80,6 +82,17 @@ export function photo({ src = '', alt = '', caption = '', tone = 'indigo', base 
 
 let PH = {};
 export const setPhotos = (p) => { PH = p || {}; };
+// Photos fill tall frames (object-fit: cover), so ask for the large file on big screens and sharp phones.
+export const COVER_SIZES = '(max-width: 1080px) 160vw, 100vw';
+const VER = new Map();
+const ver = (file) => {
+  if (!VER.has(file)) {
+    let v = '';
+    try { v = createHash('md5').update(readFileSync(new URL(`../${file}`, import.meta.url))).digest('hex').slice(0, 8); } catch {}
+    VER.set(file, v ? `?v=${v}` : '');
+  }
+  return VER.get(file);
+};
 export const getPhoto = (id) => PH[id];
 
 /** Responsive <img> from the photo registry (content/photos.json). */
@@ -87,8 +100,8 @@ export function pic(id, { base = '', ratio = '', cls = '', caption = true, sizes
   const p = PH[id];
   if (!p) return '';
   const dir = `${base}assets/img/photos/`;
-  const lg = `${dir}${p.file}-1600.jpg`;
-  const sm = p.small ? `${dir}${p.file}-800.jpg` : '';
+  const lg = `${dir}${p.file}-1600.jpg${ver(`assets/img/photos/${p.file}-1600.jpg`)}`;
+  const sm = p.small ? `${dir}${p.file}-800.jpg${ver(`assets/img/photos/${p.file}-800.jpg`)}` : '';
   const srcset = sm ? ` srcset="${sm} 800w, ${lg} ${p.w}w" sizes="${sizes}"` : '';
   return `<figure class="photo is-photo ${cls}"${ratio ? ` style="aspect-ratio:${ratio}"` : ''}><img src="${sm || lg}"${srcset} alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="object-position:${pos || p.pos}">${caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`;
 }
@@ -96,7 +109,9 @@ export function pic(id, { base = '', ratio = '', cls = '', caption = true, sizes
 export const CATEGORY_ICON = { 'Corporate accountability': 'scale', 'Land governance': 'land', Policy: 'megaphone', 'Community participation': 'people' };
 
 // Photos used in rotating page banners (largest, clearest first).
-const HERO_POOL = ['national-land-rights-conference-2024', 'youth-land-rights-conference-2026', 'community-members-field', 'icm-mediation-monrovia-2025', 'land-for-life-toolkit-launch-2025', 'map-launch-2018', 'scales-training-salayea-lofa', 'rrf-board-staff-2025'];
+// Low-resolution photos (map-launch-2018, scales-training-salayea-lofa, rrf-board-staff-2025) are kept out
+// of the big banners until full-size originals are available.
+const HERO_POOL = ['national-land-rights-conference-2024', 'youth-land-rights-conference-2026', 'community-members-field', 'icm-mediation-monrovia-2025', 'land-for-life-toolkit-launch-2025'];
 
 export function pageHero({ eyebrow, title, lead, tone = 'indigo', crumbs = [], base = '', photo: ph = '' }) {
   const hp = ph && PH[ph];
@@ -105,7 +120,7 @@ export function pageHero({ eyebrow, title, lead, tone = 'indigo', crumbs = [], b
     : '';
   if (hp) {
     const ids = [ph, ...HERO_POOL.filter((id) => id !== ph && PH[id])].slice(0, 4);
-    const slides = ids.map((id, i) => `<div class="ph-slide${i === 0 ? ' is-on' : ''}" data-caption="${esc(PH[id].caption)}">${pic(id, { base, caption: false, eager: i === 0, sizes: '(max-width: 1080px) 100vw, 55vw' })}</div>`).join('');
+    const slides = ids.map((id, i) => `<div class="ph-slide${i === 0 ? ' is-on' : ''}" data-caption="${esc(PH[id].caption)}">${pic(id, { base, caption: false, eager: i === 0, sizes: COVER_SIZES })}</div>`).join('');
     const dots = ids.map((id, i) => `<button type="button" class="ph-dot${i === 0 ? ' is-on' : ''}" aria-label="Show photo ${i + 1} of ${ids.length}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('');
     return `<section class="page-hero page-hero-split">
   <div class="ph-bg" aria-hidden="true"></div>

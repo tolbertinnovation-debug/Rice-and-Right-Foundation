@@ -69,18 +69,18 @@
       "caption": "EU SCALES project launch, February 2026",
       "alt": "Officials and partners at the launch of the EU-funded SCALES project",
       "pos": "50% 40%",
-      "w": 549,
-      "h": 289,
-      "small": false
+      "w": 1098,
+      "h": 578,
+      "small": true
     },
     "rrf-board-staff-2025": {
       "file": "rrf-board-staff-2025",
       "caption": "RRF Board and staff after the July 2025 Board Meeting",
       "alt": "RRF board and staff members standing beside an RRF banner outside the office",
       "pos": "50% 50%",
-      "w": 688,
-      "h": 378,
-      "small": false
+      "w": 1376,
+      "h": 756,
+      "small": true
     }
   }
 }
