@@ -45,3 +45,18 @@ build.mjs     static site generator (no dependencies)
 serve.mjs     local preview server
 dist/         built website: deploy this folder
 ```
+
+## AI chat assistant (Grandpa AI)
+
+The "Ask RRF" chat uses the Grandpa AI API through a private Vercel function (`api/chat.js`), so the API key is never in the website files. Its knowledge comes from `content/` (see `src/ai-context.mjs`). If the AI is not configured or unavailable, the built-in assistant answers instead.
+
+Set these in Vercel → Project → Settings → Environment Variables, then redeploy:
+
+| Name | Value |
+| --- | --- |
+| `GRANDPA_API_KEY` | the secret API key |
+| `GRANDPA_API_URL` | the full chat endpoint from Grandpa AI's documentation, e.g. `https://…/v1/chat/completions` |
+| `GRANDPA_MODEL` | the model name, if Grandpa AI requires one |
+| `ALLOWED_ORIGINS` | optional: extra site addresses allowed to use the chat, e.g. `https://rrflib.org` |
+
+The function sends an OpenAI-style chat request (`Authorization: Bearer <key>`, `messages`, `max_tokens`). If Grandpa AI uses a different format, adjust `api/chat.js`.

@@ -12,6 +12,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let kb = null;
   let started = false;
+  let aiOn = !/^(localhost|127\.)/.test(location.hostname) || /[?&]ai=1/.test(location.search);
+  const history = [];
 
   const STOP = new Set('a an the is are was were be to of and or in on at for with by from my your our you we i me it this that do does did can could would should will how what who whom which when where why there here about please tell know want like any some rrf s'.split(' '));
   const norm = (t) => ` ${t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9& ]+/g, ' ').replace(/\s+/g, ' ').trim()} `;
@@ -111,13 +113,38 @@
     log.querySelectorAll('.ast-chips').forEach((c) => c.remove());
     addMsg('user', q);
     const t = typing();
-    setTimeout(() => {
+    const it = answer(q);
+    const local = () => {
       t.remove();
-      const it = answer(q);
       if (it) addMsg('bot', it.a, it.links || [], it.follow || []);
       else addMsg('bot', kb.fallback, kb.fallbackLinks, kb.suggestions.slice(0, 3));
-    }, reduced ? 0 : 450 + Math.random() * 300);
+    };
+    if (!aiOn) { setTimeout(local, reduced ? 0 : 450 + Math.random() * 300); return; }
+    history.push({ role: 'user', content: q });
+    askAI().then((reply) => {
+      if (!reply) { history.pop(); local(); return; }
+      history.push({ role: 'assistant', content: reply });
+      t.remove();
+      // AI answer, plus the matching page links from the built-in assistant.
+      addMsg('bot', tidy(reply), it?.links || [], it?.follow || []);
+    });
   }
+
+  // Ask Grandpa AI through the site's private /api/chat service. Falls back on any problem.
+  async function askAI() {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 22000);
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: history.slice(-10) }), signal: ctrl.signal });
+      if (r.status === 404 || r.status === 503 || r.status === 403) aiOn = false; // not set up here
+      if (!r.ok) return '';
+      const d = await r.json();
+      return (d.reply || '').trim();
+    } catch { return ''; } finally { clearTimeout(timer); }
+  }
+
+  // Turn simple Markdown from the AI into the chat's plain format.
+  const tidy = (t) => t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ').replace(/\n{3,}/g, '\n\n');
 
   async function load() {
     if (kb) return kb;
