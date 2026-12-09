@@ -13,6 +13,57 @@
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* Home hero slider */
+  const slider = $('[data-slider]');
+  if (slider) {
+    const hero = slider.closest('.hero');
+    const slides = $$('.slide', slider);
+    const frames = $$('.hf-slide', hero);
+    const dots = $$('.sl-dot', slider);
+    const pauseBtn = $('.sl-pause', slider);
+    const TIME = 7000;
+    let cur = 0, timer = null, paused = reduced, hover = false;
+    hero.style.setProperty('--sl-time', TIME + 'ms');
+    const schedule = () => {
+      clearTimeout(timer);
+      const playing = !paused && !hover && !document.hidden;
+      hero.classList.toggle('is-playing', playing);
+      hero.classList.toggle('is-paused', paused);
+      const bar = dots[cur] && dots[cur].firstElementChild;
+      if (bar) { bar.style.display = 'none'; void bar.offsetWidth; bar.style.display = ''; }
+      if (playing) timer = setTimeout(() => show(cur + 1), TIME);
+    };
+    const show = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === cur;
+        s.classList.toggle('is-on', on);
+        s.setAttribute('aria-hidden', String(!on));
+        $$('a', s).forEach((a) => (on ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+      });
+      frames.forEach((f, i) => f.classList.toggle('is-on', i === cur));
+      hero.classList.toggle('slide-off', cur !== 0);
+      dots.forEach((d, i) => { d.classList.toggle('is-on', i === cur); if (i === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      schedule();
+    };
+    $('.sl-next', slider).addEventListener('click', () => show(cur + 1));
+    $('.sl-prev', slider).addEventListener('click', () => show(cur - 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    const setPauseLabel = () => pauseBtn.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    pauseBtn.addEventListener('click', () => { paused = !paused; setPauseLabel(); schedule(); });
+    setPauseLabel();
+    hero.addEventListener('mouseenter', () => { hover = true; schedule(); });
+    hero.addEventListener('mouseleave', () => { hover = false; schedule(); });
+    slider.addEventListener('focusin', () => { hover = true; schedule(); });
+    slider.addEventListener('focusout', () => { hover = false; schedule(); });
+    slider.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+    let x0 = null;
+    hero.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+  }
+
   /* Mobile nav */
   const toggle = $('.nav-toggle');
   const setNav = (open) => {

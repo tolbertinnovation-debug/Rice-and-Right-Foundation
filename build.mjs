@@ -44,6 +44,17 @@ for (const p of pages) {
 mkdirSync(join(OUT, 'assets/data'), { recursive: true });
 writeFileSync(join(OUT, 'assets/data/assistant.json'), JSON.stringify(buildAssistant(ctx)));
 
+const plain = (h) => h.replace(/<nav class="crumbs"[\s\S]*?<\/nav>/g, ' ').replace(/<(script|style|svg)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ')
+  .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;|&rsquo;|&lsquo;/g, "'").replace(/&quot;|&ldquo;|&rdquo;/g, '"').replace(/&[a-z#0-9]+;/g, ' ')
+  .replace(/\s+/g, ' ').trim();
+const searchIndex = pages.filter((p) => p.path !== '404.html').map((p) => ({
+  t: p.title.replace(/\s*[|–-]\s*Rights & Rice Foundation$/, ''),
+  u: p.path,
+  d: p.description || '',
+  x: plain(p.body).slice(0, 6000),
+}));
+writeFileSync(join(OUT, 'assets/data/search.json'), JSON.stringify(searchIndex));
+
 const urls = pages.filter((p) => p.path !== '404.html').map((p) => `  <url><loc>${ctx.site.url}/${p.path === 'index.html' ? '' : p.path}</loc></url>`);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ctx.site.url}/sitemap.xml\n`);

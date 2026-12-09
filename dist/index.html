@@ -54,6 +54,7 @@
       </div>
     </nav>
     <div class="nav-actions">
+      <button class="nav-search" type="button" aria-label="Search the website" data-search-open><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <a class="btn btn-gold btn-sm nav-donate" href="donate.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.5 3.4 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg><span>Donate</span></a>
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><svg class="icon i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
@@ -64,17 +65,55 @@
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div class="hero-copy">
+    <div class="hero-copy" data-slider aria-roledescription="carousel" aria-label="Our work">
       <p class="eyebrow hero-eyebrow"><span class="dot"></span> Liberian NGO · Since 2007</p>
-      <h1>When communities own their land, they <em>own their future.</em></h1>
-      <p class="lead">Rights &amp; Rice Foundation works with Liberia's rural communities, women and youth to secure their rights to land and natural resources, and to turn those rights into food, income and dignity.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold btn-lg" href="donate.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.5 3.4 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg> Support our work</a>
-        <a class="btn btn-ghost btn-lg" href="programmes.html">Explore our programmes <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+      <div class="slides">
+        <div class="slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 5">
+          <h1>When communities own their land, they <em>own their future.</em></h1>
+          <p class="lead">Rights &amp; Rice Foundation works with Liberia's rural communities, women and youth to secure their rights to land and natural resources, and to turn those rights into food, income and dignity.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="donate.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.5 3.4 4 7 4c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 5.6 3.5 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg> Support our work</a>
+            <a class="btn btn-ghost btn-lg" href="programmes.html">Explore our programmes <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div><div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true">
+          <p class="h1">Customary land, <em>secured by law.</em></p>
+          <p class="lead">We accompany communities in Lofa, Nimba and Bong from customary claim to legal title, so they can protect and plan the land they have lived on for generations.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="programmes.html#land-governance" tabindex="-1">Land governance</a>
+            <a class="btn btn-ghost btn-lg" href="news/land-titles-lofa-nimba-bong.html" tabindex="-1">Read the story <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div><div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true">
+          <p class="h1">Communities <em>holding investors to account.</em></p>
+          <p class="lead">RRF supported five communities affected by the New Liberty Gold Mine to seek redress through the Independent Complaint Mechanism.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="news/new-liberty-gold-mine-icm.html" tabindex="-1">Read the story</a>
+            <a class="btn btn-ghost btn-lg" href="programmes.html#natural-resources" tabindex="-1">Natural resources <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div><div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true">
+          <p class="h1">Community evidence <em>in national law.</em></p>
+          <p class="lead">From the Land Rights Law to Liberia’s climate commitments, RRF brings the voices of rural communities to where national decisions are made.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="impact.html" tabindex="-1">See our impact</a>
+            <a class="btn btn-ghost btn-lg" href="events.html" tabindex="-1">Our events <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div><div class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true">
+          <p class="h1">Women and youth <em>at the table.</em></p>
+          <p class="lead">We put women’s land rights and young people’s voices at the centre of land governance, from village dialogues to national youth conferences.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="get-involved.html" tabindex="-1">Get involved</a>
+            <a class="btn btn-ghost btn-lg" href="programmes.html#women-empowerment" tabindex="-1">Gender & women <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="slider-nav">
+        <button type="button" class="sl-btn sl-prev" aria-label="Previous slide"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+        <div class="sl-dots"><button type="button" class="sl-dot is-on" aria-label="Show slide 1: Our mission" aria-current="true"><span></span></button><button type="button" class="sl-dot" aria-label="Show slide 2: Land governance"><span></span></button><button type="button" class="sl-dot" aria-label="Show slide 3: Accountability"><span></span></button><button type="button" class="sl-dot" aria-label="Show slide 4: Policy"><span></span></button><button type="button" class="sl-dot" aria-label="Show slide 5: Women and youth"><span></span></button></div>
+        <button type="button" class="sl-btn sl-next" aria-label="Next slide"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="sl-pause" aria-label="Pause slideshow" data-paused-label="Play slideshow"><span class="i-pause"></span></button>
       </div>
     </div>
     <div class="hero-art">
-      <div class="hero-frame"><figure class="photo is-photo "><img src="assets/img/photos/community-members-field-800.jpg" srcset="assets/img/photos/community-members-field-800.jpg 800w, assets/img/photos/community-members-field-1600.jpg 1440w" sizes="(max-width: 1080px) 90vw, 40vw" alt="Community members, many of them women, gathered in a farming area" width="1440" height="810" fetchpriority="high" decoding="async" style="object-position:50% 45%"></figure></div>
+      <div class="hero-frame"><div class="hf-slide is-on"><figure class="photo is-photo "><img src="assets/img/photos/community-members-field-800.jpg" srcset="assets/img/photos/community-members-field-800.jpg 800w, assets/img/photos/community-members-field-1600.jpg 1440w" sizes="(max-width: 1080px) 90vw, 40vw" alt="Community members, many of them women, gathered in a farming area" width="1440" height="810" fetchpriority="high" decoding="async" style="object-position:50% 45%"></figure></div><div class="hf-slide"><figure class="photo is-photo "><img src="assets/img/photos/scales-training-salayea-lofa-1600.jpg" alt="Workshop participants posing with an EU-funded SCALES project banner in Salayea" width="720" height="403" loading="lazy" decoding="async" style="object-position:50% 50%"></figure></div><div class="hf-slide"><figure class="photo is-photo "><img src="assets/img/photos/icm-mediation-monrovia-2025-800.jpg" srcset="assets/img/photos/icm-mediation-monrovia-2025-800.jpg 800w, assets/img/photos/icm-mediation-monrovia-2025-1600.jpg 1600w" sizes="(max-width: 1080px) 90vw, 40vw" alt="Community representatives and company executives seated around a mediation table" width="1600" height="1200" loading="lazy" decoding="async" style="object-position:50% 55%"></figure></div><div class="hf-slide"><figure class="photo is-photo "><img src="assets/img/photos/national-land-rights-conference-2024-800.jpg" srcset="assets/img/photos/national-land-rights-conference-2024-800.jpg 800w, assets/img/photos/national-land-rights-conference-2024-1600.jpg 1430w" sizes="(max-width: 1080px) 90vw, 40vw" alt="A full conference hall at the 2024 National Land Rights Conference in Ganta" width="1430" height="953" loading="lazy" decoding="async" style="object-position:50% 50%"></figure></div><div class="hf-slide"><figure class="photo is-photo "><img src="assets/img/photos/youth-land-rights-conference-2026-800.jpg" srcset="assets/img/photos/youth-land-rights-conference-2026-800.jpg 800w, assets/img/photos/youth-land-rights-conference-2026-1600.jpg 1430w" sizes="(max-width: 1080px) 90vw, 40vw" alt="Participants holding the banner of the MAP Second National Youth Land Rights Conference 2026" width="1430" height="953" loading="lazy" decoding="async" style="object-position:50% 60%"></figure></div></div>
       <div class="float-card fc-1">
         <span class="fc-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></span>
         <div><strong>Land Rights Law</strong><span>Customary ownership recognised</span></div>
@@ -122,6 +161,21 @@
   </div>
 </section>
 
+<section class="section sdg-section">
+  <div class="wrap">
+    <div class="split-head">
+      <div class="section-head  " data-reveal>
+  <p class="eyebrow">Global goals</p>
+  <h2>Our work advances the Sustainable Development Goals</h2>
+  <p class="lead">Secure land and resource rights sit at the heart of seven of the United Nations Global Goals.</p>
+</div>
+    </div>
+    <ul class="sdgs">
+      <li class="sdg" style="--sdg:#E5243B;--d:0ms" data-reveal><span class="sdg-num">1</span><strong>No Poverty</strong><span class="sdg-text">Secure land is the basis of household income.</span></li><li class="sdg" style="--sdg:#DDA63A;--d:60ms" data-reveal><span class="sdg-num">2</span><strong>Zero Hunger</strong><span class="sdg-text">Farming families feed themselves on land they control.</span></li><li class="sdg" style="--sdg:#FF3A21;--d:120ms" data-reveal><span class="sdg-num">5</span><strong>Gender Equality</strong><span class="sdg-text">Women’s land rights and protection from SGBV.</span></li><li class="sdg" style="--sdg:#DD1367;--d:180ms" data-reveal><span class="sdg-num">10</span><strong>Reduced Inequalities</strong><span class="sdg-text">A fair share for marginalised groups and people with disabilities.</span></li><li class="sdg" style="--sdg:#3F7E44;--d:240ms" data-reveal><span class="sdg-num">13</span><strong>Climate Action</strong><span class="sdg-text">Community land rights in Liberia’s NDC 3.0.</span></li><li class="sdg" style="--sdg:#56C02B;--d:300ms" data-reveal><span class="sdg-num">15</span><strong>Life on Land</strong><span class="sdg-text">Communities managing forests and land sustainably.</span></li><li class="sdg" style="--sdg:#00689D;--d:360ms" data-reveal><span class="sdg-num">16</span><strong>Peace, Justice & Strong Institutions</strong><span class="sdg-text">Accountability, redress and better land laws.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="section section-paper">
   <div class="wrap">
     <div class="split-head">
@@ -158,8 +212,10 @@
   </div>
 </section>
 
-<section class="section stats-band">
+<section class="section stats-band has-photo">
+  <div class="stats-photo" aria-hidden="true"><figure class="photo is-photo "><img src="assets/img/photos/national-land-rights-conference-2024-800.jpg" srcset="assets/img/photos/national-land-rights-conference-2024-800.jpg 800w, assets/img/photos/national-land-rights-conference-2024-1600.jpg 1430w" sizes="100vw" alt="A full conference hall at the 2024 National Land Rights Conference in Ganta" width="1430" height="953" loading="lazy" decoding="async" style="object-position:50% 50%"></figure></div>
   <div class="wrap">
+    <p class="motto" data-reveal><span>Respect</span><span>Equity</span><span>Justice</span></p>
     <div class="section-head center on-dark" data-reveal>
   <p class="eyebrow">Our impact</p>
   <h2>Change you can measure, in law and on the land.</h2>
@@ -320,6 +376,18 @@
     <p class="f-values"><span>Respect</span><span>Equity</span><span>Justice</span></p>
   </div>
 </footer>
+<div class="search-overlay" data-search-dialog data-base="" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the website">
+    <form class="search-form" role="search" autocomplete="off">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <label class="sr-only" for="site-search">Search</label>
+      <input id="site-search" type="search" placeholder="Search programmes, stories, reports…" maxlength="80">
+      <button type="button" class="search-close" aria-label="Close search"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
+    <div class="search-results" aria-live="polite"></div>
+    <p class="search-tips">Try: <button type="button">land rights</button> <button type="button">donate</button> <button type="button">New Liberty</button> <button type="button">volunteer</button></p>
+  </div>
+</div>
 <div class="assistant" data-assistant data-base="">
   <button class="ast-hint" type="button" tabindex="-1" aria-hidden="true">Have a question about RRF? <strong>Ask me</strong></button>
   <section class="ast-panel" id="ast-panel" role="dialog" aria-modal="false" aria-labelledby="ast-title" hidden>
@@ -339,6 +407,7 @@
   <button class="ast-launch" type="button" aria-expanded="false" aria-controls="ast-panel" aria-label="Ask RRF: chat assistant"><span class="ast-ic-open"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></span><span class="ast-ic-close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="ast-label">Ask RRF</span></button>
 </div>
 <script src="assets/js/assistant.js" defer></script>
+<script src="assets/js/search.js" defer></script>
 <script src="assets/js/main.js" defer data-endpoint="" data-email="rightsrice@gmail.com"></script>
 </body>
 </html>

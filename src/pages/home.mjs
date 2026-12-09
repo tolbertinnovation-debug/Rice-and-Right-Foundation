@@ -7,21 +7,49 @@ export default function home({ site, programmes, impact, stories, partners, even
   const cross = programmes.filter((p) => p.kind === 'cross');
   const featured = stories[0];
 
+  const SLIDES = [
+    { label: 'Our mission', title: 'When communities own their land, they <em>own their future.</em>', lead: `${esc(site.name)} works with Liberia's rural communities, women and youth to secure their rights to land and natural resources, and to turn those rights into food, income and dignity.`, cta: 'Support our work', icon: 'heart', href: 'donate.html', cta2: 'Explore our programmes', href2: 'programmes.html', photo: 'community-members-field' },
+    { label: 'Land governance', title: 'Customary land, <em>secured by law.</em>', lead: 'We accompany communities in Lofa, Nimba and Bong from customary claim to legal title, so they can protect and plan the land they have lived on for generations.', cta: 'Land governance', href: 'programmes.html#land-governance', cta2: 'Read the story', href2: 'news/land-titles-lofa-nimba-bong.html', photo: 'scales-training-salayea-lofa' },
+    { label: 'Accountability', title: 'Communities <em>holding investors to account.</em>', lead: 'RRF supported five communities affected by the New Liberty Gold Mine to seek redress through the Independent Complaint Mechanism.', cta: 'Read the story', href: 'news/new-liberty-gold-mine-icm.html', cta2: 'Natural resources', href2: 'programmes.html#natural-resources', photo: 'icm-mediation-monrovia-2025' },
+    { label: 'Policy', title: 'Community evidence <em>in national law.</em>', lead: 'From the Land Rights Law to Liberia’s climate commitments, RRF brings the voices of rural communities to where national decisions are made.', cta: 'See our impact', href: 'impact.html', cta2: 'Our events', href2: 'events.html', photo: 'national-land-rights-conference-2024' },
+    { label: 'Women and youth', title: 'Women and youth <em>at the table.</em>', lead: 'We put women’s land rights and young people’s voices at the centre of land governance, from village dialogues to national youth conferences.', cta: 'Get involved', href: 'get-involved.html', cta2: 'Gender & women', href2: 'programmes.html#women-empowerment', photo: 'youth-land-rights-conference-2026' },
+  ];
+
+  const SDGS = [
+    [1, 'No Poverty', '#E5243B', 'Secure land is the basis of household income.'],
+    [2, 'Zero Hunger', '#DDA63A', 'Farming families feed themselves on land they control.'],
+    [5, 'Gender Equality', '#FF3A21', 'Women’s land rights and protection from SGBV.'],
+    [10, 'Reduced Inequalities', '#DD1367', 'A fair share for marginalised groups and people with disabilities.'],
+    [13, 'Climate Action', '#3F7E44', 'Community land rights in Liberia’s NDC 3.0.'],
+    [15, 'Life on Land', '#56C02B', 'Communities managing forests and land sustainably.'],
+    [16, 'Peace, Justice & Strong Institutions', '#00689D', 'Accountability, redress and better land laws.'],
+  ];
+
   const body = `
 <section class="hero">
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="wrap hero-grid">
-    <div class="hero-copy">
+    <div class="hero-copy" data-slider aria-roledescription="carousel" aria-label="Our work">
       <p class="eyebrow hero-eyebrow"><span class="dot"></span> Liberian NGO · Since ${site.founded}</p>
-      <h1>When communities own their land, they <em>own their future.</em></h1>
-      <p class="lead">${esc(site.name)} works with Liberia's rural communities, women and youth to secure their rights to land and natural resources, and to turn those rights into food, income and dignity.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold btn-lg" href="donate.html">${icon('heart')} Support our work</a>
-        <a class="btn btn-ghost btn-lg" href="programmes.html">Explore our programmes ${icon('arrow')}</a>
+      <div class="slides">
+        ${SLIDES.map((sl, i) => `<div class="slide${i === 0 ? ' is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${SLIDES.length}"${i ? ' aria-hidden="true"' : ''}>
+          ${i === 0 ? `<h1>${sl.title}</h1>` : `<p class="h1">${sl.title}</p>`}
+          <p class="lead">${sl.lead}</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold btn-lg" href="${sl.href}"${i ? ' tabindex="-1"' : ''}>${sl.icon ? icon(sl.icon) + ' ' : ''}${sl.cta}</a>
+            ${sl.href2 ? `<a class="btn btn-ghost btn-lg" href="${sl.href2}"${i ? ' tabindex="-1"' : ''}>${sl.cta2} ${icon('arrow')}</a>` : ''}
+          </div>
+        </div>`).join('')}
+      </div>
+      <div class="slider-nav">
+        <button type="button" class="sl-btn sl-prev" aria-label="Previous slide">${icon('arrow')}</button>
+        <div class="sl-dots">${SLIDES.map((sl, i) => `<button type="button" class="sl-dot${i === 0 ? ' is-on' : ''}" aria-label="Show slide ${i + 1}: ${sl.label}"${i === 0 ? ' aria-current="true"' : ''}><span></span></button>`).join('')}</div>
+        <button type="button" class="sl-btn sl-next" aria-label="Next slide">${icon('arrow')}</button>
+        <button type="button" class="sl-pause" aria-label="Pause slideshow" data-paused-label="Play slideshow"><span class="i-pause"></span></button>
       </div>
     </div>
     <div class="hero-art">
-      <div class="hero-frame">${pic('community-members-field', { caption: false, eager: true, sizes: '(max-width: 1080px) 90vw, 40vw' })}</div>
+      <div class="hero-frame">${SLIDES.map((sl, i) => `<div class="hf-slide${i === 0 ? ' is-on' : ''}">${pic(sl.photo, { caption: false, eager: i === 0, sizes: '(max-width: 1080px) 90vw, 40vw' })}</div>`).join('')}</div>
       <div class="float-card fc-1">
         <span class="fc-icon">${icon('shield')}</span>
         <div><strong>Land Rights Law</strong><span>Customary ownership recognised</span></div>
@@ -69,6 +97,17 @@ export default function home({ site, programmes, impact, stories, partners, even
   </div>
 </section>
 
+<section class="section sdg-section">
+  <div class="wrap">
+    <div class="split-head">
+      ${sectionHead({ eyebrow: 'Global goals', title: 'Our work advances the Sustainable Development Goals', lead: 'Secure land and resource rights sit at the heart of seven of the United Nations Global Goals.' })}
+    </div>
+    <ul class="sdgs">
+      ${SDGS.map(([n, name, color, text], i) => `<li class="sdg" style="--sdg:${color};--d:${i * 60}ms" data-reveal><span class="sdg-num">${n}</span><strong>${name}</strong><span class="sdg-text">${text}</span></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
 <section class="section section-paper">
   <div class="wrap">
     <div class="split-head">
@@ -83,8 +122,10 @@ export default function home({ site, programmes, impact, stories, partners, even
   </div>
 </section>
 
-<section class="section stats-band">
+<section class="section stats-band has-photo">
+  <div class="stats-photo" aria-hidden="true">${pic('national-land-rights-conference-2024', { caption: false, sizes: '100vw' })}</div>
   <div class="wrap">
+    <p class="motto" data-reveal><span>Respect</span><span>Equity</span><span>Justice</span></p>
     ${sectionHead({ eyebrow: 'Our impact', title: 'Change you can measure, in law and on the land.', align: 'center', cls: 'on-dark' })}
     <ul class="stats">
       ${impact.stats.map((s, i) => `<li data-reveal style="--d:${i * 90}ms"><span class="stat-num" ${s.plain ? '' : `data-count="${s.value}"`}>${s.value}${s.suffix}</span><span class="stat-label">${esc(s.label)}</span></li>`).join('')}

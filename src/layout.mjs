@@ -71,6 +71,7 @@ function header(site, path, base, hasGallery) {
       </div>
     </nav>
     <div class="nav-actions">
+      <button class="nav-search" type="button" aria-label="Search the website" data-search-open>${icon('search')}</button>
       <a class="btn btn-gold btn-sm nav-donate" href="${base}donate.html">${icon('heart')}<span>Donate</span></a>
       <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">${icon('menu', 'i-open')}${icon('close', 'i-close')}</button>
     </div>
@@ -120,6 +121,18 @@ function footer(site, base, year) {
     <p class="f-values"><span>Respect</span><span>Equity</span><span>Justice</span></p>
   </div>
 </footer>
+<div class="search-overlay" data-search-dialog data-base="${base}" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Search the website">
+    <form class="search-form" role="search" autocomplete="off">
+      ${icon('search')}
+      <label class="sr-only" for="site-search">Search</label>
+      <input id="site-search" type="search" placeholder="Search programmes, stories, reports…" maxlength="80">
+      <button type="button" class="search-close" aria-label="Close search">${icon('close')}</button>
+    </form>
+    <div class="search-results" aria-live="polite"></div>
+    <p class="search-tips">Try: <button type="button">land rights</button> <button type="button">donate</button> <button type="button">New Liberty</button> <button type="button">volunteer</button></p>
+  </div>
+</div>
 <div class="assistant" data-assistant data-base="${base}">
   <button class="ast-hint" type="button" tabindex="-1" aria-hidden="true">Have a question about RRF? <strong>Ask me</strong></button>
   <section class="ast-panel" id="ast-panel" role="dialog" aria-modal="false" aria-labelledby="ast-title" hidden>
@@ -192,6 +205,7 @@ ${body}
 </main>
 ${footer(site, base, year)}
 <script src="${base}assets/js/assistant.js" defer></script>
+<script src="${base}assets/js/search.js" defer></script>
 <script src="${base}assets/js/main.js" defer data-endpoint="${esc(site.formEndpoint)}" data-email="${esc(site.email)}"></script>
 </body>
 </html>
