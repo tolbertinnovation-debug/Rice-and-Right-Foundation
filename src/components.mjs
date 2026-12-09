@@ -142,9 +142,16 @@ export function storyCard(s, base = '', i = 0) {
 </article>`;
 }
 
-export function partnerWall(partners, { compact = false } = {}) {
+// Partner mark: the real logo where we hold one, otherwise a clean wordmark.
+export function partnerMark(p, base = '', { label = false } = {}) {
+  if (!p.logo) return `<span class="p-word">${esc(p.short)}</span>`;
+  const img = `<img class="p-logo p-logo-${p.logoShape || 'wide'}" src="${base}${p.logo}" alt="${esc(p.name)} logo" loading="lazy" decoding="async">`;
+  return p.logoShape === 'flag' || label ? `<span class="p-lockup">${img}<span class="p-word">${esc(p.logoShape === 'flag' ? p.name : p.short)}</span></span>` : img;
+}
+
+export function partnerWall(partners, { compact = false, base = '' } = {}) {
   return `<ul class="partner-wall${compact ? ' compact' : ''}">${partners
-    .map((p, i) => `<li data-reveal style="--d:${i * 40}ms"><span class="p-short">${esc(p.short)}</span><span class="p-name">${esc(p.name)}</span></li>`)
+    .map((p, i) => `<li data-reveal style="--d:${i * 40}ms"><span class="p-mark">${partnerMark(p, base)}</span>${p.name === p.short || p.logoShape === 'flag' ? '' : `<span class="p-name">${esc(p.name)}</span>`}<span class="p-type">${esc(p.type)}</span></li>`)
     .join('')}</ul>`;
 }
 

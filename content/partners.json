@@ -1,12 +1,12 @@
 [
-  { "name": "European Union", "short": "EU", "type": "Donor" },
-  { "name": "German Federal Ministry for Economic Cooperation and Development", "short": "BMZ", "type": "Donor" },
-  { "name": "Welthungerhilfe", "short": "WHH", "type": "Partner" },
-  { "name": "International Land Coalition", "short": "ILC", "type": "Network" },
-  { "name": "Rights and Resources Initiative", "short": "RRI", "type": "Network" },
-  { "name": "Inclusive Development International", "short": "IDI", "type": "Partner" },
-  { "name": "UN Women", "short": "UN Women", "type": "Partner" },
-  { "name": "Food and Agriculture Organization", "short": "FAO", "type": "Partner" },
-  { "name": "Open Society Initiative for West Africa", "short": "OSIWA", "type": "Donor" },
-  { "name": "USAID", "short": "USAID", "type": "Donor" }
+  {"name": "European Union", "short": "EU", "type": "Donor", "logo": "assets/img/partners/eu.svg", "logoShape": "flag"},
+  {"name": "German Federal Ministry for Economic Cooperation and Development", "short": "BMZ", "type": "Donor"},
+  {"name": "Welthungerhilfe", "short": "WHH", "type": "Partner"},
+  {"name": "International Land Coalition", "short": "ILC", "type": "Network"},
+  {"name": "Rights and Resources Initiative", "short": "RRI", "type": "Network"},
+  {"name": "Inclusive Development International", "short": "IDI", "type": "Partner"},
+  {"name": "UN Women", "short": "UN Women", "type": "Partner"},
+  {"name": "Food and Agriculture Organization", "short": "FAO", "type": "Partner", "logo": "assets/img/partners/fao.svg", "logoShape": "square"},
+  {"name": "Open Society Initiative for West Africa", "short": "OSIWA", "type": "Donor"},
+  {"name": "USAID", "short": "USAID", "type": "Donor", "logo": "assets/img/partners/usaid.png", "logoShape": "wide"}
 ]

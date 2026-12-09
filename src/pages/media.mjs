@@ -72,7 +72,7 @@ ${pageHero({ eyebrow: 'Events', title: 'Forums, dialogues & meetings', lead: 'Wh
           <a class="btn btn-outline btn-sm" href="contact.html?subject=${encodeURIComponent('Event: ' + e.title)}">Enquire</a>
         </li>`;
       }).join('')}
-    </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('calendar')}</span><h3>New dates will be announced soon</h3><p>Subscribe to our newsletter below or follow us on Facebook to hear about upcoming forums and dialogues first.</p><a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Follow on Facebook</a></div>`}
+    </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('calendar')}</span><h3>New dates will be announced soon</h3><p>Subscribe to our newsletter below or message us to hear about upcoming forums and dialogues first.</p>${site.facebook ? `<a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Follow on Facebook</a>` : `<a class="btn btn-primary" href="https://wa.me/${site.whatsapp}" rel="noopener">${icon('whatsapp')} Message us on WhatsApp</a>`}</div>`}
   </div>
 </section>
 ${(events.recent || []).length ? `<section class="section" id="recent">
@@ -97,7 +97,7 @@ ${pageHero({ eyebrow: 'Gallery', title: 'Our work in pictures', lead: 'Moments f
   <div class="wrap">
     ${photos.length ? `<ul class="gallery" data-gallery>
       ${photos.map((g, i) => `<li data-reveal style="--d:${(i % 3) * 60}ms"><button type="button" class="g-item" data-caption="${esc(g.caption)}" data-full="assets/img/photos/${g.file}-1600.jpg" aria-label="View larger: ${esc(g.caption)}">${pic(g.file, { sizes: '(max-width: 720px) 100vw, 33vw' })}</button></li>`).join('')}
-    </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('image')}</span><h3>Photos from the field are on their way</h3><p>See our latest activities on Facebook.</p><a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Visit our Facebook page</a></div>`}
+    </ul>` : `<div class="empty-state" data-reveal><span class="es-icon">${icon('image')}</span><h3>Photos from the field are on their way</h3><p>New photographs from our field work will appear here.</p>${site.facebook ? `<a class="btn btn-primary" href="${site.facebook}" rel="noopener">${icon('facebook')} Visit our Facebook page</a>` : ''}</div>`}
   </div>
 </section>
 <dialog class="lightbox" data-lightbox aria-label="Image viewer">

@@ -1,6 +1,6 @@
 import { icon } from '../icons.mjs';
 import { esc } from '../layout.mjs';
-import { sectionHead, programmeCard, storyCard, ctaBand, pic } from '../components.mjs';
+import { sectionHead, programmeCard, storyCard, ctaBand, pic, partnerMark } from '../components.mjs';
 
 export default function home({ site, programmes, impact, stories, partners, events }) {
   const main = programmes.filter((p) => p.kind === 'programme');
@@ -44,8 +44,8 @@ export default function home({ site, programmes, impact, stories, partners, even
   <div class="wrap trust-inner">
     <p>In partnership with</p>
     <div class="marquee" data-marquee>
-      <ul>${partners.map((p) => `<li>${esc(p.short)}</li>`).join('')}</ul>
-      <ul aria-hidden="true">${partners.map((p) => `<li>${esc(p.short)}</li>`).join('')}</ul>
+      <ul>${partners.map((p) => `<li>${partnerMark(p)}</li>`).join('')}</ul>
+      <ul aria-hidden="true">${partners.map((p) => `<li>${partnerMark(p)}</li>`).join('')}</ul>
     </div>
   </div>
 </section>

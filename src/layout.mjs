@@ -101,7 +101,7 @@ function footer(site, base, year) {
       <div class="f-logo"><img src="${base}assets/img/rrf-logo.jpg" alt="Rights &amp; Rice Foundation" width="415" height="106" loading="lazy"></div>
       <p>${esc(site.mission)}</p>
       <div class="social">
-        <a href="${site.facebook}" aria-label="Facebook" rel="noopener">${icon('facebook')}</a>
+        ${site.facebook ? `<a href="${site.facebook}" aria-label="Facebook" rel="noopener">${icon('facebook')}</a>` : ''}
         <a href="https://wa.me/${site.whatsapp}" aria-label="WhatsApp" rel="noopener">${icon('whatsapp')}</a>
         <a href="mailto:${site.email}" aria-label="Email">${icon('mail')}</a>
       </div>
@@ -140,7 +140,7 @@ export function layout({ site, path, title, description, body, ogType = 'website
     email: site.email,
     telephone: site.phoneRaw,
     address: { '@type': 'PostalAddress', streetAddress: 'Sieda Estate, S.D. Cooper Road', addressLocality: 'Paynesville City', addressRegion: 'Montserrado', addressCountry: 'LR' },
-    sameAs: [site.facebook],
+    sameAs: [site.facebook].filter(Boolean),
   };
   return `<!doctype html>
 <html lang="en">
@@ -158,7 +158,9 @@ export function layout({ site, path, title, description, body, ogType = 'website
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${site.url}/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${base}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="${base}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${base}assets/img/apple-touch-icon.png">
 <link rel="preload" href="${base}assets/fonts/inter-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/css/fonts.css">
