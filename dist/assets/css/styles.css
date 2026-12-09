@@ -1343,3 +1343,4 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   /* The chat button stays out of the way while the menu is open */
   .nav-open .assistant { display: none; }
 }
+.hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }

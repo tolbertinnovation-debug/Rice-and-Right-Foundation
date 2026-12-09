@@ -109,7 +109,7 @@ ${pageHero({ eyebrow: 'Get involved', title: 'Lend your voice, skills and time.'
         <li>${icon('check')} Certificate of service</li>
       </ul>
     </div>
-    <form class="form card-form" data-form="volunteer" novalidate data-reveal style="--d:100ms">
+    <form class="form card-form" data-form="volunteer" novalidate data-reveal style="--d:100ms"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="grid-2">${field('v-name', 'Full name', 'text', { req: true, ac: 'name' })}${field('v-email', 'Email', 'email', { req: true, ac: 'email' })}</div>
       <div class="grid-2">${field('v-phone', 'Phone / WhatsApp', 'tel', { ac: 'tel', ph: '+231' })}${field('v-county', 'County / City')}</div>
       <fieldset class="field"><legend>Skills you can offer</legend><div class="checks">${skills.map((s, i) => `<label><input type="checkbox" name="skills" value="${s}"> <span>${s}</span></label>`).join('')}</div></fieldset>
@@ -158,7 +158,7 @@ ${pageHero({ eyebrow: 'Contact', title: "Let's talk.", lead: 'Questions, partner
       <div class="c-card" data-reveal style="--d:180ms"><span class="c-icon">${icon('pin')}</span><span><small>Office</small><strong>${site.address.join(', ')}</strong></span></div>
       <div class="c-card c-person" data-reveal style="--d:240ms"><span class="c-icon">${icon('people')}</span><span><small>Contact person</small><strong>${site.director.name}</strong><em>${site.director.role}</em></span></div>
     </div>
-    <form class="form card-form" data-form="contact" novalidate data-reveal style="--d:100ms">
+    <form class="form card-form" data-form="contact" novalidate data-reveal style="--d:100ms"><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <h2 class="h3">Send us a message</h2>
       <div class="grid-2">${field('c-name', 'Full name', 'text', { req: true, ac: 'name' })}${field('c-email', 'Email', 'email', { req: true, ac: 'email' })}</div>
       <div class="grid-2">${field('c-phone', 'Phone / WhatsApp', 'tel', { ac: 'tel', ph: '+231' })}

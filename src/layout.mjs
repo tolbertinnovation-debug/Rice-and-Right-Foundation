@@ -103,7 +103,7 @@ function footer(site, base, year) {
         <p class="eyebrow eyebrow-gold">Stay informed</p>
         <h2>News from the field, a few times a year.</h2>
       </div>
-      <form class="newsletter" data-form="newsletter" novalidate>
+      <form class="newsletter" data-form="newsletter" novalidate><input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label class="sr-only" for="nl-email">Email address</label>
         <input id="nl-email" type="email" name="email" placeholder="Your email address" required autocomplete="email">
         <button class="btn btn-gold" type="submit">Subscribe ${icon('arrow')}</button>

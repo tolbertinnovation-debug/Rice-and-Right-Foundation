@@ -308,32 +308,47 @@
       });
       if (!valid) { status.className = 'form-status err'; status.textContent = 'Please fill in the highlighted fields.'; return; }
 
-      const data = new FormData(form);
-      data.append('_form', form.dataset.form);
+      // Collect the answers with clean labels (v-name → Name, skills joined)
+      const raw = new FormData(form);
+      const fields = {};
+      for (const [k, v] of raw.entries()) {
+        if (!String(v).trim() || k === '_honey') continue;
+        const key = k.replace(/^[a-z]-/, '').replace(/^./, (c) => c.toUpperCase());
+        fields[key] = fields[key] ? `${fields[key]}, ${v}` : String(v);
+      }
+      const kind = form.dataset.form;
+      const subject = ({ newsletter: 'Newsletter sign-up', volunteer: 'Volunteer application', contact: `Contact form: ${fields.Subject || 'Website enquiry'}` }[kind] || 'Website form') + ' (rrf website)';
+      const thanks = kind === 'newsletter' ? 'Thank you for subscribing!' : 'Thank you, your message has been sent to our team. We will be in touch soon.';
       const btn = $('button[type="submit"]', form);
       btn.disabled = true;
       status.className = 'form-status';
       status.textContent = 'Sending…';
 
-      if (ENDPOINT) {
-        try {
-          const res = await fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-          if (!res.ok) throw new Error();
-          form.reset();
-          status.className = 'form-status ok';
-          status.textContent = form.dataset.form === 'newsletter' ? 'Thank you for subscribing!' : 'Thank you, your message has been sent. We will be in touch soon.';
-        } catch {
-          status.className = 'form-status err';
-          status.textContent = `Sorry, something went wrong. Please email us at ${EMAIL}.`;
-        }
-      } else {
-        const lines = [];
-        for (const [k, v] of data.entries()) if (k !== '_form' && v) lines.push(`${k.replace(/^[a-z]-/, '')}: ${v}`);
-        const subject = { newsletter: 'Newsletter sign-up', volunteer: 'Volunteer application', contact: data.get('subject') || 'Website enquiry' }[form.dataset.form];
-        location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject + ' (website)')}&body=${encodeURIComponent(lines.join('\n'))}`;
+      // Spam trap: real visitors never fill the hidden field
+      if (raw.get('_honey')) { form.reset(); status.className = 'form-status ok'; status.textContent = thanks; btn.disabled = false; return; }
+
+      const viaEmailApp = () => {
+        const body = Object.entries(fields).map(([k, v]) => `${k}: ${v}`).join('\n');
+        location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         status.className = 'form-status ok';
         status.textContent = 'Opening your email app to send this message…';
-      }
+      };
+
+      if (ENDPOINT) {
+        try {
+          const payload = { ...fields, _subject: subject, _template: 'table', _captcha: 'false', 'Form': kind, 'Page': location.href };
+          if (fields.Email) payload._replyto = fields.Email;
+          const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(payload), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || String(out.success) === 'false') throw new Error(out.message || 'send failed');
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = thanks;
+        } catch {
+          // Never lose a message: fall back to the visitor's email app
+          viaEmailApp();
+        }
+      } else viaEmailApp();
       btn.disabled = false;
     });
     form.addEventListener('input', (e) => { if (e.target.classList.contains('is-invalid')) { e.target.classList.remove('is-invalid'); e.target.removeAttribute('aria-invalid'); } });
