@@ -75,7 +75,7 @@ async function callAI({ key, url, model, messages }, signal) {
 
 const redact = (text, key) => String(text || '').split(key).join('[key]').replace(/\s+/g, ' ').slice(0, 300);
 
-async function healthCheck(res, full = false) {
+async function healthCheck(res, full = false, question = '') {
   const { GRANDPA_API_KEY: key, GRANDPA_API_URL: url, GRANDPA_MODEL: model } = process.env;
   const out = {
     settings: { GRANDPA_API_KEY: key ? `set (${key.length} characters)` : 'MISSING', GRANDPA_API_URL: url ? 'set' : 'MISSING', GRANDPA_MODEL: model ? `set: ${model}` : 'not set', auth_header: process.env.GRANDPA_AUTH_HEADER || 'Authorization (default)' },
@@ -86,7 +86,7 @@ async function healthCheck(res, full = false) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20_000);
   try {
-    const test = [{ role: 'user', content: full ? 'What does RRF do? Answer in one sentence.' : 'Reply with the single word: ready' }];
+    const test = [{ role: 'user', content: full ? (question || 'What does RRF do? Answer in one sentence.') : 'Reply with the single word: ready' }];
     if (full) { CONTEXT ||= buildContext(); out.test = `full question with RRF knowledge (${CONTEXT.system.length} characters)`; }
     const r = await callAI({ key, url, model, messages: full ? [...systemMessages(CONTEXT.system), ...test] : test }, ctrl.signal);
     const raw = await r.text();
@@ -94,7 +94,8 @@ async function healthCheck(res, full = false) {
     let data = null;
     try { data = JSON.parse(raw); } catch {}
     const text = data ? String(readText(data)).trim() : '';
-    if (r.ok && text) out.result = `WORKING. The AI replied: ${text.slice(0, 80)}`;
+    if (r.ok && text) out.result = `WORKING. The AI replied: ${text.slice(0, question ? 600 : 80)}`;
+    if (question && data) out.ai_shape = redact(JSON.stringify(data, (k, v) => (typeof v === 'string' && v.length > 120 ? `${v.slice(0, 120)}…` : v)), key);
     else if (r.ok) { out.result = 'The AI service answered, but not in a format this site understands.'; out.ai_answer = redact(raw, key); }
     else { out.result = 'The AI service refused the request.'; out.ai_error = redact(raw, key); }
   } catch (e) {
@@ -119,7 +120,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET' && ['1', '2'].includes(String(req.query?.check || ''))) {
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (limited(ip)) return res.status(429).json({ error: 'busy' });
-    return healthCheck(res, String(req.query.check) === '2');
+    return healthCheck(res, String(req.query.check) === '2', String(req.query.q || '').slice(0, 200));
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   if (!allowed(req)) return res.status(403).json({ error: 'origin' });
