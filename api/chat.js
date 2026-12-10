@@ -42,8 +42,14 @@ function authHeaders(key) {
   return { [name]: prefix ? `${prefix} ${key}` : key };
 }
 
+// Accept a base address like https://example.com/v1 and add the standard chat path.
+function chatUrl(url) {
+  const u = String(url || '').trim();
+  return /\/v\d+\/?$/.test(u) ? `${u.replace(/\/$/, '')}/chat/completions` : u;
+}
+
 async function callAI({ key, url, model, messages }, signal) {
-  return fetch(url, {
+  return fetch(chatUrl(url), {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...authHeaders(key) },
@@ -58,7 +64,7 @@ async function healthCheck(res) {
   const out = {
     settings: { GRANDPA_API_KEY: key ? `set (${key.length} characters)` : 'MISSING', GRANDPA_API_URL: url ? 'set' : 'MISSING', GRANDPA_MODEL: model ? `set: ${model}` : 'not set', auth_header: process.env.GRANDPA_AUTH_HEADER || 'Authorization (default)' },
   };
-  try { out.settings.api_address = url ? `${new URL(url).origin}${new URL(url).pathname}` : ''; } catch { out.settings.api_address = 'NOT A VALID WEB ADDRESS'; }
+  try { out.settings.api_address = url ? `${new URL(chatUrl(url)).origin}${new URL(chatUrl(url)).pathname}` : ''; } catch { out.settings.api_address = 'NOT A VALID WEB ADDRESS'; }
   try { buildContext(); out.knowledge = 'ok'; } catch (e) { out.knowledge = `failed: ${e?.message || e}`.slice(0, 200); }
   if (!key || !url) { out.result = 'Not configured: add the missing settings in Vercel, then redeploy.'; return res.status(200).json(out); }
   const ctrl = new AbortController();
