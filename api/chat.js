@@ -64,18 +64,18 @@ function chatUrl(url) {
   return /\/v\d+\/?$/.test(u) ? `${u.replace(/\/$/, '')}/chat/completions` : u;
 }
 
-async function callAI({ key, url, model, messages }, signal) {
+async function callAI({ key, url, model, messages, opts = {} }, signal) {
   return fetch(chatUrl(url), {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...authHeaders(key) },
-    body: JSON.stringify({ ...(model ? { model } : {}), messages, max_tokens: 400, temperature: 0.3 }),
+    body: JSON.stringify({ ...(model ? { model } : {}), messages, ...(opts.maxTokens === 0 ? {} : { max_tokens: opts.maxTokens || 400 }), temperature: opts.temperature ?? 0.3 }),
   });
 }
 
 const redact = (text, key) => String(text || '').split(key).join('[key]').replace(/\s+/g, ' ').slice(0, 300);
 
-async function healthCheck(res, full = false, question = '') {
+async function healthCheck(res, full = false, question = '', q = {}) {
   const { GRANDPA_API_KEY: key, GRANDPA_API_URL: url, GRANDPA_MODEL: model } = process.env;
   const out = {
     settings: { GRANDPA_API_KEY: key ? `set (${key.length} characters)` : 'MISSING', GRANDPA_API_URL: url ? 'set' : 'MISSING', GRANDPA_MODEL: model ? `set: ${model}` : 'not set', auth_header: process.env.GRANDPA_AUTH_HEADER || 'Authorization (default)' },
@@ -88,7 +88,13 @@ async function healthCheck(res, full = false, question = '') {
   try {
     const test = [{ role: 'user', content: full ? (question || 'What does RRF do? Answer in one sentence.') : 'Reply with the single word: ready' }];
     if (full) { CONTEXT ||= buildContext(); out.test = `full question with RRF knowledge (${CONTEXT.system.length} characters)`; }
-    const r = await callAI({ key, url, model, messages: full ? [...systemMessages(CONTEXT.system), ...test] : test }, ctrl.signal);
+    let msgs = full ? [...systemMessages(CONTEXT.system), ...test] : test;
+    // Test switches: place=user sends the knowledge as earlier user/assistant turns; place=one keeps only the first part
+    if (full && q.place === 'user') msgs = [...systemMessages(CONTEXT.system).flatMap((m) => [{ role: 'user', content: m.content }, { role: 'assistant', content: 'Understood.' }]), ...test];
+    if (full && q.place === 'one') msgs = [systemMessages(CONTEXT.system)[0], ...test];
+    const opts = { maxTokens: q.mt === undefined ? undefined : Number(q.mt) };
+    out.options = { place: q.place || 'system', max_tokens: q.mt ?? 400 };
+    const r = await callAI({ key, url, model, messages: msgs, opts }, ctrl.signal);
     const raw = await r.text();
     out.ai_status = r.status;
     let data = null;
@@ -120,7 +126,7 @@ export default async function handler(req, res) {
   if (req.method === 'GET' && ['1', '2'].includes(String(req.query?.check || ''))) {
     const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
     if (limited(ip)) return res.status(429).json({ error: 'busy' });
-    return healthCheck(res, String(req.query.check) === '2', String(req.query.q || '').slice(0, 200));
+    return healthCheck(res, String(req.query.check) === '2', String(req.query.q || '').slice(0, 200), { place: req.query.place, mt: req.query.mt });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   if (!allowed(req)) return res.status(403).json({ error: 'origin' });
