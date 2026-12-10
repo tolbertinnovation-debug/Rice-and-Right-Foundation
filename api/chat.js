@@ -7,6 +7,11 @@
 //   GRANDPA_API_URL   the full chat endpoint, e.g. https://api.example.com/v1/chat/completions (required)
 //   GRANDPA_MODEL     the model name (if the API needs one)
 //   ALLOWED_ORIGINS   optional, comma-separated extra site addresses allowed to call this API
+//   GRANDPA_AUTH_HEADER  optional, the header the key goes in if not "Authorization" (e.g. x-api-key)
+//   GRANDPA_AUTH_PREFIX  optional, the word before the key (default "Bearer" for Authorization, none otherwise)
+//
+// Health check: open /api/chat?check=1 in a browser. It shows which settings are present (never their
+// values), sends one short test question and reports the AI service's answer or its error code.
 import { buildContext } from '../src/ai-context.mjs';
 
 let CONTEXT;
@@ -31,6 +36,49 @@ function limited(ip) {
   return list.length > 15;
 }
 
+function authHeaders(key) {
+  const name = (process.env.GRANDPA_AUTH_HEADER || 'Authorization').trim();
+  const prefix = process.env.GRANDPA_AUTH_PREFIX ?? (name.toLowerCase() === 'authorization' ? 'Bearer' : '');
+  return { [name]: prefix ? `${prefix} ${key}` : key };
+}
+
+async function callAI({ key, url, model, messages }, signal) {
+  return fetch(url, {
+    method: 'POST',
+    signal,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...authHeaders(key) },
+    body: JSON.stringify({ ...(model ? { model } : {}), messages, max_tokens: 400, temperature: 0.3 }),
+  });
+}
+
+const redact = (text, key) => String(text || '').split(key).join('[key]').replace(/\s+/g, ' ').slice(0, 300);
+
+async function healthCheck(res) {
+  const { GRANDPA_API_KEY: key, GRANDPA_API_URL: url, GRANDPA_MODEL: model } = process.env;
+  const out = {
+    settings: { GRANDPA_API_KEY: key ? `set (${key.length} characters)` : 'MISSING', GRANDPA_API_URL: url ? 'set' : 'MISSING', GRANDPA_MODEL: model ? `set: ${model}` : 'not set', auth_header: process.env.GRANDPA_AUTH_HEADER || 'Authorization (default)' },
+  };
+  try { out.settings.api_address = url ? `${new URL(url).origin}${new URL(url).pathname}` : ''; } catch { out.settings.api_address = 'NOT A VALID WEB ADDRESS'; }
+  try { buildContext(); out.knowledge = 'ok'; } catch (e) { out.knowledge = `failed: ${e?.message || e}`.slice(0, 200); }
+  if (!key || !url) { out.result = 'Not configured: add the missing settings in Vercel, then redeploy.'; return res.status(200).json(out); }
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 20_000);
+  try {
+    const r = await callAI({ key, url, model, messages: [{ role: 'user', content: 'Reply with the single word: ready' }] }, ctrl.signal);
+    const raw = await r.text();
+    out.ai_status = r.status;
+    let data = null;
+    try { data = JSON.parse(raw); } catch {}
+    const text = data ? String(readText(data)).trim() : '';
+    if (r.ok && text) out.result = `WORKING. The AI replied: ${text.slice(0, 80)}`;
+    else if (r.ok) { out.result = 'The AI service answered, but not in a format this site understands.'; out.ai_answer = redact(raw, key); }
+    else { out.result = 'The AI service refused the request.'; out.ai_error = redact(raw, key); }
+  } catch (e) {
+    out.result = e?.name === 'AbortError' ? 'The AI service did not answer within 20 seconds.' : `Could not reach the AI service: ${redact(e?.cause?.code || e?.message || e, key)}`;
+  } finally { clearTimeout(timer); }
+  return res.status(200).json(out);
+}
+
 function readText(data) {
   return (
     data?.choices?.[0]?.message?.content ??
@@ -44,6 +92,11 @@ function readText(data) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET' && String(req.query?.check || '') === '1') {
+    const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
+    if (limited(ip)) return res.status(429).json({ error: 'busy' });
+    return healthCheck(res);
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   if (!allowed(req)) return res.status(403).json({ error: 'origin' });
 
@@ -53,30 +106,24 @@ export default async function handler(req, res) {
   const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
   if (limited(ip)) return res.status(429).json({ error: 'busy' });
 
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
+  let body;
+  try { body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {}; } catch { return res.status(400).json({ error: 'input' }); }
   const messages = (Array.isArray(body.messages) ? body.messages : [])
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .slice(-10)
     .map((m) => ({ role: m.role, content: m.content.slice(0, 600) }));
   if (!messages.length || messages[messages.length - 1].role !== 'user') return res.status(400).json({ error: 'input' });
 
-  CONTEXT ||= buildContext();
+  try { CONTEXT ||= buildContext(); } catch (e) {
+    console.error('Knowledge files missing', e?.message || e);
+    return res.status(500).json({ error: 'knowledge' });
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20_000);
   try {
-    const r = await fetch(url, {
-      method: 'POST',
-      signal: ctrl.signal,
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        ...(model ? { model } : {}),
-        messages: [{ role: 'system', content: CONTEXT.system }, ...messages],
-        max_tokens: 400,
-        temperature: 0.3,
-      }),
-    });
+    const r = await callAI({ key, url, model, messages: [{ role: 'system', content: CONTEXT.system }, ...messages] }, ctrl.signal);
     if (!r.ok) {
-      console.error('Grandpa AI error', r.status, (await r.text()).slice(0, 300));
+      console.error('Grandpa AI error', r.status, redact(await r.text(), key));
       return res.status(502).json({ error: 'upstream' });
     }
     const text = String(readText(await r.json())).trim();
