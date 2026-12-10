@@ -96,23 +96,54 @@
     log.append(wrap);
   }
 
-  function typing() {
+  // Loading indicator: RRF badge, bouncing dots and a status line that changes while the answer is prepared.
+  const STEPS = [
+    [0, 'Thinking…'],
+    [2500, 'Looking through RRF’s information…'],
+    [6000, 'Writing your answer…'],
+    [12000, 'Almost there, thank you for waiting…'],
+  ];
+  function typing(withSteps = true) {
     const row = el('div', 'ast-msg ast-bot ast-typing');
+    const badge = el('span', 'ast-t-badge');
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = 'RRF';
     const b = el('div', 'ast-bubble');
-    b.setAttribute('aria-label', 'Assistant is typing');
-    b.append(el('span'), el('span'), el('span'));
-    row.append(b);
+    const dots = el('span', 'ast-t-dots');
+    dots.setAttribute('aria-hidden', 'true');
+    dots.append(el('i'), el('i'), el('i'));
+    const label = el('span', 'ast-t-label', STEPS[0][1]);
+    label.setAttribute('role', 'status');
+    const bar = el('span', 'ast-t-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    b.append(dots, label, bar);
+    row.append(badge, b);
     log.append(row);
     log.scrollTop = log.scrollHeight;
+    const timers = withSteps ? STEPS.slice(1).map(([ms, text]) => setTimeout(() => {
+      label.classList.remove('is-in');
+      void label.offsetWidth; // restart the fade
+      label.textContent = text;
+      label.classList.add('is-in');
+    }, ms)) : [];
+    // Lock the form while waiting, so a second question does not overlap the first
+    form.classList.add('is-busy');
+    form.querySelector('button[type="submit"], button:not([type])')?.setAttribute('disabled', '');
+    row.remove = () => {
+      timers.forEach(clearTimeout);
+      form.classList.remove('is-busy');
+      form.querySelector('button[disabled]')?.removeAttribute('disabled');
+      Element.prototype.remove.call(row);
+    };
     return row;
   }
 
   function ask(q) {
     q = q.trim();
-    if (!q) return;
+    if (!q || form.classList.contains('is-busy')) return;
     log.querySelectorAll('.ast-chips').forEach((c) => c.remove());
     addMsg('user', q);
-    const t = typing();
+    const t = typing(aiOn);
     const it = answer(q);
     const local = () => {
       t.remove();

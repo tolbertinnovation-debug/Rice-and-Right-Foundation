@@ -830,9 +830,6 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
 .ast-chip { padding: 8px 13px; border-radius: 999px; border: 1px solid #CFC6EE; background: #fff; color: var(--indigo-700); font-family: inherit; font-size: .83rem; font-weight: 500; line-height: 1.2; cursor: pointer; transition: background .2s, border-color .2s; }
 .ast-chip:hover { background: var(--indigo-700); border-color: var(--indigo-700); color: #fff; }
 .ast-typing .ast-bubble { display: inline-flex; gap: 4px; padding: 14px 16px; }
-.ast-typing span { width: 7px; height: 7px; border-radius: 50%; background: #A59CCF; animation: ast-dot 1s infinite; }
-.ast-typing span:nth-child(2) { animation-delay: .15s; }
-.ast-typing span:nth-child(3) { animation-delay: .3s; }
 @keyframes ast-dot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
 .ast-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: #fff; }
 .ast-form input { flex: 1; min-width: 0; height: 46px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-size: .95rem; background: var(--paper); color: var(--ink); }
@@ -1344,3 +1341,25 @@ a.c-card:hover { transform: translateX(4px); background: #fff; box-shadow: var(-
   .nav-open .assistant { display: none; }
 }
 .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+/* Ask RRF: loading indicator ------------------------------------------------ */
+.ast-typing { align-items: flex-end; gap: 8px; }
+.ast-t-badge { flex: none; position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--indigo-700); color: var(--gold-400); font: 700 .58rem/1 var(--ff-body, inherit); letter-spacing: .02em; }
+.ast-t-badge::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--gold-400); opacity: 0; animation: ast-ring 1.8s ease-out infinite; }
+.ast-typing .ast-bubble { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px 14px; min-width: 0; }
+.ast-t-dots { display: inline-flex; gap: 4px; }
+.ast-t-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--indigo-700); animation: ast-bounce 1.2s infinite ease-in-out; }
+.ast-t-dots i:nth-child(2) { background: var(--gold-500); animation-delay: .15s; }
+.ast-t-dots i:nth-child(3) { background: var(--red-500); animation-delay: .3s; }
+.ast-t-label { font-size: .86rem; font-weight: 500; color: var(--indigo-700); }
+.ast-t-label.is-in { animation: ast-fade .35s ease-out; }
+.ast-t-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--gold-400), var(--indigo-700), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: ast-shimmer 1.4s linear infinite; opacity: .85; }
+.ast-form.is-busy button { opacity: .5; cursor: progress; }
+@keyframes ast-bounce { 0%, 70%, 100% { transform: translateY(0); opacity: .45; } 35% { transform: translateY(-5px); opacity: 1; } }
+@keyframes ast-ring { 0% { transform: scale(.85); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes ast-shimmer { 0% { background-position: -100% 0; } 100% { background-position: 200% 0; } }
+@keyframes ast-fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ast-t-dots i, .ast-t-badge::after, .ast-t-bar, .ast-t-label.is-in { animation: none; }
+  .ast-t-dots i { opacity: .8; }
+}
