@@ -42,6 +42,22 @@ function authHeaders(key) {
   return { [name]: prefix ? `${prefix} ${key}` : key };
 }
 
+// Grandpa AI accepts at most 8000 characters per message, so long instructions are sent as
+// several system messages, split at line breaks.
+const MAX_MSG = 7500;
+function systemMessages(text) {
+  const parts = [];
+  let cur = '';
+  for (const line of String(text).split('\n')) {
+    const add = cur ? `${cur}\n${line}` : line;
+    if (add.length <= MAX_MSG) { cur = add; continue; }
+    if (cur) parts.push(cur);
+    cur = line.slice(0, MAX_MSG);
+  }
+  if (cur) parts.push(cur);
+  return parts.map((content) => ({ role: 'system', content }));
+}
+
 // Accept a base address like https://example.com/v1 and add the standard chat path.
 function chatUrl(url) {
   const u = String(url || '').trim();
@@ -72,7 +88,7 @@ async function healthCheck(res, full = false) {
   try {
     const test = [{ role: 'user', content: full ? 'What does RRF do? Answer in one sentence.' : 'Reply with the single word: ready' }];
     if (full) { CONTEXT ||= buildContext(); out.test = `full question with RRF knowledge (${CONTEXT.system.length} characters)`; }
-    const r = await callAI({ key, url, model, messages: full ? [{ role: 'system', content: CONTEXT.system }, ...test] : test }, ctrl.signal);
+    const r = await callAI({ key, url, model, messages: full ? [...systemMessages(CONTEXT.system), ...test] : test }, ctrl.signal);
     const raw = await r.text();
     out.ai_status = r.status;
     let data = null;
@@ -129,7 +145,7 @@ export default async function handler(req, res) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 20_000);
   try {
-    const r = await callAI({ key, url, model, messages: [{ role: 'system', content: CONTEXT.system }, ...messages] }, ctrl.signal);
+    const r = await callAI({ key, url, model, messages: [...systemMessages(CONTEXT.system), ...messages] }, ctrl.signal);
     if (!r.ok) {
       console.error('Grandpa AI error', r.status, redact(await r.text(), key));
       return res.status(502).json({ error: 'upstream' });
