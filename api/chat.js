@@ -58,6 +58,7 @@ function systemMessages(text) {
   return parts.map((content) => ({ role: 'system', content }));
 }
 
+// Note: Grandpa AI returns an empty answer when max_tokens is too small (400 was not enough), so 1500 is used.
 // Accept a base address like https://example.com/v1 and add the standard chat path.
 function chatUrl(url) {
   const u = String(url || '').trim();
@@ -69,7 +70,7 @@ async function callAI({ key, url, model, messages, opts = {} }, signal) {
     method: 'POST',
     signal,
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', ...authHeaders(key) },
-    body: JSON.stringify({ ...(model ? { model } : {}), messages, ...(opts.maxTokens === 0 ? {} : { max_tokens: opts.maxTokens || 400 }), temperature: opts.temperature ?? 0.3 }),
+    body: JSON.stringify({ ...(model ? { model } : {}), messages, ...(opts.maxTokens === 0 ? {} : { max_tokens: opts.maxTokens || 1500 }), temperature: opts.temperature ?? 0.3 }),
   });
 }
 
@@ -93,7 +94,7 @@ async function healthCheck(res, full = false, question = '', q = {}) {
     if (full && q.place === 'user') msgs = [...systemMessages(CONTEXT.system).flatMap((m) => [{ role: 'user', content: m.content }, { role: 'assistant', content: 'Understood.' }]), ...test];
     if (full && q.place === 'one') msgs = [systemMessages(CONTEXT.system)[0], ...test];
     const opts = { maxTokens: q.mt === undefined ? undefined : Number(q.mt) };
-    out.options = { place: q.place || 'system', max_tokens: q.mt ?? 400 };
+    out.options = { place: q.place || 'system', max_tokens: q.mt ?? 1500 };
     const r = await callAI({ key, url, model, messages: msgs, opts }, ctrl.signal);
     const raw = await r.text();
     out.ai_status = r.status;
